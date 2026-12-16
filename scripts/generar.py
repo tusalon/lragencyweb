@@ -1,0 +1,384 @@
+#!/usr/bin/env python3
+"""Genera index.html (español) y en/index.html (inglés) para la web de LR Agency."""
+import sys, os, urllib.parse
+
+OUT = sys.argv[1]
+WA = "13053216122"  # +1 (305) 321-6122, dado por Raudael el 16 dic
+DOMINIO = "lragencyweb.com"  # confirmado por Raudael el 16 dic
+EJEMPLO = "https://lillyreyes.com"
+
+ICON = {
+ "laptop": '<svg viewBox="0 0 48 48"><rect x="9" y="10" width="30" height="20" rx="2"/><path d="M4 36h40l-3 4H7z"/><path d="M20 36h8"/></svg>',
+ "pluma": '<svg viewBox="0 0 48 48"><path d="M24 5l11 16-11 20-11-20z"/><circle cx="24" cy="23" r="3"/><path d="M24 5v15"/><path d="M17 42h14"/></svg>',
+ "capas": '<svg viewBox="0 0 48 48"><path d="M24 7l18 9-18 9-18-9z"/><path d="M6 24l18 9 18-9"/><path d="M6 32l18 9 18-9"/></svg>',
+ "bolsa": '<svg viewBox="0 0 48 48"><path d="M10 16h28l-2 25H12z"/><path d="M18 20v-6a6 6 0 0 1 12 0v6"/></svg>',
+ "birrete": '<svg viewBox="0 0 48 48"><path d="M4 18l20-9 20 9-20 9z"/><path d="M12 22v10c0 3 6 6 12 6s12-3 12-6V22"/><path d="M44 18v12"/></svg>',
+ "brillo": '<svg viewBox="0 0 48 48"><path d="M24 6c1.5 9 4 11.5 13 13-9 1.5-11.5 4-13 13-1.5-9-4-11.5-13-13 9-1.5 11.5-4 13-13z"/><path d="M38 31c.6 3.4 1.6 4.4 5 5-3.4.6-4.4 1.6-5 5-.6-3.4-1.6-4.4-5-5 3.4-.6 4.4-1.6 5-5z"/></svg>',
+}
+
+def wa(msg):
+    return f"https://wa.me/{WA}?text=" + urllib.parse.quote(msg)
+
+def build(L):
+    es = L == "es"
+    T = (lambda a, b: a if es else b)
+    pre = "" if es else "../"
+    otro = "en/" if es else "../"
+    base = f"https://{DOMINIO}/" if DOMINIO else None
+    propias = (f'''<link rel="canonical" href="{base}{"" if es else "en/"}">
+<link rel="alternate" hreflang="es" href="{base}">
+<link rel="alternate" hreflang="en" href="{base}en/">
+<meta property="og:image" content="{base}img/lr-agency.png">''') if base else ""
+
+    planes = [
+      dict(n="Essential", antes="$800", p="$600",
+           para=T("Para profesionales que quieren una presencia digital clara, mostrar sus servicios y recibir reservas por WhatsApp.",
+                  "For professionals who want a clear online presence, to show their services and take bookings on WhatsApp."),
+           inc=[T("Web de una página con tu foto y tu estilo","One-page site with your photo and your style"),
+                T("Servicios y precios","Services and prices"),
+                T("Galería de tus trabajos","Gallery of your work"),
+                T("Sección Sobre mí","About me section"),
+                T("Contacto y mapa","Contact and map"),
+                T("Botón de WhatsApp para reservas","WhatsApp button for bookings"),
+                T("Tu propio dominio conectado, con HTTPS","Your own domain connected, with HTTPS")], mas=None, dest=False),
+      dict(n="Professional", antes="$1,000", p="$800",
+           para=T("Para profesionales y educadoras que necesitan presentar sus servicios o cursos de forma más completa y visual.",
+                  "For professionals and educators who need a fuller, more visual presentation of their services or courses."),
+           inc=[T("Diseño premium a medida","Premium custom design"),
+                T("Animaciones y videos de tu estudio","Animations and videos of your studio"),
+                T("Galería dinámica","Dynamic gallery"),
+                T("Fichas detalladas de cursos o servicios","Detailed pages for courses or services")],
+           mas=T("Todo lo de Essential, más:","Everything in Essential, plus:"), dest=False),
+      dict(n="Premium", antes="$1,400", p="$1,000",
+           para=T("Para negocios que quieren cobrar y vender directo desde su web, con pagos online.",
+                  "For businesses that want to take payments and sell directly from their site."),
+           inc=[T("Pagos online con Stripe","Online payments with Stripe"),
+                T("Depósitos o pagos completos","Deposits or full payments"),
+                T("Tarjetas, y Apple Pay y Google Pay si Stripe los habilita","Cards, plus Apple Pay and Google Pay where Stripe enables them"),
+                T("Aviso cuando entra un pago","Notice when a payment comes in")],
+           mas=T("Todo lo de Professional, más:","Everything in Professional, plus:"), dest=True),
+    ]
+
+    def plan_html(pl):
+        lis = (f'<li class="mas">{pl["mas"]}</li>' if pl["mas"] else "") + "".join(f"<li>{i}</li>" for i in pl["inc"])
+        cinta = f'<span class="cinta">{T("Recomendado · como lillyreyes.com","Recommended · like lillyreyes.com")}</span>' if pl["dest"] else ""
+        btncls = "btn-osc" if pl["dest"] else "btn-linea"
+        msg = T(f"Hola, me interesa el plan {pl['n']} para mi web.", f"Hi, I'm interested in the {pl['n']} plan for my website.")
+        return f'''<article class="plan{' dest' if pl['dest'] else ''} rv">{cinta}
+        <h3>{pl['n']}</h3><p class="para">{pl['para']}</p>
+        <div class="antes">{T("Precio regular","Regular price")} {pl['antes']}</div>
+        <div class="precio">{pl['p']} <small>{T("pago único","one-time")}</small></div>
+        <p class="nota">{T("Precio de lanzamiento · 5 primeras clientas","Launch price · first 5 clients")}</p>
+        <ul>{lis}</ul>
+        <a class="btn {btncls}" href="{wa(msg)}" target="_blank" rel="noopener">{T("Quiero el","I want")} {pl['n']}</a>
+      </article>'''
+
+    publico = [
+      ("pluma", T("Manicuristas y profesionales","Nail techs and independent pros"),
+                T("Muestra tus trabajos, servicios y precios, y recibe reservas.","Show your work, services and prices, and take bookings.")),
+      ("birrete", T("Educadoras y academias","Educators and academies"),
+                T("Presenta tus formaciones, organiza inscripciones y vende tus cursos.","Present your courses, organize sign-ups and sell your classes.")),
+      ("bolsa", T("Marcas de belleza","Beauty brands"),
+                T("Presenta tus productos, crea tu catálogo y vende online.","Present your products, build your catalog and sell online.")),
+      ("brillo", T("Otros negocios","Other businesses"),
+                T("Esteticistas, maquilladoras, peluquerías, fotógrafas, coaches y emprendimientos.","Estheticians, makeup artists, hair salons, photographers, coaches and small businesses.")),
+    ]
+
+    tipos = [
+      (T("Manicurista","Nail tech"), T("Servicios, galería, precios y WhatsApp.","Services, gallery, prices and WhatsApp."),
+       T("Reservas online, depósitos, promociones y blog.","Online booking, deposits, promotions and a blog.")),
+      (T("Educadora","Educator"), T("Catálogo de cursos, fechas y modalidades.","Course catalog, dates and formats."),
+       T("Pagos, cursos grabados, área privada y academia virtual.","Payments, recorded courses, a members area and an online academy.")),
+      (T("Marca de productos","Product brand"), T("Catálogo y presentación de productos.","Catalog and product showcase."),
+       T("Tienda, carrito, pagos, envíos y automatizaciones.","Store, cart, payments, shipping and automations.")),
+      (T("Profesional de belleza","Beauty professional"), T("Perfil, servicios, portafolio y contacto.","Profile, services, portfolio and contact."),
+       T("Reservas, formularios, varios idiomas y contenido.","Bookings, forms, more languages and content.")),
+    ]
+
+    studio = [
+      (T("Identidad de marca","Brand identity"), T("Logotipo, paleta de colores, tipografías y guía de uso.","Logo, color palette, typefaces and usage guide.")),
+      (T("Dirección creativa","Creative direction"), T("Estilo, referencias y lenguaje visual coherente en web y redes.","Style, references and one visual language across web and social.")),
+      (T("Imagen profesional","Professional image"), T("Fotos de portada, curaduría de tu galería y qué especialidades destacar.","Cover photos, gallery curation and which specialties to feature.")),
+      (T("Servicios y precios","Services and pricing"), T("Tu menú ordenado: qué incluye cada servicio, tiempos, depósitos y políticas.","Your menu organized: what each service includes, timing, deposits and policies.")),
+      (T("Educadoras y academias","Educators and academies"), T("Catálogo de cursos, módulos, modalidades y paso a lo digital.","Course catalog, modules, formats and moving online.")),
+      (T("Textos y fotografía","Copy and photography"), T("Textos para cada sección y guía de las fotos y videos que necesitas.","Copy for every section and a guide to the photos and videos you need.")),
+    ]
+
+    pasos = [
+      (T("Diagnóstico","Discovery"), T("Día 1. Conocemos tu negocio, tu público y lo que quieres lograr.","Day 1. We learn your business, your audience and your goals.")),
+      (T("Dirección y estructura","Direction and structure"), T("Día 1 y 2. Definimos estilo, secciones, textos y llamadas a la acción.","Days 1–2. We set the style, sections, copy and calls to action.")),
+      (T("Diseño y desarrollo","Design and build"), T("Días 2 a 4. Creamos tu web desde cero y configuramos lo contratado.","Days 2–4. We build your site from scratch and set up your features.")),
+      (T("Revisión y pruebas","Review and testing"), T("Día 4 y 5. Ves avances, pides ajustes y probamos todo en el móvil.","Days 4–5. You see progress, ask for changes and we test everything on mobile.")),
+      (T("Publicación y entrega","Launch and handoff"), T("Día 5. Publicamos con tu dominio y te dejamos instrucciones.","Day 5. We launch on your domain and hand you simple instructions.")),
+    ]
+
+    faq = [
+      (T("¿De verdad está lista en 5 días?","Is it really ready in 5 days?"),
+       T("Sí, para los planes Essential, Professional y Premium. Los 5 días cuentan desde que recibimos tu anticipo. Para avanzar rápido, ten a mano tus fotos, textos y precios; si te falta algo, te ayudamos con nuestro Creative Studio. La aprobación de Stripe depende de Stripe.",
+         "Yes, for the Essential, Professional and Premium plans. The 5 days start once we receive your deposit. To move fast, have your photos, copy and prices handy; if something is missing, our Creative Studio can help. Stripe approval depends on Stripe.")),
+      (T("¿Usan plantillas?","Do you use templates?"),
+       T("No. Cada web se diseña desde cero con tu identidad, tus colores y tu forma de trabajar. No repetimos la misma plantilla para todas.",
+         "No. Every site is designed from scratch around your identity, your colors and the way you work. We never reuse one template for everyone.")),
+      (T("¿Cómo se paga?","How does payment work?"),
+       T("50% de anticipo para empezar y 50% antes de publicar. El precio de tu plan es un pago único por el diseño y desarrollo.",
+         "50% deposit to start and 50% before launch. Your plan price is a one-time payment for design and development.")),
+      (T("¿Hay costos aparte?","Are there other costs?"),
+       T("Puede haberlos: el dominio y su renovación anual, el alojamiento, las comisiones de Stripe y plataformas externas que elijas. Te los explicamos antes de contratar.",
+         "There can be: the domain and its yearly renewal, hosting, Stripe fees and any outside platforms you choose. We explain them before you sign.")),
+      (T("¿El dominio es mío?","Is the domain mine?"),
+       T("Sí. Lo registramos a tu nombre, o nos aseguramos de que tengas siempre el control y el acceso.",
+         "Yes. We register it in your name, or make sure you always keep control and access.")),
+      (T("¿Cuántos cambios puedo pedir?","How many changes can I ask for?"),
+       T("Incluimos dos rondas de ajustes dentro de lo acordado. Después de publicada, cada cambio menor cuesta $100.",
+         "Two rounds of changes are included within the agreed scope. After launch, each minor change is $100.")),
+      (T("¿Puedo empezar con un plan y subir después?","Can I start small and upgrade later?"),
+       T("Sí. Pagas solo la diferencia entre tu plan y el nuevo, siempre que el alcance sea el mismo.",
+         "Yes. You only pay the difference between your plan and the new one, as long as the scope stays the same.")),
+      (T("¿Puedo ver una web terminada?","Can I see a finished site?"),
+       T(f'Sí: <a href="{EJEMPLO}" target="_blank" rel="noopener">lillyreyes.com</a> es una web Premium hecha por nosotros.',
+         f'Yes: <a href="{EJEMPLO}" target="_blank" rel="noopener">lillyreyes.com</a> is a Premium site we built.')),
+    ]
+
+    chk = lambda name, vals: "".join(f'<label><input type="checkbox" name="{name}" value="{v}"> {v}</label>' for v in vals)
+    rad = lambda name, vals: "".join(f'<label><input type="radio" name="{name}" value="{v}"> {v}</label>' for v in vals)
+
+    form_labels = dict(
+      nombre=T("Tu nombre","Your name"), negocio=T("Tu negocio o Instagram","Your business or Instagram"),
+      tipo=T("¿Qué tipo de negocio tienes?","What kind of business do you have?"),
+      plan=T("¿Qué plan te interesa?","Which plan interests you?"),
+      q1=T("¿Qué tipo de clientas o alumnas quieres atraer?","What kind of clients or students do you want to attract?"),
+      q2=T("¿Cuál es tu especialidad y qué servicio o curso quieres destacar?","What's your specialty, and which service or course do you want to feature?"),
+      q3=T("¿Qué quieres que las personas sientan al entrar a tu web?","What do you want people to feel when they visit your site?"),
+      q4=T("¿Qué quieres recibir por tu web?","What do you want your site to handle?"),
+      q5=T("¿Qué materiales tienes ya?","What materials do you already have?"),
+      q6=T("¿Cómo te gustaría que creciera tu negocio en 12 a 24 meses?","How would you like your business to grow in the next 12–24 months?"),
+    )
+    tipos_val = [T("Manicurista","Nail tech"), T("Educadora o academia","Educator or academy"), T("Marca de productos","Product brand"), T("Otro negocio","Other business")]
+    planes_val = ["Essential", "Professional", "Premium", T("Aún no sé","Not sure yet")]
+    q4_val = [T("Reservas","Bookings"), T("Solicitudes","Inquiries"), T("Pagos","Payments"), T("Vender productos","Product sales")]
+    q5_val = [T("Logo","Logo"), T("Fotos","Photos"), T("Videos","Videos"), T("Textos","Copy"), T("Lista de precios","Price list")]
+
+    import json
+    js_labels = json.dumps({k: v for k, v in form_labels.items()}, ensure_ascii=False)
+    saludo = T("Hola, quiero mi web. Estas son mis respuestas:", "Hi, I want my website. Here are my answers:")
+
+    html = f'''<!DOCTYPE html>
+<html lang="{L}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{T("Webs a medida para belleza, lista en 5 días · LR Agency","Custom websites for beauty businesses, ready in 5 days · LR Agency")}</title>
+<meta name="description" content="{T("Diseñamos webs desde cero para manicuristas, educadoras y marcas de belleza. Lista en 5 días, desde $600 de pago único, con reservas por WhatsApp y cobro con tarjeta.","We design websites from scratch for nail techs, educators and beauty brands. Ready in 5 days, from a one-time $600, with WhatsApp bookings and card payments.")}">
+{propias}
+<meta property="og:title" content="{T("Tu negocio merece su propio espacio digital","Your business deserves its own digital space")}">
+<meta property="og:description" content="{T("Webs a medida para belleza, listas en 5 días.","Custom websites for beauty businesses, ready in 5 days.")}">
+<meta name="theme-color" content="#F8F5F0">
+<link rel="icon" type="image/png" href="{pre}img/favicon.png">
+<link rel="apple-touch-icon" href="{pre}img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
+<link rel="stylesheet" href="{pre}css/estilo.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body id="inicio">
+
+<nav aria-label="{T("Principal","Main")}"><div class="wrap">
+  <a class="marca" href="#inicio"><img src="{pre}img/lr-monograma.webp" alt="" width="34" height="27">LR Agency <small>· {T("Webs a medida","Custom websites")}</small></a>
+  <div class="menu">
+    <a class="ocultable" href="#planes">{T("Planes","Plans")}</a>
+    <a class="ocultable" href="#ejemplos">{T("Ejemplos","Examples")}</a>
+    <a class="ocultable" href="#contacto">{T("Contacto","Contact")}</a>
+    <a class="idioma" href="{otro}" hreflang="{T("en","es")}" lang="{T("en","es")}">{T("EN","ES")}</a>
+    <a class="btn btn-osc" href="#contacto">{T("Quiero mi web","Get my website")}</a>
+  </div>
+</div></nav>
+
+<header class="wrap hero">
+  <div class="rv">
+    <span class="eyebrow">LR Agency · Creative &amp; Digital Studio</span>
+    <h1>{T("Tu negocio merece su <em>propio espacio digital.</em>","Your business deserves its <em>own digital space.</em>")}</h1>
+    <p class="sub">{T("Diseñamos webs desde cero para manicuristas, educadoras y marcas de belleza: tu estilo, tus servicios, reservas por WhatsApp y cobro con tarjeta si lo necesitas.","We design websites from scratch for nail techs, educators and beauty brands: your style, your services, WhatsApp bookings and card payments if you need them.")}</p>
+    <div class="acciones">
+      <a class="btn btn-osc" href="#contacto">{T("Quiero mi web","Get my website")}</a>
+      <a class="btn btn-linea" href="{EJEMPLO}" target="_blank" rel="noopener">{T("Ver un ejemplo real ↗","See a real example ↗")}</a>
+    </div>
+    <ul class="sellos">
+      <li>{T("Lista en 5 días","Ready in 5 days")}</li>
+      <li>{T("Pago único por tu web","One-time payment")}</li>
+      <li>{T("Sin plantillas","No templates")}</li>
+      <li>{T("Dominio a tu nombre","Domain in your name")}</li>
+    </ul>
+    <div class="lanz">{T("Precio de lanzamiento para las 5 primeras clientas de cada plan","Launch pricing for the first 5 clients of each plan")}</div>
+  </div>
+  <div class="rv" style="position:relative;justify-self:center">
+    <div class="telefono"><iframe src="{EJEMPLO}" title="{T("Ejemplo","Example")}: lillyreyes.com" loading="lazy"></iframe></div>
+    <div class="etiqueta"><b>lillyreyes.com</b>{T("Plan Premium · desliza dentro ↕","Premium plan · scroll inside ↕")}</div>
+  </div>
+</header>
+
+<section class="suave" aria-labelledby="t-publico"><div class="wrap">
+  <div class="cabeza rv"><span class="eyebrow">{T("Para quién","Who it's for")}</span>
+    <h2 id="t-publico">{T("Hecha para el mundo de la <em>belleza</em>","Made for the <em>beauty</em> world")}</h2>
+    <p>{T("Nuestro enfoque son las uñas y la belleza, sin limitarnos a ese mercado.","Our focus is nails and beauty, but we don't stop there.")}</p></div>
+  <div class="publico">
+    {"".join(f'<div class="tarjeta rv"><div class="icono">{ICON[i]}</div><h3>{h}</h3><p>{p}</p></div>' for i,h,p in publico)}
+  </div>
+</div></section>
+
+<section id="planes" aria-labelledby="t-planes"><div class="wrap">
+  <div class="cabeza rv"><span class="eyebrow">{T("Planes","Plans")}</span>
+    <h2 id="t-planes">{T("Elige tu plan. <em>Crece cuando quieras.</em>","Pick your plan. <em>Grow whenever you want.</em>")}</h2>
+    <p>{T("Las tres opciones se entregan en 5 días y funcionan en teléfono, tablet y computadora.","All three are delivered in 5 days and work on phones, tablets and computers.")}</p></div>
+  <div class="planes">
+    {"".join(plan_html(p) for p in planes)}
+  </div>
+  <div class="condiciones rv">
+    <div><b>50% / 50%</b>{T("Anticipo para empezar y el resto antes de publicar.","Deposit to start, the rest before launch.")}</div>
+    <div><b>{T("2 rondas","2 rounds")}</b>{T("De ajustes incluidas dentro de lo acordado.","Of changes included within scope.")}</div>
+    <div><b>{T("Tu dominio","Your domain")}</b>{T("A tu nombre, con tu control y tu acceso.","In your name, under your control.")}</div>
+    <div><b>{T("Instrucciones","Instructions")}</b>{T("Te enseñamos a manejar lo acordado.","We show you how to manage what we agreed.")}</div>
+  </div>
+  <p class="letra rv">{T("Los precios de lanzamiento son para las 5 primeras clientas de cada plan; después aplica el precio regular. Stripe está sujeto a su aprobación y comisiones; Apple Pay y Google Pay dependen de su disponibilidad. Dominio, alojamiento y servicios externos pueden tener costo propio: te lo explicamos antes de contratar.","Launch prices are for the first 5 clients of each plan; after that, regular prices apply. Stripe is subject to its approval and fees; Apple Pay and Google Pay depend on availability. Domain, hosting and outside services may have their own cost: we explain it before you sign.")}</p>
+  <div class="mant rv"><b>$100</b><p>{T("<strong>Mantenimiento cuando lo necesites.</strong> Cada cambio menor (textos, precios, fotos, servicios o contacto) cuesta $100. Páginas nuevas, funciones o rediseños se cotizan aparte.","<strong>Maintenance when you need it.</strong> Each minor change (copy, prices, photos, services or contact) is $100. New pages, features or redesigns are quoted separately.")}</p></div>
+</div></section>
+
+<section class="suave" aria-labelledby="t-crece"><div class="wrap">
+  <div class="cabeza rv"><span class="eyebrow">{T("Tu web crece contigo","Your site grows with you")}</span>
+    <h2 id="t-crece">{T("Empieza hoy, <em>sube de plan</em> mañana","Start today, <em>upgrade</em> tomorrow")}</h2>
+    <p>{T("Si pasas a un plan superior, pagas solo la diferencia.","If you move up a plan, you only pay the difference.")}</p></div>
+  <div class="crece">
+    <div class="rv">
+      <table>
+        <thead><tr><th>{T("Cambio de plan","Plan change")}</th><th>{T("Con precio de lanzamiento","At launch price")}</th></tr></thead>
+        <tbody>
+          <tr><td>Essential → Professional</td><td class="num">$200</td></tr>
+          <tr><td>Professional → Premium</td><td class="num">$200</td></tr>
+          <tr><td>Essential → Premium</td><td class="num">$400</td></tr>
+        </tbody>
+      </table>
+      <p class="aparte">{T("Con precios regulares la diferencia es $200, $400 y $600. Tienda online, academia virtual, área privada, reservas avanzadas, blog, otro idioma o automatizaciones se cotizan aparte.","At regular prices the difference is $200, $400 and $600. Online store, online academy, members area, advanced booking, blog, another language or automations are quoted separately.")}</p>
+    </div>
+    <div class="tipos" id="ejemplos-tipos">
+      {"".join(f'<div class="tipo rv"><h3>{c}</h3><p><b>{T("Para empezar:","To start:")}</b> {a}<br><b>{T("Después:","Later:")}</b> {b}</p></div>' for c,a,b in tipos)}
+    </div>
+  </div>
+</div></section>
+
+<section id="ejemplos" aria-labelledby="t-ejemplos"><div class="wrap">
+  <div class="cabeza rv"><span class="eyebrow">{T("Ejemplos","Examples")}</span>
+    <h2 id="t-ejemplos">{T("Una web real, <em>hecha por nosotros</em>","A real site, <em>built by us</em>")}</h2></div>
+  <div class="ejemplos">
+    <div class="real rv">
+      <span class="eyebrow">{T("Plan Premium","Premium plan")}</span>
+      <h3>lillyreyes.com</h3>
+      <p>{T("Web de una educadora y manicurista con servicios, cursos, galería y pagos online.","Site for a nail educator and nail tech with services, courses, a gallery and online payments.")}</p>
+      <a class="btn" href="{EJEMPLO}" target="_blank" rel="noopener">{T("Visitar la web ↗","Visit the site ↗")}</a>
+    </div>
+    <div class="tarjeta rv">
+      <div class="icono">{ICON["laptop"]}</div>
+      <h3>{T("Pronto, más ejemplos","More examples coming soon")}</h3>
+      <p>{T("Estamos preparando webs de muestra para una manicurista independiente, una educadora con catálogo de cursos y una tienda de productos de uñas.","We're preparing sample sites for an independent nail tech, an educator with a course catalog and a nail products store.")}</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="suave" id="studio" aria-labelledby="t-studio"><div class="wrap studio">
+  <div class="intro rv"><span class="eyebrow">Creative Studio</span>
+    <h2 id="t-studio">{T("Antes de diseñar, <em>entendemos tu negocio</em>","Before we design, <em>we get to know your business</em>")}</h2>
+    <p>{T("Nuestro Creative Studio nace de la experiencia práctica en uñas y belleza. Te ayudamos a que tu imagen, tus textos y tu forma de vender tengan coherencia. Se cotiza según tu proyecto.","Our Creative Studio comes from hands-on experience in nails and beauty. We help your image, your copy and the way you sell fit together. Quoted per project.")}</p>
+    <div class="acciones"><a class="btn btn-linea" href="{wa(T("Hola, quiero saber más del Creative Studio.","Hi, I'd like to know more about the Creative Studio."))}" target="_blank" rel="noopener">{T("Pedir cotización","Request a quote")}</a></div>
+  </div>
+  <ul class="servicios">
+    {"".join(f'<li class="rv"><b>{h}</b>{p}</li>' for h,p in studio)}
+  </ul>
+</div></section>
+
+<section aria-labelledby="t-pasos"><div class="wrap">
+  <div class="cabeza rv"><span class="eyebrow">{T("Cómo trabajamos","How we work")}</span>
+    <h2 id="t-pasos">{T("Tu web en <em>5 días</em>","Your site in <em>5 days</em>")}</h2></div>
+  <div class="pasos">
+    {"".join(f'<div class="paso rv"><h3>{h}</h3><p>{p}</p></div>' for h,p in pasos)}
+  </div>
+  <p class="plazo rv">{T("Los 5 días cuentan desde que recibimos tu anticipo.","The 5 days start once we receive your deposit.")}</p>
+</div></section>
+
+<section class="suave" id="contacto" aria-labelledby="t-contacto"><div class="wrap">
+  <div class="cabeza rv"><span class="eyebrow">{T("Empecemos","Let's start")}</span>
+    <h2 id="t-contacto">{T("Cuéntanos de tu negocio","Tell us about your business")}</h2>
+    <p>{T("Responde lo que puedas. Al enviar, se abre WhatsApp con tus respuestas listas.","Answer what you can. When you send it, WhatsApp opens with your answers ready.")}</p></div>
+  <form class="form rv" id="diagnostico" novalidate>
+    <div class="dos">
+      <div class="campo"><label for="f-nombre">{form_labels["nombre"]}</label><input type="text" id="f-nombre" name="nombre" autocomplete="name" required></div>
+      <div class="campo"><label for="f-negocio">{form_labels["negocio"]}</label><input type="text" id="f-negocio" name="negocio"></div>
+    </div>
+    <fieldset class="campo"><legend>{form_labels["tipo"]}</legend><div class="opciones">{rad("tipo", tipos_val)}</div></fieldset>
+    <div class="campo"><label for="f-plan">{form_labels["plan"]}</label>
+      <select id="f-plan" name="plan">{"".join(f"<option>{v}</option>" for v in planes_val)}</select></div>
+    <div class="campo"><label for="f-q1">{form_labels["q1"]}</label><input type="text" id="f-q1" name="q1"></div>
+    <div class="campo"><label for="f-q2">{form_labels["q2"]}</label><input type="text" id="f-q2" name="q2"></div>
+    <div class="campo"><label for="f-q3">{form_labels["q3"]}</label><input type="text" id="f-q3" name="q3"></div>
+    <fieldset class="campo"><legend>{form_labels["q4"]}</legend><div class="opciones">{chk("q4", q4_val)}</div></fieldset>
+    <fieldset class="campo"><legend>{form_labels["q5"]}</legend><div class="opciones">{chk("q5", q5_val)}</div></fieldset>
+    <div class="campo"><label for="f-q6">{form_labels["q6"]}</label><textarea id="f-q6" name="q6"></textarea></div>
+    <button class="btn btn-osc" type="submit">{T("Enviar por WhatsApp","Send on WhatsApp")}</button>
+    <p class="privado">{T("No guardamos tus respuestas: se abren en tu WhatsApp y tú decides si las envías.","We don't store your answers: they open in your WhatsApp and you decide whether to send them.")}</p>
+  </form>
+</div></section>
+
+<section aria-labelledby="t-faq"><div class="wrap">
+  <div class="cabeza rv"><span class="eyebrow">{T("Preguntas","Questions")}</span><h2 id="t-faq">{T("Lo que más nos preguntan","What people ask most")}</h2></div>
+  <div class="faq rv">
+    {"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in faq)}
+  </div>
+</div></section>
+
+<div class="cierre rv">
+  <span class="eyebrow">LR Agency</span>
+  <h2>{T("Tu web, lista en 5 días.","Your website, ready in 5 days.")}</h2>
+  <p>{T("Escríbenos y te decimos qué plan te conviene.","Message us and we'll tell you which plan fits you.")}</p>
+  <a class="btn" href="{wa(T("Hola, quiero información sobre las webs.","Hi, I'd like information about your websites."))}" target="_blank" rel="noopener">{T("Escribir por WhatsApp","Message us on WhatsApp")}</a>
+</div>
+
+<footer>
+  <img src="{pre}img/lr-agency.webp" alt="LR Agency · Creative &amp; Digital Studio" width="180" height="102" style="margin-bottom:14px">
+  <p><a href="#planes">{T("Planes","Plans")}</a>·<a href="#studio">Creative Studio</a>·<a href="#contacto">{T("Contacto","Contact")}</a>·<a href="{otro}" lang="{T("en","es")}">{T("English","Español")}</a></p>
+  <p style="margin-top:10px">© 2026 LR Agency · Book With Roma</p>
+</footer>
+
+<script>
+(function(){{
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){{
+    es.forEach(function(e){{ if(e.isIntersecting){{ e.target.classList.add('on'); io.unobserve(e.target); }} }});
+  }},{{rootMargin:'0px 0px -8% 0px'}}) : null;
+  document.querySelectorAll('.rv').forEach(function(el){{ io ? io.observe(el) : el.classList.add('on'); }});
+  var L = {js_labels};
+  var f = document.getElementById('diagnostico');
+  f.addEventListener('submit', function(ev){{
+    ev.preventDefault();
+    var n = f.nombre.value.trim();
+    if(!n){{ f.nombre.focus(); f.nombre.setAttribute('aria-invalid','true'); return; }}
+    var lines = [{json.dumps(saludo, ensure_ascii=False)}, ''];
+    function add(k, v){{ if(v) lines.push('• ' + L[k] + ' ' + v); }}
+    add('nombre', n); add('negocio', f.negocio.value.trim());
+    var t = f.querySelector('input[name=tipo]:checked'); add('tipo', t && t.value);
+    add('plan', f.plan.value);
+    ['q1','q2','q3'].forEach(function(k){{ add(k, f[k].value.trim()); }});
+    ['q4','q5'].forEach(function(k){{
+      add(k, Array.prototype.map.call(f.querySelectorAll('input[name='+k+']:checked'), function(i){{return i.value}}).join(', '));
+    }});
+    add('q6', f.q6.value.trim());
+    var url = 'https://wa.me/{WA}?text=' + encodeURIComponent(lines.join('\\n'));
+    var w = window.open(url, '_blank'); if(w){{ w.opener = null; }} else {{ location.href = url; }}
+  }});
+}})();
+</script>
+</body>
+</html>
+'''
+    return html
+
+os.makedirs(os.path.join(OUT, "en"), exist_ok=True)
+open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(build("es"))
+open(os.path.join(OUT, "en", "index.html"), "w", encoding="utf-8").write(build("en"))
+print("ok")
