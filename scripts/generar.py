@@ -184,7 +184,7 @@ def build(L):
 <body id="inicio">
 
 <nav aria-label="{T("Principal","Main")}"><div class="wrap">
-  <a class="marca" href="#inicio"><img src="{pre}img/lr-monograma.webp" alt="" width="34" height="27">LR Agency <small>· {T("Webs a medida","Custom websites")}</small></a>
+  <a class="marca" href="#inicio"><img src="{pre}img/lr-monograma.webp" alt="" width="36" height="27">LR Agency <small>· {T("Webs a medida","Custom websites")}</small></a>
   <div class="menu">
     <a class="ocultable" href="#planes">{T("Planes","Plans")}</a>
     <a class="ocultable" href="#ejemplos">{T("Ejemplos","Examples")}</a>

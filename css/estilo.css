@@ -28,7 +28,7 @@ h1 em,h2 em{font-style:italic;color:var(--moka)}
 nav{position:sticky;top:0;z-index:20;background:rgba(248,245,240,.88);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--linea)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:600;font-size:19px}
-.marca img{width:34px;height:auto}
+.marca img{width:36px;height:auto;flex:none}
 .marca small{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--gris)}
 .menu{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:500}
 .menu a{text-decoration:none}
