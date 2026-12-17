@@ -6,6 +6,7 @@ OUT = sys.argv[1]
 WA = "13053216122"  # +1 (305) 321-6122, dado por Raudael el 16 dic
 DOMINIO = "lragencyweb.com"  # confirmado por Raudael el 16 dic
 EJEMPLO = "https://lillyreyes.com"
+TIENDA = "https://lrproline.com"
 
 ICON = {
  "laptop": '<svg viewBox="0 0 48 48"><rect x="9" y="10" width="30" height="20" rx="2"/><path d="M4 36h40l-3 4H7z"/><path d="M20 36h8"/></svg>',
@@ -135,8 +136,8 @@ def build(L):
        T("Sí. Pagas solo la diferencia entre tu plan y el nuevo, siempre que el alcance sea el mismo.",
          "Yes. You only pay the difference between your plan and the new one, as long as the scope stays the same.")),
       (T("¿Puedo ver una web terminada?","Can I see a finished site?"),
-       T(f'Sí: <a href="{EJEMPLO}" target="_blank" rel="noopener">lillyreyes.com</a> es una web Premium hecha por nosotros.',
-         f'Yes: <a href="{EJEMPLO}" target="_blank" rel="noopener">lillyreyes.com</a> is a Premium site we built.')),
+       T(f'Sí: <a href="{EJEMPLO}" target="_blank" rel="noopener">lillyreyes.com</a> es una web Premium hecha por nosotros, y <a href="{TIENDA}" target="_blank" rel="noopener">lrproline.com</a> es una tienda online.',
+         f'Yes: <a href="{EJEMPLO}" target="_blank" rel="noopener">lillyreyes.com</a> is a Premium site we built, and <a href="{TIENDA}" target="_blank" rel="noopener">lrproline.com</a> is an online store.')),
     ]
 
     chk = lambda name, vals: "".join(f'<label><input type="checkbox" name="{name}" value="{v}"> {v}</label>' for v in vals)
@@ -178,7 +179,7 @@ def build(L):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="{pre}css/estilo.css?v=2">
+<link rel="stylesheet" href="{pre}css/estilo.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body id="inicio">
@@ -203,6 +204,7 @@ def build(L):
       <a class="btn btn-osc" href="#contacto">{T("Quiero mi web","Get my website")}</a>
       <a class="btn btn-linea" href="{EJEMPLO}" target="_blank" rel="noopener">{T("Ver un ejemplo real ↗","See a real example ↗")}</a>
     </div>
+    <p class="otro">{T(f'Otro ejemplo, distinto: <a href="{TIENDA}" target="_blank" rel="noopener">lrproline.com</a>, una tienda online ↗',f'Another, different example: <a href="{TIENDA}" target="_blank" rel="noopener">lrproline.com</a>, an online store ↗')}</p>
     <ul class="sellos">
       <li>{T("Lista en 5 días","Ready in 5 days")}</li>
       <li>{T("Pago único por tu web","One-time payment")}</li>
@@ -267,7 +269,7 @@ def build(L):
 
 <section id="ejemplos" aria-labelledby="t-ejemplos"><div class="wrap">
   <div class="cabeza rv"><span class="eyebrow">{T("Ejemplos","Examples")}</span>
-    <h2 id="t-ejemplos">{T("Una web real, <em>hecha por nosotros</em>","A real site, <em>built by us</em>")}</h2></div>
+    <h2 id="t-ejemplos">{T("Webs reales, <em>hechas por nosotros</em>","Real sites, <em>built by us</em>")}</h2></div>
   <div class="ejemplos">
     <div class="real rv">
       <span class="eyebrow">{T("Plan Premium","Premium plan")}</span>
@@ -275,10 +277,11 @@ def build(L):
       <p>{T("Web de una educadora y manicurista con servicios, cursos, galería y pagos online.","Site for a nail educator and nail tech with services, courses, a gallery and online payments.")}</p>
       <a class="btn" href="{EJEMPLO}" target="_blank" rel="noopener">{T("Visitar la web ↗","Visit the site ↗")}</a>
     </div>
-    <div class="tarjeta rv">
-      <div class="icono">{ICON["laptop"]}</div>
-      <h3>{T("Pronto, más ejemplos","More examples coming soon")}</h3>
-      <p>{T("Estamos preparando webs de muestra para una manicurista independiente, una educadora con catálogo de cursos y una tienda de productos de uñas.","We're preparing sample sites for an independent nail tech, an educator with a course catalog and a nail products store.")}</p>
+    <div class="real tienda rv">
+      <span class="eyebrow">{T("Tienda online","Online store")}</span>
+      <h3>lrproline.com</h3>
+      <p>{T("Tienda de productos profesionales para uñas con catálogo por categorías, carrito, pago seguro, cuenta de cliente y versión en inglés.","Professional nail supply store with a catalog by category, a cart, secure checkout, customer accounts and an English version.")}</p>
+      <a class="btn" href="{TIENDA}" target="_blank" rel="noopener">{T("Visitar la tienda ↗","Visit the store ↗")}</a>
     </div>
   </div>
 </div></section>

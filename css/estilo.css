@@ -115,13 +115,18 @@ td.num{font-family:var(--serif);font-size:18px;white-space:nowrap}
 .aparte{margin-top:14px;color:var(--gris);font-size:14px}
 
 /* Ejemplos */
-.ejemplos{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+.ejemplos{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 @media(max-width:880px){.ejemplos{grid-template-columns:1fr}}
 .real{background:var(--espresso);color:var(--marfil);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:12px}
 .real .eyebrow{color:var(--taupe)}
 .real h3{font-size:30px}
 .real p{color:rgba(248,245,240,.78);font-size:15px}
-.real .btn{align-self:flex-start;margin-top:8px;background:var(--marfil);color:var(--espresso)}
+.real .btn{align-self:flex-start;margin-top:auto;background:var(--marfil);color:var(--espresso)}
+.real.tienda{background:var(--moka)}
+.real.tienda .eyebrow{color:var(--beige)}
+.real.tienda p{color:rgba(255,253,250,.85)}
+.otro{margin-top:14px;font-size:14px;color:var(--gris)}
+.otro a{color:var(--espresso);font-weight:600;text-decoration-color:var(--taupe);text-underline-offset:3px}
 .tipos{display:grid;gap:12px}
 .tipo{background:var(--blanco);border:1px solid var(--linea);border-radius:20px;padding:18px 20px}
 .tipo h3{font-size:18px;margin-bottom:6px}
