@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrevista para tu web · LR Agency</title>
+<meta name="description" content="Cuéntanos sobre tu negocio y creamos tu web profesional.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F8F5F0">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
+<link rel="stylesheet" href="../css/estilo.css?v=5">
+<!-- Página estática (no la genera scripts/generar.py). Adaptada de tusalon/entrevista-bwr:
+     mismo formulario y mismo destino (descarga un archivo con las respuestas y se manda por WhatsApp).
+     ?negocio=Nombre rellena el nombre del negocio; ?wa=número cambia el WhatsApp de destino. -->
+</head>
+<body class="pag-entrevista">
+
+<nav aria-label="Principal"><div class="wrap">
+  <a class="marca" href="../"><img src="../img/lr-monograma.webp" alt="" width="36" height="27">LR Agency <small>· Webs a medida</small></a>
+  <div class="menu">
+    <a class="btn btn-osc" id="nav-wa" href="https://wa.me/15156450340" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</div></nav>
+
+<div class="wrap entrevista">
+<header class="cabeza">
+  <span class="eyebrow">Entrevista</span>
+  <h1>Tu web empieza <em>aquí</em></h1>
+  <p id="saludo">Rellena esto a tu ritmo (5 a 10 minutos). Con tus respuestas creamos tu web profesional.</p>
+</header>
+
+<form id="f" class="form">
+  <section class="bloque">
+    <h2>1 · Tu negocio</h2>
+    <div class="campo"><label for="e-negocio">Nombre del negocio *</label><input type="text" id="e-negocio" name="negocio" required></div>
+    <div class="campo"><label for="e-duena">Tu nombre (la dueña o el dueño) *</label><input type="text" id="e-duena" name="duena" required autocomplete="name"></div>
+    <div class="campo"><label for="e-ciudad">Ciudad y país *</label><input type="text" id="e-ciudad" name="ciudad" required placeholder="Ej: Miami, EE. UU."></div>
+    <div class="campo"><label for="e-quehace">¿Qué haces? <span>(uñas, pestañas, cabello…)</span></label><input type="text" id="e-quehace" name="quehace"></div>
+    <div class="campo"><label for="e-diferencia">¿Qué te hace diferente? <span>(tu frase, lo que te dicen tus clientas)</span></label><textarea id="e-diferencia" name="diferencia" placeholder="Ej: manicura rusa con acabado natural, atención 100 % personalizada…"></textarea></div>
+  </section>
+
+  <section class="bloque">
+    <h2>2 · Tu estilo</h2>
+    <div class="campo"><label for="e-instagram">Tu Instagram *</label><input type="text" id="e-instagram" name="instagram" required placeholder="@tunegocio"></div>
+    <div class="campo"><label for="e-colores">Colores que te gustan para tu web <span>(o «los de mi Instagram»)</span></label><input type="text" id="e-colores" name="colores" placeholder="Ej: rosa y dorado, tonos nude…"></div>
+    <div class="dos">
+      <div class="campo"><label for="e-logo">¿Tienes logo?</label><select id="e-logo" name="logo"><option>No</option><option>Sí (lo mando por WhatsApp)</option></select></div>
+      <div class="campo"><label for="e-tono">¿Cómo quieres que se sienta tu web?</label><select id="e-tono" name="tono"><option>Elegante y de lujo</option><option>Dulce y femenina</option><option>Moderna y minimalista</option><option>Juvenil y divertida</option></select></div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <h2>3 · Qué llevará tu web</h2>
+    <p class="ayuda">Marca todo lo que quieres mostrar:</p>
+    <label class="check"><input type="checkbox" name="sec" value="Servicios y precios" checked><div><b>Servicios y precios</b><small>Tu lista de servicios con botón de reservar</small></div></label>
+    <label class="check"><input type="checkbox" name="sec" value="Galería" checked><div><b>Galería de trabajos</b><small>Tus mejores fotos y enlace a Instagram</small></div></label>
+    <label class="check"><input type="checkbox" name="sec" value="Sobre mí" checked><div><b>Sobre mí</b><small>Tu historia y tus números (años, clientas…)</small></div></label>
+    <label class="check"><input type="checkbox" name="sec" value="Higiene"><div><b>Higiene y proceso</b><small>Esterilización, materiales, técnica</small></div></label>
+    <label class="check"><input type="checkbox" name="sec" value="Cómo reservar" checked><div><b>Cómo reservar</b><small>Pasos y tu política de citas</small></div></label>
+    <label class="check" id="chk-cursos"><input type="checkbox" name="sec" value="Cursos"><div><b>Cursos o talleres</b><small>Si enseñas, online o presencial</small></div></label>
+    <label class="check" id="chk-regalo"><input type="checkbox" name="sec" value="Tarjetas regalo"><div><b>Tarjetas regalo</b><small>Para que regalen tus servicios</small></div></label>
+    <label class="check" id="chk-codigos"><input type="checkbox" name="sec" value="Códigos"><div><b>Códigos de descuento o tiendas</b><small>Marcas aliadas, Amazon, SHEIN…</small></div></label>
+    <label class="check"><input type="checkbox" name="sec" value="Dónde estamos" checked><div><b>Dónde estamos</b><small>Dirección, horario y mapa</small></div></label>
+
+    <div class="campo condicional" id="cond-cursos"><label for="e-cursos">Cuéntame de tus cursos <span>(nombre, precio, online o presencial)</span></label><textarea id="e-cursos" name="cursos"></textarea></div>
+    <div class="campo condicional" id="cond-regalo"><label for="e-regalo">Tarjetas regalo: importes y cómo se pagan</label><textarea id="e-regalo" name="regalo" placeholder="Ej: $40 y $80, pago por Zelle"></textarea></div>
+    <div class="campo condicional" id="cond-codigos"><label for="e-codigos">Códigos o tiendas que quieres mostrar</label><textarea id="e-codigos" name="codigos"></textarea></div>
+  </section>
+
+  <section class="bloque">
+    <h2>4 · Servicios y precios</h2>
+    <div class="campo"><label for="e-servicios">Escribe uno por línea: servicio – precio</label><textarea id="e-servicios" name="servicios" style="min-height:130px" placeholder="Manicura rusa – $45&#10;Uñas acrílicas – desde $60&#10;Pedicura spa – $50"></textarea></div>
+  </section>
+
+  <section class="bloque">
+    <h2>5 · Reservas</h2>
+    <fieldset class="campo"><legend>¿Cómo reservan tus clientas?</legend>
+      <div class="radio-g">
+        <label class="check"><input type="radio" name="reserva" value="App de reservas" checked><div><b>Con mi app de reservas</b></div></label>
+        <label class="check"><input type="radio" name="reserva" value="WhatsApp"><div><b>Por WhatsApp</b></div></label>
+        <label class="check"><input type="radio" name="reserva" value="Ambos"><div><b>Las dos cosas</b></div></label>
+      </div>
+    </fieldset>
+    <div class="campo"><label for="e-wa">Tu WhatsApp de reservas <span>(con código de país)</span></label><input type="tel" id="e-wa" name="wa_negocio" placeholder="+1 786 555 0000"></div>
+    <div class="campo"><label for="e-politica">Tu política de citas <span>(anticipo, cancelaciones, retrasos)</span></label><textarea id="e-politica" name="politica"></textarea></div>
+  </section>
+
+  <section class="bloque">
+    <h2>6 · Sobre ti</h2>
+    <div class="campo"><label for="e-bio">Tu historia en pocas líneas</label><textarea id="e-bio" name="bio" placeholder="Cómo empezaste, qué te apasiona…"></textarea></div>
+    <div class="campo"><label for="e-cifras">Tus números <span>(años de experiencia, clientas atendidas, certificados…)</span></label><textarea id="e-cifras" name="cifras" placeholder="Ej: 8 años de experiencia, +5000 clientas"></textarea></div>
+  </section>
+
+  <section class="bloque">
+    <h2>7 · Contacto</h2>
+    <div class="campo"><label for="e-direccion">Dirección del estudio</label><input type="text" id="e-direccion" name="direccion"></div>
+    <div class="campo"><label for="e-horario">Horario</label><input type="text" id="e-horario" name="horario" placeholder="Ej: L–V 9:00–18:00, S 9:00–14:00"></div>
+    <div class="campo"><label for="e-redes">Otras redes <span>(TikTok, Facebook…)</span></label><input type="text" id="e-redes" name="redes"></div>
+    <div class="dos">
+      <div class="campo"><label for="e-dominio">¿Tienes dominio propio? <span>(ej: tunegocio.com)</span></label><input type="text" id="e-dominio" name="dominio" placeholder="No / tunegocio.com"></div>
+      <div class="campo"><label for="e-idiomas">¿Tu web en…?</label><select id="e-idiomas" name="idiomas"><option>Solo español</option><option>Español e inglés</option></select></div>
+    </div>
+  </section>
+
+  <div class="fotos"><b>Las fotos van por WhatsApp:</b> cuando termines, mándanos tu mejor foto tuya, de 6 a 10 de tus trabajos y una del estudio si tienes. Y tu logo, si lo tienes.</div>
+
+  <p class="error" id="err" hidden>Falta rellenar los campos marcados con *</p>
+  <button type="submit" class="btn btn-osc">Terminar y enviar</button>
+  <p class="privado">Tus respuestas no se guardan en ningún sitio: se descargan en tu teléfono y tú nos las mandas por WhatsApp.</p>
+</form>
+
+<div id="final" class="form" hidden>
+  <h2>¡Listo! Último paso</h2>
+  <p>Se descargó un archivo con tus respuestas. Mándanoslo por WhatsApp junto con tus fotos y empezamos con tu web.</p>
+  <div class="acciones">
+    <a id="btn-wa" class="btn btn-osc" target="_blank" rel="noopener">Abrir WhatsApp</a>
+    <button id="btn-share" class="btn btn-linea" type="button">Compartir el archivo</button>
+    <button id="btn-descargar" class="btn btn-linea" type="button">Descargar otra vez</button>
+  </div>
+</div>
+</div>
+
+<footer>
+  <img src="../img/lr-agency.webp" alt="LR Agency · Creative &amp; Digital Studio" width="180" height="102" style="margin-bottom:14px">
+  <p><a href="../">Inicio</a>·<a href="../#planes">Planes</a>·<a href="../pagar/">Pagar</a></p>
+  <p style="margin-top:10px">© 2026 LR Agency · Book With Roma</p>
+</footer>
+
+<script>
+(function(){
+// WhatsApp que recibe las entrevistas (con código de país, solo dígitos). Mismo número que el formulario anterior.
+var WHATSAPP = "15156450340";
+
+var params = new URLSearchParams(location.search);
+if (params.get("wa")) WHATSAPP = params.get("wa").replace(/\D/g, "");
+document.getElementById("nav-wa").href = "https://wa.me/" + WHATSAPP;
+var negocioParam = (params.get("negocio") || "").trim();
+if (negocioParam) {
+  document.querySelector("[name=negocio]").value = negocioParam;
+  document.getElementById("saludo").textContent = "Hola, " + negocioParam + ". Rellena esto a tu ritmo (5 a 10 minutos) y creamos tu web profesional.";
+}
+
+[["chk-cursos","cond-cursos"],["chk-regalo","cond-regalo"],["chk-codigos","cond-codigos"]].forEach(function(p){
+  document.getElementById(p[0]).querySelector("input").addEventListener("change", function(){
+    document.getElementById(p[1]).classList.toggle("visible", this.checked);
+  });
+});
+
+var mdBlob = null, mdNombre = "entrevista.md";
+
+function generarMD(fd){
+  function v(n){ return (fd.get(n)||"").toString().trim() || "—"; }
+  var secciones = fd.getAll("sec").join(", ") || "—";
+  var hoy = new Date().toLocaleDateString("es-ES");
+  return "# Entrevista web — " + v("negocio") + "\n\n" +
+  "Fecha: " + hoy + "\n\n" +
+  "## Negocio\n- Nombre: " + v("negocio") + "\n- Dueña/o: " + v("duena") + "\n- Ciudad: " + v("ciudad") + "\n- Qué hace: " + v("quehace") + "\n- Diferencia: " + v("diferencia") + "\n\n" +
+  "## Estilo\n- Instagram: " + v("instagram") + "\n- Colores: " + v("colores") + "\n- Logo: " + v("logo") + "\n- Tono: " + v("tono") + "\n\n" +
+  "## Secciones\n" + secciones + "\n\n" +
+  "## Servicios y precios\n" + v("servicios") + "\n\n" +
+  "## Reservas\n- Cómo: " + v("reserva") + "\n- WhatsApp del negocio: " + v("wa_negocio") + "\n- Política: " + v("politica") + "\n\n" +
+  "## Sobre mí\n- Bio: " + v("bio") + "\n- Cifras: " + v("cifras") + "\n\n" +
+  "## Cursos\n" + v("cursos") + "\n\n## Tarjetas regalo\n" + v("regalo") + "\n\n## Códigos y tiendas\n" + v("codigos") + "\n\n" +
+  "## Contacto\n- Dirección: " + v("direccion") + "\n- Horario: " + v("horario") + "\n- Redes: " + v("redes") + "\n- Dominio: " + v("dominio") + "\n- Idiomas: " + v("idiomas") + "\n";
+}
+
+function descargar(){
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(mdBlob);
+  a.download = mdNombre;
+  a.click();
+}
+
+document.getElementById("f").addEventListener("submit", function(e){
+  e.preventDefault();
+  if (!this.reportValidity()) { document.getElementById("err").hidden = false; return; }
+  var fd = new FormData(this);
+  var md = generarMD(fd);
+  var slug = (fd.get("negocio")||"negocio").toString().trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "negocio";
+  mdNombre = "entrevista-" + slug + ".md";
+  mdBlob = new Blob([md], {type:"text/markdown"});
+  descargar();
+  this.hidden = true;
+  document.getElementById("final").hidden = false;
+  var btnWa = document.getElementById("btn-wa");
+  if (WHATSAPP) {
+    btnWa.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("¡Hola! Terminé la entrevista para mi web. Te mando el archivo y mis fotos.");
+  } else {
+    btnWa.hidden = true;
+  }
+  window.scrollTo(0,0);
+});
+
+document.getElementById("btn-descargar").addEventListener("click", descargar);
+document.getElementById("btn-share").addEventListener("click", function(){
+  var file = new File([mdBlob], mdNombre, {type:"text/markdown"});
+  if (navigator.canShare && navigator.canShare({files:[file]})) {
+    navigator.share({files:[file], title:"Entrevista web"});
+  } else { descargar(); alert("Se descargó el archivo: adjúntalo en WhatsApp."); }
+});
+})();
+</script>
+</body>
+</html>

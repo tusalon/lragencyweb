@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="../css/estilo.css?v=4">
+<link rel="stylesheet" href="../css/estilo.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -30,10 +30,11 @@
 </div></nav>
 
 <section aria-labelledby="t-pagar"><div class="wrap">
-  <p class="aviso-pago" id="aviso-pago" hidden>¡Pago recibido! Te llega el recibo por email. Escríbenos por WhatsApp y empezamos.</p>
+  <div class="aviso-pago" id="aviso-pago" hidden><p>¡Pago recibido! Te llega el recibo por email. Escríbenos por WhatsApp y empezamos.</p><div id="aviso-entrevista" hidden><p>El siguiente paso es la entrevista de tu web: 5 a 10 minutos para contarnos de tu negocio.</p><a class="btn btn-osc" id="ir-entrevista" href="../entrevista/">Rellenar la entrevista</a></div></div>
   <div class="cabeza rv"><span class="eyebrow">Pagos</span>
     <h1 id="t-pagar" class="h-pago">Paga tu web <em>con tarjeta</em></h1>
     <p>Pago seguro con Stripe. Paga la parte que acordamos contigo: el 50% de anticipo para empezar o el 50% final antes de publicar.</p></div>
+  <div class="pago-negocio rv"><label for="negocio-pago">Nombre de tu negocio (opcional)</label><input type="text" id="negocio-pago" autocomplete="organization"></div>
   <div class="planes">
     <article class="plan pago rv">
         <h3>Essential</h3>
@@ -81,7 +82,14 @@
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
   },{rootMargin:'0px 0px -8% 0px'}) : null;
   document.querySelectorAll('.rv').forEach(function(el){ io ? io.observe(el) : el.classList.add('on'); });
-  if (/[?&]pago=ok/.test(location.search)) { var av = document.getElementById('aviso-pago'); av.hidden = false; }
+  if (/[?&]pago=ok/.test(location.search)) {
+    document.getElementById('aviso-pago').hidden = false;
+    var ult = {}; try { ult = JSON.parse(localStorage.getItem('lr_pago') || '{}'); } catch (e) {}
+    if (/-anticipo$/.test(ult.concepto || '')) {
+      document.getElementById('aviso-entrevista').hidden = false;
+      if (ult.negocio) document.getElementById('ir-entrevista').href = "../entrevista/" + '?negocio=' + encodeURIComponent(ult.negocio);
+    }
+  }
   var API = "https://uhfpwamazcqdjerwhhkf.supabase.co/functions/v1/pago-lragency";
   document.querySelectorAll('.btn-pagar').forEach(function(b){
     b.onclick = function(){
@@ -91,6 +99,8 @@
         if (!(v >= 1 && v <= 10000)) { alert("Escribe el monto que acordamos, en dólares."); m.focus(); return; }
         datos.monto = v;
       }
+      var n = document.getElementById('negocio-pago');
+      try { localStorage.setItem('lr_pago', JSON.stringify({concepto: datos.concepto, negocio: n ? n.value.trim() : ''})); } catch (e) {}
       var t = b.textContent; b.disabled = true; b.textContent = "Abriendo pago seguro…";
       fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(datos)})
         .then(function(r){ return r.json(); })

@@ -191,7 +191,7 @@ def build(L):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="{pre}css/estilo.css?v=4">
+<link rel="stylesheet" href="{pre}css/estilo.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body id="inicio">
@@ -438,6 +438,12 @@ def build_pagar(L):
                   + boton("otro", T("Pagar este monto", "Pay this amount"), "btn-osc", pedir_otro))
     else:
         b_otro = boton("otro", T("Pagar otro monto", "Pay another amount"), "btn-osc", pedir_otro)
+    entrevista = "../entrevista/" if es else "../../entrevista/"
+    campo_negocio = (f'<div class="pago-negocio rv"><label for="negocio-pago">{T("Nombre de tu negocio (opcional)","Your business name (optional)")}</label>'
+                     f'<input type="text" id="negocio-pago" autocomplete="organization"></div>') if PAGO_API else ""
+    msg_entrevista = T("El siguiente paso es la entrevista de tu web: 5 a 10 minutos para contarnos de tu negocio.",
+                       "Next step: the interview for your website, 5 to 10 minutes about your business (in Spanish).")
+    btn_entrevista = T("Rellenar la entrevista", "Fill in the interview")
     msg_ok = T("¡Pago recibido! Te llega el recibo por email. Escríbenos por WhatsApp y empezamos.",
                "Payment received! Your receipt is on its way by email. Message us on WhatsApp and we'll get started.")
     msg_err = T("No se pudo abrir el pago. Te llevamos a WhatsApp para ayudarte.",
@@ -462,7 +468,7 @@ def build_pagar(L):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="{pre}css/estilo.css?v=4">
+<link rel="stylesheet" href="{pre}css/estilo.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -477,10 +483,11 @@ def build_pagar(L):
 </div></nav>
 
 <section aria-labelledby="t-pagar"><div class="wrap">
-  <p class="aviso-pago" id="aviso-pago" hidden>{msg_ok}</p>
+  <div class="aviso-pago" id="aviso-pago" hidden><p>{msg_ok}</p><div id="aviso-entrevista" hidden><p>{msg_entrevista}</p><a class="btn btn-osc" id="ir-entrevista" href="{entrevista}">{btn_entrevista}</a></div></div>
   <div class="cabeza rv"><span class="eyebrow">{T("Pagos","Payments")}</span>
     <h1 id="t-pagar" class="h-pago">{T("Paga tu web <em>con tarjeta</em>","Pay for your website <em>by card</em>")}</h1>
     <p>{T("Pago seguro con Stripe. Paga la parte que acordamos contigo: el 50% de anticipo para empezar o el 50% final antes de publicar.","Secure payment through Stripe. Pay the part we agreed with you: the 50% deposit to start, or the final 50% before launch.")}</p></div>
+  {campo_negocio}
   <div class="planes">
     {tarjeta("Essential", False)}{tarjeta("Professional", False)}{tarjeta("Premium", True)}
   </div>
@@ -513,7 +520,14 @@ def build_pagar(L):
     es.forEach(function(e){{ if(e.isIntersecting){{ e.target.classList.add('on'); io.unobserve(e.target); }} }});
   }},{{rootMargin:'0px 0px -8% 0px'}}) : null;
   document.querySelectorAll('.rv').forEach(function(el){{ io ? io.observe(el) : el.classList.add('on'); }});
-  if (/[?&]pago=ok/.test(location.search)) {{ var av = document.getElementById('aviso-pago'); av.hidden = false; }}
+  if (/[?&]pago=ok/.test(location.search)) {{
+    document.getElementById('aviso-pago').hidden = false;
+    var ult = {{}}; try {{ ult = JSON.parse(localStorage.getItem('lr_pago') || '{{}}'); }} catch (e) {{}}
+    if (/-anticipo$/.test(ult.concepto || '')) {{
+      document.getElementById('aviso-entrevista').hidden = false;
+      if (ult.negocio) document.getElementById('ir-entrevista').href = {json.dumps(entrevista)} + '?negocio=' + encodeURIComponent(ult.negocio);
+    }}
+  }}
   var API = {json.dumps(PAGO_API)};
   document.querySelectorAll('.btn-pagar').forEach(function(b){{
     b.onclick = function(){{
@@ -523,6 +537,8 @@ def build_pagar(L):
         if (!(v >= 1 && v <= 10000)) {{ alert({json.dumps(msg_monto, ensure_ascii=False)}); m.focus(); return; }}
         datos.monto = v;
       }}
+      var n = document.getElementById('negocio-pago');
+      try {{ localStorage.setItem('lr_pago', JSON.stringify({{concepto: datos.concepto, negocio: n ? n.value.trim() : ''}})); }} catch (e) {{}}
       var t = b.textContent; b.disabled = true; b.textContent = {json.dumps(msg_abriendo, ensure_ascii=False)};
       fetch(API, {{method: 'POST', headers: {{'Content-Type': 'application/json'}}, body: JSON.stringify(datos)}})
         .then(function(r){{ return r.json(); }})
