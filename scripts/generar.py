@@ -8,6 +8,37 @@ DOMINIO = "lragencyweb.com"  # confirmado por Raudael el 16 dic
 EJEMPLO = "https://lillyreyes.com"
 TIENDA = "https://lrproline.com"
 
+# Precios: (regular, lanzamiento). Los usan los planes y la página de pagos.
+PRECIO = {"Essential": ("$800", "$600"), "Professional": ("$1,000", "$800"), "Premium": ("$1,400", "$1,000")}
+
+# Enlaces de pago de Stripe (Payment Links). Raudael los crea en su cuenta de Stripe
+# y los pega aquí, entre las comillas. Deben empezar por https://buy.stripe.com/
+# Mientras un enlace esté vacío, su botón abre WhatsApp para pedir el enlace.
+STRIPE = {
+    "Essential":    {"anticipo": "", "final": ""},   # $300 + $300
+    "Professional": {"anticipo": "", "final": ""},   # $400 + $400
+    "Premium":      {"anticipo": "", "final": ""},   # $500 + $500
+    "Essential → Professional": "",   # $200
+    "Professional → Premium": "",     # $200
+    "Essential → Premium": "",        # $400
+    "otro": "",   # enlace con "el cliente elige el monto" (mantenimiento, Creative Studio, etc.)
+}
+
+def _check_stripe():
+    vals = []
+    for v in STRIPE.values():
+        vals += list(v.values()) if isinstance(v, dict) else [v]
+    for v in vals:
+        if v and not v.startswith("https://buy.stripe.com/"):
+            sys.exit(f"Enlace de Stripe no válido (debe empezar por https://buy.stripe.com/): {v}")
+        if "/test_" in v:
+            print(f"AVISO: este enlace es de modo prueba y no cobra de verdad: {v}")
+_check_stripe()
+
+def mitad(precio):
+    n = int(precio.replace("$", "").replace(",", ""))
+    return f"${n // 2:,}"
+
 ICON = {
  "laptop": '<svg viewBox="0 0 48 48"><rect x="9" y="10" width="30" height="20" rx="2"/><path d="M4 36h40l-3 4H7z"/><path d="M20 36h8"/></svg>',
  "pluma": '<svg viewBox="0 0 48 48"><path d="M24 5l11 16-11 20-11-20z"/><circle cx="24" cy="23" r="3"/><path d="M24 5v15"/><path d="M17 42h14"/></svg>',
@@ -32,7 +63,7 @@ def build(L):
 <meta property="og:image" content="{base}img/lr-agency.png">''') if base else ""
 
     planes = [
-      dict(n="Essential", antes="$800", p="$600",
+      dict(n="Essential", antes=PRECIO["Essential"][0], p=PRECIO["Essential"][1],
            para=T("Para profesionales que quieren una presencia digital clara, mostrar sus servicios y recibir reservas por WhatsApp.",
                   "For professionals who want a clear online presence, to show their services and take bookings on WhatsApp."),
            inc=[T("Web de una página con tu foto y tu estilo","One-page site with your photo and your style"),
@@ -42,7 +73,7 @@ def build(L):
                 T("Contacto y mapa","Contact and map"),
                 T("Botón de WhatsApp para reservas","WhatsApp button for bookings"),
                 T("Tu propio dominio conectado, con HTTPS","Your own domain connected, with HTTPS")], mas=None, dest=False),
-      dict(n="Professional", antes="$1,000", p="$800",
+      dict(n="Professional", antes=PRECIO["Professional"][0], p=PRECIO["Professional"][1],
            para=T("Para profesionales y educadoras que necesitan presentar sus servicios o cursos de forma más completa y visual.",
                   "For professionals and educators who need a fuller, more visual presentation of their services or courses."),
            inc=[T("Diseño premium a medida","Premium custom design"),
@@ -50,7 +81,7 @@ def build(L):
                 T("Galería dinámica","Dynamic gallery"),
                 T("Fichas detalladas de cursos o servicios","Detailed pages for courses or services")],
            mas=T("Todo lo de Essential, más:","Everything in Essential, plus:"), dest=False),
-      dict(n="Premium", antes="$1,400", p="$1,000",
+      dict(n="Premium", antes=PRECIO["Premium"][0], p=PRECIO["Premium"][1],
            para=T("Para negocios que quieren cobrar y vender directo desde su web, con pagos online.",
                   "For businesses that want to take payments and sell directly from their site."),
            inc=[T("Pagos online con Stripe","Online payments with Stripe"),
@@ -121,8 +152,8 @@ def build(L):
        T("No. Cada web se diseña desde cero con tu identidad, tus colores y tu forma de trabajar. No repetimos la misma plantilla para todas.",
          "No. Every site is designed from scratch around your identity, your colors and the way you work. We never reuse one template for everyone.")),
       (T("¿Cómo se paga?","How does payment work?"),
-       T("50% de anticipo para empezar y 50% antes de publicar. El precio de tu plan es un pago único por el diseño y desarrollo.",
-         "50% deposit to start and 50% before launch. Your plan price is a one-time payment for design and development.")),
+       T(f'50% de anticipo para empezar y 50% antes de publicar. El precio de tu plan es un pago único por el diseño y desarrollo. Puedes pagar con tarjeta en nuestra <a href="{pre}pagar/">página de pagos</a>, con Stripe.',
+         f'50% deposit to start and 50% before launch. Your plan price is a one-time payment for design and development. You can pay by card on our <a href="pay/">payments page</a>, through Stripe.')),
       (T("¿Hay costos aparte?","Are there other costs?"),
        T("Puede haberlos: el dominio y su renovación anual, el alojamiento, las comisiones de Stripe y plataformas externas que elijas. Te los explicamos antes de contratar.",
          "There can be: the domain and its yearly renewal, hosting, Stripe fees and any outside platforms you choose. We explain them before you sign.")),
@@ -179,7 +210,7 @@ def build(L):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="{pre}css/estilo.css?v=3">
+<link rel="stylesheet" href="{pre}css/estilo.css?v=4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body id="inicio">
@@ -345,7 +376,7 @@ def build(L):
 
 <footer>
   <img src="{pre}img/lr-agency.webp" alt="LR Agency · Creative &amp; Digital Studio" width="180" height="102" style="margin-bottom:14px">
-  <p><a href="#planes">{T("Planes","Plans")}</a>·<a href="#studio">Creative Studio</a>·<a href="#contacto">{T("Contacto","Contact")}</a>·<a href="{otro}" lang="{T("en","es")}">{T("English","Español")}</a></p>
+  <p><a href="#planes">{T("Planes","Plans")}</a>·<a href="#studio">Creative Studio</a>·<a href="#contacto">{T("Contacto","Contact")}</a>·<a href="{T("pagar/","pay/")}">{T("Pagar","Pay")}</a>·<a href="{otro}" lang="{T("en","es")}">{T("English","Español")}</a></p>
   <p style="margin-top:10px">© 2026 LR Agency · Book With Roma</p>
 </footer>
 
@@ -381,7 +412,124 @@ def build(L):
 '''
     return html
 
+
+def build_pagar(L):
+    """Página de pagos: /pagar/ (español) y /en/pay/ (inglés)."""
+    es = L == "es"
+    T = (lambda a, b: a if es else b)
+    pre = "../" if es else "../../"
+    inicio = "../"
+    otro = "../en/pay/" if es else "../../pagar/"
+    base = f"https://{DOMINIO}/"
+
+    def boton(enlace, texto, clase, pedir):
+        if enlace:
+            return f'<a class="btn {clase}" href="{enlace}" target="_blank" rel="noopener">{texto}</a>'
+        return f'<a class="btn {clase}" href="{wa(pedir)}" target="_blank" rel="noopener">{texto} · {T("pedir enlace","ask for link")}</a>'
+
+    def tarjeta(n, dest):
+        total = PRECIO[n][1]; m = mitad(total); e = STRIPE[n]
+        cinta = f'<span class="cinta">{T("Como lillyreyes.com","Like lillyreyes.com")}</span>' if dest else ""
+        b1 = boton(e["anticipo"], T(f"Pagar anticipo · {m}", f"Pay deposit · {m}"), "btn-osc",
+                   T(f"Hola, quiero pagar el anticipo del plan {n} ({m}).", f"Hi, I'd like to pay the {n} plan deposit ({m})."))
+        b2 = boton(e["final"], T(f"Pagar el 50% final · {m}", f"Pay final 50% · {m}"), "btn-linea",
+                   T(f"Hola, quiero pagar el 50% final del plan {n} ({m}).", f"Hi, I'd like to pay the final 50% of the {n} plan ({m})."))
+        clase = "plan pago dest" if dest else "plan pago"
+        return f"""<article class="{clase} rv">{cinta}
+        <h3>{n}</h3>
+        <div class="precio">{total} <small>{T("en total","total")}</small></div>
+        <p class="nota">{T("50% para empezar y 50% antes de publicar","50% to start, 50% before launch")}</p>
+        <div class="botones">{b1}{b2}</div>
+      </article>"""
+
+    mejoras = [("Essential → Professional", "$200"), ("Professional → Premium", "$200"), ("Essential → Premium", "$400")]
+    filas = "".join(
+        f'<tr><td>{k}</td><td class="num">{v}</td><td>'
+        + boton(STRIPE[k], T("Pagar", "Pay"), "btn-linea",
+                T(f"Hola, quiero pagar la mejora {k} ({v}).", f"Hi, I'd like to pay the {k} upgrade ({v})."))
+        + '</td></tr>' for k, v in mejoras)
+    b_otro = boton(STRIPE["otro"], T("Pagar otro monto", "Pay another amount"), "btn-osc",
+                   T("Hola, quiero pagar un monto que acordamos.", "Hi, I'd like to pay an amount we agreed on."))
+
+    return f"""<!DOCTYPE html>
+<html lang="{L}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{T("Pagar tu web · LR Agency","Pay for your website · LR Agency")}</title>
+<meta name="description" content="{T("Paga con tarjeta el anticipo o el resto de tu web de LR Agency, con Stripe.","Pay your LR Agency website deposit or balance by card, through Stripe.")}">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{base}{T("pagar/","en/pay/")}">
+<link rel="alternate" hreflang="es" href="{base}pagar/">
+<link rel="alternate" hreflang="en" href="{base}en/pay/">
+<meta name="theme-color" content="#F8F5F0">
+<link rel="icon" type="image/png" href="{pre}img/favicon.png">
+<link rel="apple-touch-icon" href="{pre}img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
+<link rel="stylesheet" href="{pre}css/estilo.css?v=4">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<nav aria-label="{T("Principal","Main")}"><div class="wrap">
+  <a class="marca" href="{inicio}"><img src="{pre}img/lr-monograma.webp" alt="" width="36" height="27">LR Agency <small>· {T("Webs a medida","Custom websites")}</small></a>
+  <div class="menu">
+    <a class="ocultable" href="{inicio}#planes">{T("Planes","Plans")}</a>
+    <a class="idioma" href="{otro}" hreflang="{T("en","es")}" lang="{T("en","es")}">{T("EN","ES")}</a>
+    <a class="btn btn-osc" href="{wa(T("Hola, tengo una pregunta sobre mi pago.","Hi, I have a question about my payment."))}" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</div></nav>
+
+<section aria-labelledby="t-pagar"><div class="wrap">
+  <div class="cabeza rv"><span class="eyebrow">{T("Pagos","Payments")}</span>
+    <h1 id="t-pagar" class="h-pago">{T("Paga tu web <em>con tarjeta</em>","Pay for your website <em>by card</em>")}</h1>
+    <p>{T("Pago seguro con Stripe. Paga la parte que acordamos contigo: el 50% de anticipo para empezar o el 50% final antes de publicar.","Secure payment through Stripe. Pay the part we agreed with you: the 50% deposit to start, or the final 50% before launch.")}</p></div>
+  <div class="planes">
+    {tarjeta("Essential", False)}{tarjeta("Professional", False)}{tarjeta("Premium", True)}
+  </div>
+  <p class="letra rv">{T("Precios de lanzamiento para las 5 primeras clientas de cada plan. Al pulsar, se abre la página segura de Stripe y recibes el recibo en tu email. Los 5 días de trabajo cuentan desde que recibimos tu anticipo.","Launch prices for the first 5 clients of each plan. Tapping a button opens Stripe's secure checkout, and your receipt arrives by email. The 5 working days start once we receive your deposit.")}</p>
+</div></section>
+
+<section class="suave" aria-labelledby="t-mejoras"><div class="wrap">
+  <div class="cabeza rv"><span class="eyebrow">{T("Mejoras y otros pagos","Upgrades and other payments")}</span>
+    <h2 id="t-mejoras">{T("Sube de plan <em>o paga lo acordado</em>","Upgrade <em>or pay what we agreed</em>")}</h2></div>
+  <div class="pagos-extra">
+    <div class="rv">
+      <table>
+        <thead><tr><th>{T("Cambio de plan","Plan change")}</th><th>{T("Precio","Price")}</th><th></th></tr></thead>
+        <tbody>{filas}</tbody>
+      </table>
+    </div>
+    <div class="mant rv"><div><p>{T("<strong>Otro pago acordado.</strong> Mantenimiento, Creative Studio o cualquier monto que acordamos contigo por WhatsApp: escribes tú el monto.","<strong>Another agreed payment.</strong> Maintenance, Creative Studio or any amount we agreed on WhatsApp: you enter the amount.")}</p>{b_otro}</div></div>
+  </div>
+</div></section>
+
+<footer>
+  <img src="{pre}img/lr-agency.webp" alt="LR Agency · Creative &amp; Digital Studio" width="180" height="102" style="margin-bottom:14px">
+  <p><a href="{inicio}">{T("Inicio","Home")}</a>·<a href="{inicio}#planes">{T("Planes","Plans")}</a>·<a href="{otro}" lang="{T("en","es")}">{T("English","Español")}</a></p>
+  <p style="margin-top:10px">© 2026 LR Agency · Book With Roma</p>
+</footer>
+
+<script>
+(function(){{
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){{
+    es.forEach(function(e){{ if(e.isIntersecting){{ e.target.classList.add('on'); io.unobserve(e.target); }} }});
+  }},{{rootMargin:'0px 0px -8% 0px'}}) : null;
+  document.querySelectorAll('.rv').forEach(function(el){{ io ? io.observe(el) : el.classList.add('on'); }});
+}})();
+</script>
+</body>
+</html>
+"""
+
+
 os.makedirs(os.path.join(OUT, "en"), exist_ok=True)
+os.makedirs(os.path.join(OUT, "pagar"), exist_ok=True)
+os.makedirs(os.path.join(OUT, "en", "pay"), exist_ok=True)
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(build("es"))
 open(os.path.join(OUT, "en", "index.html"), "w", encoding="utf-8").write(build("en"))
+open(os.path.join(OUT, "pagar", "index.html"), "w", encoding="utf-8").write(build_pagar("es"))
+open(os.path.join(OUT, "en", "pay", "index.html"), "w", encoding="utf-8").write(build_pagar("en"))
 print("ok")

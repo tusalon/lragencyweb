@@ -190,3 +190,12 @@ footer a{margin:0 6px}
 .js .rv{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.lanz::before{animation:none}}
+/* Página de pagos */
+.h-pago{font-size:clamp(32px,5vw,52px);margin:12px 0}
+.plan.pago .botones{display:grid;gap:10px;margin-top:22px}
+.plan.pago .precio{margin-top:10px}
+.pagos-extra{display:grid;gap:24px;max-width:760px;margin:0 auto}
+.pagos-extra td{vertical-align:middle}
+.pagos-extra td .btn{padding:9px 18px;font-size:13px;white-space:nowrap}
+.pagos-extra .mant > div{display:grid;gap:14px;width:100%}
+.pagos-extra .mant .btn{justify-self:start}
