@@ -127,9 +127,9 @@ def build(L):
     ]
 
     faq = [
-      (T("¿De verdad está lista en 5 días?","Is it really ready in 5 days?"),
-       T("Sí, para los planes Essential, Professional y Premium. Los 5 días cuentan desde que recibimos tu anticipo. Para avanzar rápido, ten a mano tus fotos, textos y precios; si te falta algo, te ayudamos con nuestro Creative Studio. La aprobación de Stripe depende de Stripe.",
-         "Yes, for the Essential, Professional and Premium plans. The 5 days start once we receive your deposit. To move fast, have your photos, copy and prices handy; if something is missing, our Creative Studio can help. Stripe approval depends on Stripe.")),
+      (T("¿De verdad está lista en 5 días hábiles?","Is it really ready in 5 business days?"),
+       T("Sí, para los planes Essential, Professional y Premium. Los 5 días hábiles cuentan desde que recibimos tu anticipo, el cuestionario de inicio y tus materiales (textos, fotos, logo y precios). Para avanzar rápido, ten a mano tus fotos, textos y precios; si te falta algo, te ayudamos con nuestro Creative Studio. La aprobación de Stripe depende de Stripe.",
+         "Yes, for the Essential, Professional and Premium plans. The 5 business days start once we have your deposit, the kickoff questionnaire and your materials (copy, photos, logo and prices). To move fast, have your photos, copy and prices handy; if something is missing, our Creative Studio can help. Stripe approval depends on Stripe.")),
       (T("¿Usan plantillas?","Do you use templates?"),
        T("No. Cada web se diseña desde cero con tu identidad, tus colores y tu forma de trabajar. No repetimos la misma plantilla para todas.",
          "No. Every site is designed from scratch around your identity, your colors and the way you work. We never reuse one template for everyone.")),
@@ -181,11 +181,11 @@ def build(L):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{T("Webs a medida para belleza, lista en 5 días · LR Agency","Custom websites for beauty businesses, ready in 5 days · LR Agency")}</title>
-<meta name="description" content="{T("Diseñamos webs desde cero para manicuristas, educadoras y marcas de belleza. Lista en 5 días, desde $600 de pago único, con reservas por WhatsApp y cobro con tarjeta.","We design websites from scratch for nail techs, educators and beauty brands. Ready in 5 days, from a one-time $600, with WhatsApp bookings and card payments.")}">
+<title>{T("Webs a medida para belleza, lista en 5 días hábiles · LR Agency","Custom websites for beauty businesses, ready in 5 business days · LR Agency")}</title>
+<meta name="description" content="{T("Diseñamos webs desde cero para manicuristas, educadoras y marcas de belleza. Lista en 5 días hábiles, desde $600 de pago único, con reservas por WhatsApp y cobro con tarjeta.","We design websites from scratch for nail techs, educators and beauty brands. Ready in 5 business days, from a one-time $600, with WhatsApp bookings and card payments.")}">
 {propias}
 <meta property="og:title" content="{T("Tu negocio merece su propio espacio digital","Your business deserves its own digital space")}">
-<meta property="og:description" content="{T("Webs a medida para belleza, listas en 5 días.","Custom websites for beauty businesses, ready in 5 days.")}">
+<meta property="og:description" content="{T("Webs a medida para belleza, listas en 5 días hábiles.","Custom websites for beauty businesses, ready in 5 business days.")}">
 <meta name="theme-color" content="#F8F5F0">
 <link rel="icon" type="image/png" href="{pre}img/favicon.png">
 <link rel="apple-touch-icon" href="{pre}img/apple-touch-icon.png">
@@ -219,7 +219,7 @@ def build(L):
     </div>
     <p class="otro">{T(f'Otro ejemplo, distinto: <a href="{TIENDA}" target="_blank" rel="noopener">lrproline.com</a>, una tienda online ↗',f'Another, different example: <a href="{TIENDA}" target="_blank" rel="noopener">lrproline.com</a>, an online store ↗')}</p>
     <ul class="sellos">
-      <li>{T("Lista en 5 días","Ready in 5 days")}</li>
+      <li>{T("Lista en 5 días hábiles","Ready in 5 business days")}</li>
       <li>{T("Pago único por tu web","One-time payment")}</li>
       <li>{T("Sin plantillas","No templates")}</li>
       <li>{T("Dominio a tu nombre","Domain in your name")}</li>
@@ -244,7 +244,7 @@ def build(L):
 <section id="planes" aria-labelledby="t-planes"><div class="wrap">
   <div class="cabeza rv"><span class="eyebrow">{T("Planes","Plans")}</span>
     <h2 id="t-planes">{T("Elige tu plan. <em>Crece cuando quieras.</em>","Pick your plan. <em>Grow whenever you want.</em>")}</h2>
-    <p>{T("Las tres opciones se entregan en 5 días y funcionan en teléfono, tablet y computadora.","All three are delivered in 5 days and work on phones, tablets and computers.")}</p></div>
+    <p>{T("Las tres opciones se entregan en 5 días hábiles y funcionan en teléfono, tablet y computadora.","All three are delivered in 5 business days and work on phones, tablets and computers.")}</p></div>
   <div class="planes">
     {"".join(plan_html(p) for p in planes)}
   </div>
@@ -312,11 +312,11 @@ def build(L):
 
 <section aria-labelledby="t-pasos"><div class="wrap">
   <div class="cabeza rv"><span class="eyebrow">{T("Cómo trabajamos","How we work")}</span>
-    <h2 id="t-pasos">{T("Tu web en <em>5 días</em>","Your site in <em>5 days</em>")}</h2></div>
+    <h2 id="t-pasos">{T("Tu web en <em>5 días hábiles</em>","Your site in <em>5 business days</em>")}</h2></div>
   <div class="pasos">
     {"".join(f'<div class="paso rv"><h3>{h}</h3><p>{p}</p></div>' for h,p in pasos)}
   </div>
-  <p class="plazo rv">{T("Los 5 días cuentan desde que recibimos tu anticipo.","The 5 days start once we receive your deposit.")}</p>
+  <p class="plazo rv">{T("Los 5 días hábiles cuentan desde que recibimos tu anticipo, el cuestionario de inicio y tus materiales.","The 5 business days start once we have your deposit, the kickoff questionnaire and your materials.")}</p>
 </div></section>
 
 <section class="suave" id="contacto" aria-labelledby="t-contacto"><div class="wrap">
@@ -351,7 +351,7 @@ def build(L):
 
 <div class="cierre rv">
   <span class="eyebrow">LR Agency</span>
-  <h2>{T("Tu web, lista en 5 días.","Your website, ready in 5 days.")}</h2>
+  <h2>{T("Tu web, lista en 5 días hábiles.","Your website, ready in 5 business days.")}</h2>
   <p>{T("Escríbenos y te decimos qué plan te conviene.","Message us and we'll tell you which plan fits you.")}</p>
   <a class="btn" href="{wa(T("Hola, quiero información sobre las webs.","Hi, I'd like information about your websites."))}" target="_blank" rel="noopener">{T("Escribir por WhatsApp","Message us on WhatsApp")}</a>
 </div>
@@ -506,7 +506,7 @@ def build_pagar(L):
   <div class="planes">
     {tarjeta("Essential", False)}{tarjeta("Professional", False)}{tarjeta("Premium", True)}
   </div>
-  <p class="letra rv">{T("Precios de lanzamiento para las 5 primeras clientas de cada plan. Pagas con tarjeta, Apple Pay o Google Pay en la página segura de Stripe y recibes el recibo en tu email. Los 5 días de trabajo cuentan desde que recibimos tu anticipo.","Launch prices for the first 5 clients of each plan. You pay by card, Apple Pay or Google Pay on Stripe's secure checkout, and your receipt arrives by email. The 5 working days start once we receive your deposit.")}</p>
+  <p class="letra rv">{T("Precios de lanzamiento para las 5 primeras clientas de cada plan. Pagas con tarjeta, Apple Pay o Google Pay en la página segura de Stripe y recibes el recibo en tu email. Los 5 días hábiles de trabajo cuentan desde que recibimos tu anticipo, el cuestionario de inicio y tus materiales (textos, fotos, logo y precios).","Launch prices for the first 5 clients of each plan. You pay by card, Apple Pay or Google Pay on Stripe's secure checkout, and your receipt arrives by email. The 5 business days start once we have your deposit, the kickoff questionnaire and your materials (copy, photos, logo and prices).")}</p>
 </div></section>
 
 <section class="suave" aria-labelledby="t-mejoras"><div class="wrap">
