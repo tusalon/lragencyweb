@@ -78,14 +78,13 @@ def build(L):
         lis = (f'<li class="mas">{pl["mas"]}</li>' if pl["mas"] else "") + "".join(f"<li>{i}</li>" for i in pl["inc"])
         cinta = f'<span class="cinta">{T("Recomendado · como lillyreyes.com","Recommended · like lillyreyes.com")}</span>' if pl["dest"] else ""
         btncls = "btn-osc" if pl["dest"] else "btn-linea"
-        msg = T(f"Hola, me interesa el plan {pl['n']} para mi web.", f"Hi, I'm interested in the {pl['n']} plan for my website.")
         return f'''<article class="plan{' dest' if pl['dest'] else ''} rv">{cinta}
         <h3>{pl['n']}</h3><p class="para">{pl['para']}</p>
         <div class="antes">{T("Precio regular","Regular price")} {pl['antes']}</div>
         <div class="precio">{pl['p']} <small>{T("pago único","one-time")}</small></div>
         <p class="nota">{T("Precio de lanzamiento · 5 primeras clientas","Launch price · first 5 clients")}</p>
         <ul>{lis}</ul>
-        <a class="btn {btncls}" href="{wa(msg)}" target="_blank" rel="noopener">{T("Quiero el","I want")} {pl['n']}</a>
+        <a class="btn {btncls}" href="{T("pagar/","pay/")}#{pl['n'].lower()}">{T("Quiero el","I want")} {pl['n']}</a>
       </article>'''
 
     publico = [
@@ -418,7 +417,7 @@ def build_pagar(L):
         b2 = boton(f"{k}-final", T(f"Pagar el 50% final · {m}", f"Pay final 50% · {m}"), "btn-linea",
                    T(f"Hola, quiero pagar el 50% final del plan {n} ({m}).", f"Hi, I'd like to pay the final 50% of the {n} plan ({m})."))
         clase = "plan pago dest" if dest else "plan pago"
-        return f"""<article class="{clase} rv">{cinta}
+        return f"""<article class="{clase} rv" id="{k}">{cinta}
         <h3>{n}</h3>
         <div class="precio">{total} <small>{T("en total","total")}</small></div>
         <p class="nota">{T("50% para empezar y 50% antes de publicar","50% to start, 50% before launch")}</p>
@@ -484,7 +483,7 @@ def build_pagar(L):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="{pre}css/estilo.css?v=9">
+<link rel="stylesheet" href="{pre}css/estilo.css?v=10">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
