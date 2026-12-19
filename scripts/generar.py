@@ -14,7 +14,7 @@ PRECIO = {"Essential": ("$800", "$600"), "Professional": ("$1,000", "$800"), "Pr
 # Cobro con Stripe, como en lillyreyes.com: el botón llama a una función de Supabase
 # (funcion-pago/index.ts) que crea el pago en Stripe al momento y devuelve el enlace.
 # Los montos viven en la función, no en la web. Vacío = los botones abren WhatsApp.
-PAGO_API = ""  # p. ej. https://uhfpwamazcqdjerwhhkf.supabase.co/functions/v1/pago-lragency
+PAGO_API = "https://uhfpwamazcqdjerwhhkf.supabase.co/functions/v1/pago-lragency"
 
 def mitad(precio):
     n = int(precio.replace("$", "").replace(",", ""))
