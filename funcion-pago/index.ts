@@ -16,8 +16,9 @@ const MEJORAS: Record<string, [string, number]> = {
   "professional-premium": ["Professional → Premium", 200],
   "essential-premium": ["Essential → Premium", 400],
 };
-// Versión del contrato que la clienta acepta en /pagar (lragencyweb.com/contrato/v1/). Igual que CONTRATO en generar.py.
-const CONTRATO = "v1";
+// Versiones del contrato que se aceptan en /pagar (lragencyweb.com/contrato/vN/). La vigente es CONTRATO en generar.py;
+// se siguen aceptando las anteriores para quien tenga la página vieja abierta. Se registra la versión que vio la clienta.
+const CONTRATOS = ["v1", "v2"];
 const ORIGENES = ["https://lragencyweb.com", "https://www.lragencyweb.com", "http://localhost:8322"];
 
 Deno.serve(async (req) => {
@@ -71,7 +72,8 @@ Deno.serve(async (req) => {
   // Aceptación del contrato: obligatoria, queda guardada en el pago de Stripe.
   const limpio = (t: unknown) => String(t ?? "").replace(/\s+/g, " ").trim().slice(0, 100);
   const cliente = limpio(d.nombre), negocio = limpio(d.negocio);
-  if (d.contrato !== CONTRATO || !cliente) return json({ error: "Falta aceptar el contrato" }, 400);
+  const CONTRATO = String(d.contrato ?? "");
+  if (!CONTRATOS.includes(CONTRATO) || !cliente) return json({ error: "Falta aceptar el contrato" }, 400);
   const permiso = d.permiso === true ? "sí" : "no";
   const aceptado = new Date().toISOString();
   const enlaceContrato = `lragencyweb.com/contrato/${CONTRATO}/`;
