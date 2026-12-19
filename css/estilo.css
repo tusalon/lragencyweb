@@ -229,3 +229,15 @@ input[type=tel],input[type=number]{width:100%;font:inherit;font-size:15px;color:
 .pago-negocio{max-width:420px;margin:-20px auto 32px}
 .pago-negocio label{display:block;font-weight:600;font-size:14px;margin-bottom:6px;text-align:center}
 .pago-negocio input{width:100%;font:inherit;font-size:15px;background:var(--blanco);border:1px solid var(--taupe);border-radius:14px;padding:12px 14px}
+.logo-cuestionario{display:block;margin:0 auto 18px;width:200px;height:auto}
+.entrevista .cabeza .bienvenida{font-family:var(--serif);font-size:22px;color:var(--espresso);margin:10px 0 8px}
+.entrevista .cabeza p+p{margin-top:8px}
+input[type=email]{width:100%;font:inherit;font-size:15px;color:var(--espresso);background:var(--marfil);border:1px solid var(--taupe);border-radius:14px;padding:12px 14px}
+.ruta{margin-top:10px}
+.ruta h3{font-size:19px;margin:6px 0 14px;color:var(--moka-t)}
+label.sub{display:grid;gap:6px;font-size:14px;font-weight:500}
+input.otro{margin-top:10px}
+.campo.falta legend{color:#9b2c2c}
+#final .lema{margin-top:22px;font-family:var(--serif);font-style:italic;color:var(--moka-t);text-align:center}
+.bloque .opciones label{background:var(--marfil)}
+.bloque .opciones label:has(input:checked){background:var(--beige);border-color:var(--moka)}

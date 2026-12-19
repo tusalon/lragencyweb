@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Entrevista para tu web · LR Agency</title>
-<meta name="description" content="Cuéntanos sobre tu negocio y creamos tu web profesional.">
+<title>Cuestionario de inicio de proyecto web · LR Agency</title>
+<meta name="description" content="Cuéntanos sobre tu negocio, tus objetivos y tu marca para crear tu página web.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F8F5F0">
 <link rel="icon" type="image/png" href="../img/favicon.png">
@@ -12,15 +12,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="../css/estilo.css?v=5">
-<!-- Página estática (no la genera scripts/generar.py). Adaptada de tusalon/entrevista-bwr:
-     mismo formulario y mismo destino (descarga un archivo con las respuestas y se manda por WhatsApp).
-     ?negocio=Nombre rellena el nombre del negocio; ?wa=número cambia el WhatsApp de destino. -->
+<link rel="stylesheet" href="../css/estilo.css?v=6">
+<!-- Página estática (no la genera scripts/generar.py). Cuestionario de LR Agency (texto de Raudael, 19 dic 2026).
+     Las respuestas no se guardan en ningún servidor: se descargan en un archivo que la clienta manda por WhatsApp,
+     igual que el formulario anterior (tusalon/entrevista-bwr).
+     ?negocio=Nombre rellena el negocio, ?plan=Premium marca el plan, ?wa=número cambia el WhatsApp de destino. -->
 </head>
 <body class="pag-entrevista">
 
 <nav aria-label="Principal"><div class="wrap">
-  <a class="marca" href="../"><img src="../img/lr-monograma.webp" alt="" width="36" height="27">LR Agency <small>· Webs a medida</small></a>
+  <a class="marca" href="../"><img src="../img/lr-monograma.webp" alt="" width="36" height="27">LR Agency <small>· Creative &amp; Digital Studio</small></a>
   <div class="menu">
     <a class="btn btn-osc" id="nav-wa" href="https://wa.me/15156450340" target="_blank" rel="noopener">WhatsApp</a>
   </div>
@@ -28,146 +29,304 @@
 
 <div class="wrap entrevista">
 <header class="cabeza">
-  <span class="eyebrow">Entrevista</span>
-  <h1>Tu web empieza <em>aquí</em></h1>
-  <p id="saludo">Rellena esto a tu ritmo (5 a 10 minutos). Con tus respuestas creamos tu web profesional.</p>
+  <img class="logo-cuestionario" src="../img/lr-agency.webp" alt="LR Agency · Creative &amp; Digital Studio" width="220" height="125">
+  <span class="eyebrow">Creative &amp; Digital Studio</span>
+  <h1>Cuestionario de inicio de <em>proyecto web</em></h1>
+  <p class="bienvenida" id="saludo">¡Bienvenido/a a LR AGENCY!</p>
+  <p>Queremos conocer tu negocio, tus objetivos y la visión que tienes para tu marca. Este formulario nos ayudará a recopilar la información necesaria para desarrollar una página web alineada con tu identidad, tus necesidades y el crecimiento que buscas.</p>
+  <p>Responde con el mayor detalle posible. Cuanto mejor conozcamos tu proyecto, mejor podremos diseñar una experiencia digital para tu negocio.</p>
 </header>
 
-<form id="f" class="form">
-  <section class="bloque">
-    <h2>1 · Tu negocio</h2>
-    <div class="campo"><label for="e-negocio">Nombre del negocio *</label><input type="text" id="e-negocio" name="negocio" required></div>
-    <div class="campo"><label for="e-duena">Tu nombre (la dueña o el dueño) *</label><input type="text" id="e-duena" name="duena" required autocomplete="name"></div>
-    <div class="campo"><label for="e-ciudad">Ciudad y país *</label><input type="text" id="e-ciudad" name="ciudad" required placeholder="Ej: Miami, EE. UU."></div>
-    <div class="campo"><label for="e-quehace">¿Qué haces? <span>(uñas, pestañas, cabello…)</span></label><input type="text" id="e-quehace" name="quehace"></div>
-    <div class="campo"><label for="e-diferencia">¿Qué te hace diferente? <span>(tu frase, lo que te dicen tus clientas)</span></label><textarea id="e-diferencia" name="diferencia" placeholder="Ej: manicura rusa con acabado natural, atención 100 % personalizada…"></textarea></div>
-  </section>
+<form id="f" class="form" novalidate>
+  <div id="preguntas"></div>
 
   <section class="bloque">
-    <h2>2 · Tu estilo</h2>
-    <div class="campo"><label for="e-instagram">Tu Instagram *</label><input type="text" id="e-instagram" name="instagram" required placeholder="@tunegocio"></div>
-    <div class="campo"><label for="e-colores">Colores que te gustan para tu web <span>(o «los de mi Instagram»)</span></label><input type="text" id="e-colores" name="colores" placeholder="Ej: rosa y dorado, tonos nude…"></div>
-    <div class="dos">
-      <div class="campo"><label for="e-logo">¿Tienes logo?</label><select id="e-logo" name="logo"><option>No</option><option>Sí (lo mando por WhatsApp)</option></select></div>
-      <div class="campo"><label for="e-tono">¿Cómo quieres que se sienta tu web?</label><select id="e-tono" name="tono"><option>Elegante y de lujo</option><option>Dulce y femenina</option><option>Moderna y minimalista</option><option>Juvenil y divertida</option></select></div>
-    </div>
+    <h2>09. Confirmación</h2>
+    <p>Al enviar este formulario, confirmas que la información proporcionada es correcta y que entiendes que será utilizada como base para la planificación y desarrollo de tu proyecto web.</p>
   </section>
 
-  <section class="bloque">
-    <h2>3 · Qué llevará tu web</h2>
-    <p class="ayuda">Marca todo lo que quieres mostrar:</p>
-    <label class="check"><input type="checkbox" name="sec" value="Servicios y precios" checked><div><b>Servicios y precios</b><small>Tu lista de servicios con botón de reservar</small></div></label>
-    <label class="check"><input type="checkbox" name="sec" value="Galería" checked><div><b>Galería de trabajos</b><small>Tus mejores fotos y enlace a Instagram</small></div></label>
-    <label class="check"><input type="checkbox" name="sec" value="Sobre mí" checked><div><b>Sobre mí</b><small>Tu historia y tus números (años, clientas…)</small></div></label>
-    <label class="check"><input type="checkbox" name="sec" value="Higiene"><div><b>Higiene y proceso</b><small>Esterilización, materiales, técnica</small></div></label>
-    <label class="check"><input type="checkbox" name="sec" value="Cómo reservar" checked><div><b>Cómo reservar</b><small>Pasos y tu política de citas</small></div></label>
-    <label class="check" id="chk-cursos"><input type="checkbox" name="sec" value="Cursos"><div><b>Cursos o talleres</b><small>Si enseñas, online o presencial</small></div></label>
-    <label class="check" id="chk-regalo"><input type="checkbox" name="sec" value="Tarjetas regalo"><div><b>Tarjetas regalo</b><small>Para que regalen tus servicios</small></div></label>
-    <label class="check" id="chk-codigos"><input type="checkbox" name="sec" value="Códigos"><div><b>Códigos de descuento o tiendas</b><small>Marcas aliadas, Amazon, SHEIN…</small></div></label>
-    <label class="check"><input type="checkbox" name="sec" value="Dónde estamos" checked><div><b>Dónde estamos</b><small>Dirección, horario y mapa</small></div></label>
-
-    <div class="campo condicional" id="cond-cursos"><label for="e-cursos">Cuéntame de tus cursos <span>(nombre, precio, online o presencial)</span></label><textarea id="e-cursos" name="cursos"></textarea></div>
-    <div class="campo condicional" id="cond-regalo"><label for="e-regalo">Tarjetas regalo: importes y cómo se pagan</label><textarea id="e-regalo" name="regalo" placeholder="Ej: $40 y $80, pago por Zelle"></textarea></div>
-    <div class="campo condicional" id="cond-codigos"><label for="e-codigos">Códigos o tiendas que quieres mostrar</label><textarea id="e-codigos" name="codigos"></textarea></div>
-  </section>
-
-  <section class="bloque">
-    <h2>4 · Servicios y precios</h2>
-    <div class="campo"><label for="e-servicios">Escribe uno por línea: servicio – precio</label><textarea id="e-servicios" name="servicios" style="min-height:130px" placeholder="Manicura rusa – $45&#10;Uñas acrílicas – desde $60&#10;Pedicura spa – $50"></textarea></div>
-  </section>
-
-  <section class="bloque">
-    <h2>5 · Reservas</h2>
-    <fieldset class="campo"><legend>¿Cómo reservan tus clientas?</legend>
-      <div class="radio-g">
-        <label class="check"><input type="radio" name="reserva" value="App de reservas" checked><div><b>Con mi app de reservas</b></div></label>
-        <label class="check"><input type="radio" name="reserva" value="WhatsApp"><div><b>Por WhatsApp</b></div></label>
-        <label class="check"><input type="radio" name="reserva" value="Ambos"><div><b>Las dos cosas</b></div></label>
-      </div>
-    </fieldset>
-    <div class="campo"><label for="e-wa">Tu WhatsApp de reservas <span>(con código de país)</span></label><input type="tel" id="e-wa" name="wa_negocio" placeholder="+1 786 555 0000"></div>
-    <div class="campo"><label for="e-politica">Tu política de citas <span>(anticipo, cancelaciones, retrasos)</span></label><textarea id="e-politica" name="politica"></textarea></div>
-  </section>
-
-  <section class="bloque">
-    <h2>6 · Sobre ti</h2>
-    <div class="campo"><label for="e-bio">Tu historia en pocas líneas</label><textarea id="e-bio" name="bio" placeholder="Cómo empezaste, qué te apasiona…"></textarea></div>
-    <div class="campo"><label for="e-cifras">Tus números <span>(años de experiencia, clientas atendidas, certificados…)</span></label><textarea id="e-cifras" name="cifras" placeholder="Ej: 8 años de experiencia, +5000 clientas"></textarea></div>
-  </section>
-
-  <section class="bloque">
-    <h2>7 · Contacto</h2>
-    <div class="campo"><label for="e-direccion">Dirección del estudio</label><input type="text" id="e-direccion" name="direccion"></div>
-    <div class="campo"><label for="e-horario">Horario</label><input type="text" id="e-horario" name="horario" placeholder="Ej: L–V 9:00–18:00, S 9:00–14:00"></div>
-    <div class="campo"><label for="e-redes">Otras redes <span>(TikTok, Facebook…)</span></label><input type="text" id="e-redes" name="redes"></div>
-    <div class="dos">
-      <div class="campo"><label for="e-dominio">¿Tienes dominio propio? <span>(ej: tunegocio.com)</span></label><input type="text" id="e-dominio" name="dominio" placeholder="No / tunegocio.com"></div>
-      <div class="campo"><label for="e-idiomas">¿Tu web en…?</label><select id="e-idiomas" name="idiomas"><option>Solo español</option><option>Español e inglés</option></select></div>
-    </div>
-  </section>
-
-  <div class="fotos"><b>Las fotos van por WhatsApp:</b> cuando termines, mándanos tu mejor foto tuya, de 6 a 10 de tus trabajos y una del estudio si tienes. Y tu logo, si lo tienes.</div>
-
-  <p class="error" id="err" hidden>Falta rellenar los campos marcados con *</p>
-  <button type="submit" class="btn btn-osc">Terminar y enviar</button>
-  <p class="privado">Tus respuestas no se guardan en ningún sitio: se descargan en tu teléfono y tú nos las mandas por WhatsApp.</p>
+  <p class="error" id="err" hidden>Faltan los campos marcados con *</p>
+  <button type="submit" class="btn btn-osc">Enviar cuestionario</button>
+  <p class="privado">Tus respuestas no se guardan en ningún sitio: se descargan en tu teléfono o computadora y tú nos las mandas por WhatsApp, junto con tus archivos.</p>
 </form>
 
 <div id="final" class="form" hidden>
-  <h2>¡Listo! Último paso</h2>
-  <p>Se descargó un archivo con tus respuestas. Mándanoslo por WhatsApp junto con tus fotos y empezamos con tu web.</p>
+  <h2>Gracias por confiar en LR AGENCY</h2>
+  <p>Se descargó un archivo con tus respuestas. Mándanoslo por WhatsApp junto con tus logos, fotografías, videos, catálogos y documentos, y empezamos con tu proyecto.</p>
   <div class="acciones">
     <a id="btn-wa" class="btn btn-osc" target="_blank" rel="noopener">Abrir WhatsApp</a>
     <button id="btn-share" class="btn btn-linea" type="button">Compartir el archivo</button>
     <button id="btn-descargar" class="btn btn-linea" type="button">Descargar otra vez</button>
   </div>
+  <p class="lema">Creamos marcas y experiencias digitales con intención, estrategia y una estética que comunica.</p>
 </div>
 </div>
 
 <footer>
   <img src="../img/lr-agency.webp" alt="LR Agency · Creative &amp; Digital Studio" width="180" height="102" style="margin-bottom:14px">
   <p><a href="../">Inicio</a>·<a href="../#planes">Planes</a>·<a href="../pagar/">Pagar</a></p>
-  <p style="margin-top:10px">© 2026 LR Agency · Book With Roma</p>
+  <p style="margin-top:10px">LR AGENCY — Creative &amp; Digital Studio</p>
 </footer>
 
 <script>
 (function(){
-// WhatsApp que recibe las entrevistas (con código de país, solo dígitos). Mismo número que el formulario anterior.
+// WhatsApp que recibe los cuestionarios (con código de país, solo dígitos).
 var WHATSAPP = "15156450340";
+
+var SN = ["Sí", "No"];
+// Tipos: (vacío) texto corto · area · email · tel · uno (una opción) · varios (varias opciones) · sn (sí o no) · redes
+var SECCIONES = [
+ {t: "01. Información general", q: [
+  {id: "nombre", l: "Nombre completo", req: 1, ac: "name"},
+  {id: "negocio", l: "Nombre de tu negocio o marca", req: 1, ac: "organization"},
+  {id: "email", l: "Correo electrónico", tipo: "email", req: 1, ac: "email"},
+  {id: "telefono", l: "Número de teléfono / WhatsApp", tipo: "tel", req: 1, ac: "tel"},
+  {id: "ciudad", l: "Ciudad y país donde opera tu negocio"},
+  {id: "redes", l: "¿Tienes actualmente redes sociales?", tipo: "redes"},
+  {id: "enlaces", l: "Comparte los enlaces de tus redes sociales y página web actual, si tienes una.", tipo: "area"},
+  {id: "antiguedad", l: "¿Hace cuánto tiempo está funcionando tu negocio?", tipo: "uno", o: ["Estoy comenzando.", "Menos de un año.", "Entre 1 y 3 años.", "Más de 3 años."]}
+ ]},
+ {t: "02. Tu proyecto web", q: [
+  {id: "tipo_web", l: "¿Qué tipo de página web deseas desarrollar?", tipo: "uno", req: 1, o: ["Página de presentación de mi negocio.", "Página para ofrecer servicios y recibir reservas.", "Tienda online para vender productos.", "Academia virtual o plataforma de cursos.", "Página para vender cursos y servicios.", "Página personal / marca personal.", "Otro."]},
+  {id: "industria", l: "¿A qué industria o sector pertenece tu negocio?", tipo: "uno", o: ["Belleza y estética.", "Uñas / Nail industry.", "Educación y formación.", "Moda y accesorios.", "Salud y bienestar.", "Productos físicos.", "Servicios profesionales.", "Otro."]},
+  {id: "objetivo", l: "¿Cuál es el objetivo principal de tu página web?", tipo: "uno", o: ["Dar presencia profesional a mi marca.", "Conseguir nuevos clientes.", "Mostrar y vender mis servicios.", "Vender productos online.", "Recibir reservas y citas.", "Vender cursos o formaciones.", "Crear una comunidad o plataforma educativa.", "Otro."]},
+  {id: "plan", l: "¿Qué plan de LR AGENCY has seleccionado?", tipo: "uno", o: ["Essential.", "Professional.", "Premium.", "Todavía no he seleccionado uno / Necesito asesoría."]},
+  {id: "fecha_lanzamiento", l: "¿Tienes una fecha estimada para lanzar tu página web?"},
+  {id: "referencias_web", l: "¿Hay alguna página web que te guste como referencia? Comparte sus enlaces y dinos qué te gusta de ellas.", tipo: "area"}
+ ]},
+ {t: "03. Información específica de tu negocio", id: "s03", rutas: [
+  {k: "A", t: "Negocio de servicios", q: [
+   {id: "a_servicios", l: "¿Qué servicios ofreces actualmente?", tipo: "area"},
+   {id: "a_precios", l: "Describe cada servicio y su precio, si corresponde.", tipo: "area"},
+   {id: "a_top", l: "¿Cuáles son tus servicios más solicitados o más importantes?", tipo: "area"},
+   {id: "a_reservas", l: "¿Necesitas que tus clientes puedan reservar citas desde la página?", tipo: "sn"},
+   {id: "a_sistema", l: "¿Qué sistema de reservas utilizas actualmente? (Booksy, Fresha, Square, Calendly, WhatsApp u otro)."},
+   {id: "a_horarios", l: "¿Quieres mostrar disponibilidad, horarios y políticas de reserva?", tipo: "sn"},
+   {id: "a_depositos", l: "¿Necesitas recibir pagos o depósitos para confirmar reservas?", tipo: "sn"},
+   {id: "a_zonas", l: "¿En qué zonas o ciudades prestas tus servicios?"},
+   {id: "a_testimonios", l: "¿Quieres incluir testimonios y reseñas de clientes?", tipo: "sn"}
+  ]},
+  {k: "B", t: "Tienda online / E-commerce", q: [
+   {id: "b_productos", l: "¿Qué tipo de productos vendes?", tipo: "area"},
+   {id: "b_historia", l: "Describe brevemente tu marca y la historia detrás de tus productos.", tipo: "area"},
+   {id: "b_cantidad", l: "¿Cuántos productos aproximadamente deseas publicar inicialmente?"},
+   {id: "b_organizacion", l: "¿Cómo se organizan tus productos? (Categorías, colecciones, tamaños, colores, variaciones, etc.).", tipo: "area"},
+   {id: "b_fotos", l: "¿Tienes fotografías profesionales de tus productos?", tipo: "sn"},
+   {id: "b_variantes", l: "¿Necesitas que los clientes puedan seleccionar variantes como talla, color o cantidad?", tipo: "sn"},
+   {id: "b_pagos", l: "¿Qué métodos de pago deseas aceptar?"},
+   {id: "b_envios", l: "¿Cómo gestionas los envíos?", tipo: "area"},
+   {id: "b_tarifas", l: "¿Ofreces envío gratuito, tarifas fijas o calculadas según la dirección?"},
+   {id: "b_politicas", l: "¿Tienes políticas de envío, cambios, devoluciones y reembolsos?", tipo: "sn"},
+   {id: "b_cupones", l: "¿Necesitas cupones de descuento o tarjetas de regalo?", tipo: "sn"},
+   {id: "b_plataforma", l: "¿Ya tienes una plataforma de venta? (Shopify, Square, Etsy, otra)."},
+   {id: "b_inventario", l: "¿Quieres integrar inventario o gestionar pedidos desde la web?", tipo: "sn"}
+  ]},
+  {k: "C", t: "Nail Industry / Negocio de uñas", nota: "Esta ruta está pensada para manicuristas, estudios, educadoras y marcas de productos de uñas.", q: [
+   {id: "c_actividad", l: "¿Cuál es tu actividad principal?", tipo: "uno", o: ["Nail Artist / Manicurista.", "Nail Salon / Estudio de uñas.", "Educadora / Nail Instructor.", "Academia de uñas.", "Marca de productos para uñas.", "Distribuidora de productos.", "Otra."]},
+   {id: "c_oferta", l: "¿Qué servicios, productos o formaciones ofreces?", tipo: "area"},
+   {id: "c_galeria", l: "¿Quieres mostrar una galería de tus trabajos?", tipo: "sn"},
+   {id: "c_precios", l: "¿Necesitas una sección de servicios con precios y descripciones?", tipo: "sn"},
+   {id: "c_reservas", l: "¿Quieres integrar un sistema de reservas?", tipo: "sn"},
+   {id: "c_cursos", l: "¿Ofreces cursos presenciales, online o ambos?", tipo: "uno", o: ["Presenciales.", "Online.", "Ambos.", "No ofrezco cursos."]},
+   {id: "c_certificados", l: "¿Quieres mostrar certificados, experiencia profesional o reconocimientos?", tipo: "sn"},
+   {id: "c_vender", l: "¿Necesitas vender productos de uñas desde tu página?", tipo: "sn"},
+   {id: "c_alumnas", l: "¿Quieres incluir una sección para alumnas, con acceso a contenido exclusivo?", tipo: "sn"},
+   {id: "c_accion", l: "¿Qué te gustaría que una persona hiciera al visitar tu web: reservar, comprar, inscribirse o contactarte?"}
+  ]},
+  {k: "D", t: "Academia virtual / Educación", q: [
+   {id: "d_formacion", l: "¿Qué tipo de formación impartes?", tipo: "area"},
+   {id: "d_cursos", l: "¿Qué cursos o programas deseas ofrecer?", tipo: "area"},
+   {id: "d_detalle", l: "Describe cada curso, incluyendo duración, contenido y precio.", tipo: "area"},
+   {id: "d_modalidad", l: "¿Las clases serán presenciales, online o ambas?", tipo: "uno", o: ["Presenciales.", "Online.", "Ambas."]},
+   {id: "d_venta", l: "¿Quieres vender cursos individuales, programas completos o membresías?"},
+   {id: "d_cuentas", l: "¿Necesitas que los estudiantes creen una cuenta para acceder?", tipo: "sn"},
+   {id: "d_proteger", l: "¿Necesitas proteger videos, documentos PDF y materiales exclusivos?", tipo: "sn"},
+   {id: "d_certificados", l: "¿Quieres ofrecer certificados al completar una formación?", tipo: "sn"},
+   {id: "d_evaluaciones", l: "¿Necesitas evaluaciones, cuestionarios o seguimiento del progreso?", tipo: "sn"},
+   {id: "d_materiales", l: "¿Ya tienes los videos y materiales preparados?", tipo: "sn"},
+   {id: "d_alojamiento", l: "¿Dónde están alojados actualmente tus cursos, si ya existen?"}
+  ]},
+  {k: "E", t: "Marca personal / Otro tipo de negocio", q: [
+   {id: "e_profesion", l: "¿Cuál es tu profesión o actividad principal?"},
+   {id: "e_comunicar", l: "¿Qué servicios, productos o conocimientos deseas comunicar?", tipo: "area"},
+   {id: "e_diferencia", l: "¿Qué te diferencia de otras personas o negocios de tu sector?", tipo: "area"},
+   {id: "e_enfoque", l: "¿Quieres una página enfocada en tu trayectoria, portafolio, servicios o ventas?"},
+   {id: "e_casos", l: "¿Necesitas mostrar proyectos, casos de éxito o testimonios?", tipo: "sn"},
+   {id: "e_accion", l: "¿Qué acción deseas que realicen los visitantes después de conocerte?"}
+  ]}
+ ]},
+ {t: "04. Identidad visual y estética de marca", intro: "Esta sección es obligatoria para todos los proyectos. Queremos que tu página web refleje la personalidad y el posicionamiento de tu marca.", q: [
+  {id: "identidad", l: "¿Tu negocio cuenta con una identidad visual definida?", tipo: "uno", req: 1, o: ["Sí, tengo branding completo.", "Tengo logo y algunos elementos visuales.", "Tengo una idea, pero todavía no está desarrollada.", "Necesito crear mi identidad desde cero."]},
+  {id: "logo", l: "¿Tienes un logotipo en buena calidad?", tipo: "sn", ayuda: "Mándanos los archivos por WhatsApp al terminar."},
+  {id: "colores", l: "¿Cuáles son los colores principales de tu marca?"},
+  {id: "tipografias", l: "¿Tienes tipografías definidas?"},
+  {id: "estilo", l: "¿Qué estilo visual representa mejor tu marca?", tipo: "varios", o: ["Minimalista y elegante.", "Lujo y sofisticación.", "Moderno y tecnológico.", "Editorial y artístico.", "Femenino y delicado.", "Orgánico y natural.", "Creativo y atrevido.", "Clásico y profesional.", "Otro."]},
+  {id: "sensacion", l: "¿Qué sensación quieres transmitir cuando alguien visite tu página web?", tipo: "area"},
+  {id: "inspiracion", l: "¿Qué marcas o páginas te inspiran visualmente? Comparte referencias.", tipo: "area"},
+  {id: "no_usar", l: "¿Qué colores, estilos o elementos NO te gustaría utilizar?", tipo: "area"},
+  {id: "personalidad", l: "¿Tu marca tiene una personalidad definida? Describe tres características que quieras transmitir."},
+  {id: "fotos_pro", l: "¿Tienes fotografías profesionales de ti, de tu equipo, de tus productos o de tus instalaciones?", tipo: "sn"},
+  {id: "ayuda_fotos", l: "¿Necesitas ayuda seleccionando, organizando o creando la dirección visual de las fotografías?", tipo: "sn"},
+  {id: "identidad_extra", l: "¿Te gustaría que LR AGENCY desarrollara o mejorara tu identidad visual como servicio adicional?", tipo: "sn"}
+ ]},
+ {t: "05. Marca personal y comunicación", q: [
+  {id: "quien", l: "¿Quién está detrás de la marca? Cuéntanos brevemente tu historia.", tipo: "area"},
+  {id: "motivacion", l: "¿Cuál fue la motivación para comenzar este negocio?", tipo: "area"},
+  {id: "valores", l: "¿Qué valores representan tu marca?"},
+  {id: "competencia", l: "¿Qué te diferencia de tu competencia?", tipo: "area"},
+  {id: "cliente_ideal", l: "¿Cómo describirías a tu cliente ideal?", tipo: "area"},
+  {id: "publico", l: "¿Qué edad, intereses o necesidades tiene tu público objetivo?", tipo: "area"},
+  {id: "percepcion", l: "¿Cómo quieres que tus clientes perciban tu marca?", tipo: "varios", o: ["Exclusiva y premium.", "Cercana y accesible.", "Profesional y experta.", "Creativa e innovadora.", "Educativa y de confianza.", "Otra."]},
+  {id: "lema", l: "¿Tienes una frase, lema o mensaje que represente tu marca?"},
+  {id: "ayuda_textos", l: "¿Necesitas ayuda redactando los textos de tu página web?", tipo: "sn"}
+ ]},
+ {t: "06. Estrategia digital y funcionalidades", q: [
+  {id: "dominio", l: "¿Tienes un dominio propio? (Ejemplo: www.tumarca.com)."},
+  {id: "hosting", l: "¿Tienes contratado un servicio de hosting?", tipo: "sn"},
+  {id: "herramientas", l: "¿Qué herramientas utilizas actualmente para gestionar tu negocio?", tipo: "varios", o: ["Booksy / Fresha / Calendly.", "Shopify / Square.", "Stripe / PayPal.", "WhatsApp Business.", "Email marketing.", "CRM.", "Otras."]},
+  {id: "funciones", l: "¿Qué funcionalidades necesitas en tu página?", tipo: "varios", o: ["Botón directo a WhatsApp.", "Formulario de contacto.", "Sistema de reservas.", "Pagos online.", "Catálogo de productos.", "Carrito de compras.", "Integración con redes sociales.", "Captura de correos electrónicos.", "Blog.", "Página de testimonios.", "Área privada para clientes o estudiantes.", "Automatización de mensajes.", "Otra."]},
+  {id: "idiomas", l: "¿Necesitas que tu página esté disponible en más de un idioma?"},
+  {id: "lista_correos", l: "¿Quieres que los visitantes puedan suscribirse a una lista de correos?", tipo: "sn"},
+  {id: "seo", l: "¿Tienes interés en posicionar tu página en Google mediante SEO?", tipo: "sn"},
+  {id: "conectar", l: "¿Necesitas conectar herramientas que ya utilizas en tu negocio? Especifica cuáles."}
+ ]},
+ {t: "07. Contenido y materiales", q: [
+  {id: "textos", l: "¿Tienes los textos de tu página preparados?", tipo: "sn"},
+  {id: "fotos_videos", l: "¿Tienes fotografías y videos propios?", tipo: "sn"},
+  {id: "imagenes", l: "¿Tienes imágenes de productos, servicios, equipo o instalaciones?", tipo: "sn"},
+  {id: "resenas", l: "¿Tienes testimonios o reseñas que quieras incluir?", tipo: "sn"},
+  {id: "bio", l: "¿Tienes una biografía profesional o presentación de tu negocio?", tipo: "sn"},
+  {id: "ayuda_contenido", l: "¿Necesitas ayuda con la redacción, selección y organización del contenido?", tipo: "sn"},
+  {id: "material_extra", l: "¿Hay algún material adicional que debamos recibir antes de comenzar?", tipo: "area"}
+ ], cierre: "Tus logos, fotografías, videos, catálogos, documentos y otros recursos nos los mandas por WhatsApp al terminar, junto con el archivo de tus respuestas."},
+ {t: "08. Organización del proyecto", q: [
+  {id: "aprueba", l: "¿Quién será la persona encargada de aprobar el diseño y los contenidos?"},
+  {id: "fecha_limite", l: "¿Tienes alguna fecha límite importante?"},
+  {id: "imprescindibles", l: "¿Qué páginas o secciones consideras imprescindibles?", tipo: "area"},
+  {id: "especial", l: "¿Hay alguna funcionalidad especial que no hayamos mencionado?", tipo: "area"},
+  {id: "resultado", l: "¿Cuál es el resultado que esperas obtener con este proyecto?", tipo: "area"},
+  {id: "algo_mas", l: "¿Hay algo más que debamos conocer sobre tu negocio antes de comenzar?", tipo: "area"}
+ ]}
+];
+
+// Qué rutas de la sección 03 se muestran según la pregunta 9 (y la ruta C si el sector es uñas).
+var RUTAS_POR_TIPO = {
+ "Página de presentación de mi negocio.": ["E"],
+ "Página para ofrecer servicios y recibir reservas.": ["A"],
+ "Tienda online para vender productos.": ["B"],
+ "Academia virtual o plataforma de cursos.": ["D"],
+ "Página para vender cursos y servicios.": ["A", "D"],
+ "Página personal / marca personal.": ["E"],
+ "Otro.": ["E"]
+};
+
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function opciones(p, tipo, lista){
+  var html = "<div class='opciones'>" + lista.map(function(o){
+    return "<label><input type='" + tipo + "' name='" + p.id + "' value='" + esc(o) + "'> " + esc(o) + "</label>";
+  }).join("") + "</div>";
+  if (lista.some(function(o){ return /^Otr[oa]s?\.$/.test(o); }))
+    html += "<input type='text' class='otro' name='" + p.id + "_otro' placeholder='¿Cuál?' hidden>";
+  return html;
+}
+function campo(p, n){
+  var lab = (n ? n + ". " : "") + esc(p.l) + (p.req ? " *" : "");
+  var t = p.tipo || "texto", html;
+  if (t === "uno" || t === "varios" || t === "sn") {
+    html = "<fieldset class='campo' data-id='" + p.id + "'" + (p.req ? " data-req='1'" : "") + "><legend>" + lab + "</legend>" +
+      opciones(p, t === "varios" ? "checkbox" : "radio", t === "sn" ? SN : p.o) + "</fieldset>";
+  } else if (t === "redes") {
+    html = "<fieldset class='campo'><legend>" + lab + "</legend><div class='dos'>" +
+      ["Instagram", "TikTok", "Facebook", "Otras"].map(function(r){
+        return "<label class='sub'>" + r + "<input type='text' name='red_" + r.toLowerCase() + "'></label>";
+      }).join("") + "</div></fieldset>";
+  } else {
+    var input = t === "area" ? "<textarea id='e-" + p.id + "' name='" + p.id + "'></textarea>"
+      : "<input type='" + (t === "email" ? "email" : t === "tel" ? "tel" : "text") + "' id='e-" + p.id + "' name='" + p.id + "'" +
+        (p.req ? " required" : "") + (p.ac ? " autocomplete='" + p.ac + "'" : "") + ">";
+    html = "<div class='campo'><label for='e-" + p.id + "'>" + lab + "</label>" + input + "</div>";
+  }
+  if (p.ayuda) html = html.replace(/<\/(fieldset|div)>$/, "<p class='ayuda'>" + esc(p.ayuda) + "</p></$1>");
+  return html;
+}
+var cont = document.getElementById("preguntas"), html = "";
+SECCIONES.forEach(function(s){
+  html += "<section class='bloque'" + (s.id ? " id='" + s.id + "'" : "") + "><h2>" + esc(s.t) + "</h2>";
+  if (s.intro) html += "<p class='ayuda'>" + esc(s.intro) + "</p>";
+  if (s.rutas) {
+    html += "<p class='ayuda' id='sin-ruta'>Elige primero el tipo de página web (pregunta 9) y aquí aparecen las preguntas para tu caso.</p>";
+    s.rutas.forEach(function(r){
+      html += "<div class='ruta' data-ruta='" + r.k + "' hidden><h3>" + esc(r.t) + "</h3>" + (r.nota ? "<p class='ayuda'>" + esc(r.nota) + "</p>" : "") +
+        r.q.map(function(p, i){ return campo(p, i + 1); }).join("") + "</div>";
+    });
+  } else {
+    html += s.q.map(function(p, i){ return campo(p, s.t.indexOf("01.") === 0 ? i + 1 : s.t.indexOf("02.") === 0 ? i + 9 : i + 1); }).join("");
+  }
+  if (s.cierre) html += "<p class='fotos'>" + esc(s.cierre) + "</p>";
+  html += "</section>";
+});
+cont.innerHTML = html;
+
+var f = document.getElementById("f");
+function rutasActivas(){
+  var tipo = (f.querySelector("input[name=tipo_web]:checked") || {}).value;
+  var ind = (f.querySelector("input[name=industria]:checked") || {}).value;
+  var r = (RUTAS_POR_TIPO[tipo] || []).slice();
+  if (ind === "Uñas / Nail industry." && r.indexOf("C") < 0) r.unshift("C");
+  return r;
+}
+function actualizar(){
+  var r = rutasActivas();
+  f.querySelectorAll(".ruta").forEach(function(d){ d.hidden = r.indexOf(d.dataset.ruta) < 0; });
+  document.getElementById("sin-ruta").hidden = r.length > 0;
+  f.querySelectorAll("input.otro").forEach(function(o){
+    var base = o.name.replace(/_otro$/, "");
+    o.hidden = !Array.prototype.some.call(f.querySelectorAll("input[name='" + base + "']:checked"), function(i){ return /^Otr[oa]s?\.$/.test(i.value); });
+  });
+}
+f.addEventListener("change", actualizar);
 
 var params = new URLSearchParams(location.search);
 if (params.get("wa")) WHATSAPP = params.get("wa").replace(/\D/g, "");
 document.getElementById("nav-wa").href = "https://wa.me/" + WHATSAPP;
 var negocioParam = (params.get("negocio") || "").trim();
 if (negocioParam) {
-  document.querySelector("[name=negocio]").value = negocioParam;
-  document.getElementById("saludo").textContent = "Hola, " + negocioParam + ". Rellena esto a tu ritmo (5 a 10 minutos) y creamos tu web profesional.";
+  f.elements.negocio.value = negocioParam;
+  document.getElementById("saludo").textContent = "¡Bienvenido/a a LR AGENCY, " + negocioParam + "!";
 }
+var planParam = (params.get("plan") || "").toLowerCase();
+f.querySelectorAll("input[name=plan]").forEach(function(i){ if (planParam && i.value.toLowerCase().indexOf(planParam) === 0) i.checked = true; });
+actualizar();
 
-[["chk-cursos","cond-cursos"],["chk-regalo","cond-regalo"],["chk-codigos","cond-codigos"]].forEach(function(p){
-  document.getElementById(p[0]).querySelector("input").addEventListener("change", function(){
-    document.getElementById(p[1]).classList.toggle("visible", this.checked);
+function valor(p){
+  var t = p.tipo || "texto";
+  if (t === "redes") return ["Instagram", "TikTok", "Facebook", "Otras"].map(function(r){
+    var v = f.elements["red_" + r.toLowerCase()].value.trim(); return v ? r + ": " + v : ""; }).filter(Boolean).join(" · ");
+  if (t === "uno" || t === "varios" || t === "sn") {
+    var v = Array.prototype.map.call(f.querySelectorAll("input[name='" + p.id + "']:checked"), function(i){ return i.value; }).join(", ");
+    var otro = f.elements[p.id + "_otro"]; if (otro && !otro.hidden && otro.value.trim()) v += " (" + otro.value.trim() + ")";
+    return v;
+  }
+  return (f.elements[p.id].value || "").trim();
+}
+function linea(p, n){ return "**" + (n ? n + ". " : "") + p.l + "**\n" + (valor(p) || "—") + "\n\n"; }
+function generarMD(){
+  var md = "# Cuestionario de inicio de proyecto web — " + (f.elements.negocio.value.trim() || "—") + "\n\nLR AGENCY · Fecha: " + new Date().toLocaleDateString("es-ES") + "\n\n";
+  var activas = rutasActivas();
+  SECCIONES.forEach(function(s){
+    md += "## " + s.t + "\n\n";
+    if (s.rutas) {
+      var vis = s.rutas.filter(function(r){ return activas.indexOf(r.k) >= 0; });
+      if (!vis.length) md += "—\n\n";
+      vis.forEach(function(r){ md += "### Ruta " + r.k + " — " + r.t + "\n\n" + r.q.map(function(p, i){ return linea(p, i + 1); }).join(""); });
+    } else {
+      md += s.q.map(function(p, i){ return linea(p, s.t.indexOf("01.") === 0 ? i + 1 : s.t.indexOf("02.") === 0 ? i + 9 : i + 1); }).join("");
+    }
   });
-});
-
-var mdBlob = null, mdNombre = "entrevista.md";
-
-function generarMD(fd){
-  function v(n){ return (fd.get(n)||"").toString().trim() || "—"; }
-  var secciones = fd.getAll("sec").join(", ") || "—";
-  var hoy = new Date().toLocaleDateString("es-ES");
-  return "# Entrevista web — " + v("negocio") + "\n\n" +
-  "Fecha: " + hoy + "\n\n" +
-  "## Negocio\n- Nombre: " + v("negocio") + "\n- Dueña/o: " + v("duena") + "\n- Ciudad: " + v("ciudad") + "\n- Qué hace: " + v("quehace") + "\n- Diferencia: " + v("diferencia") + "\n\n" +
-  "## Estilo\n- Instagram: " + v("instagram") + "\n- Colores: " + v("colores") + "\n- Logo: " + v("logo") + "\n- Tono: " + v("tono") + "\n\n" +
-  "## Secciones\n" + secciones + "\n\n" +
-  "## Servicios y precios\n" + v("servicios") + "\n\n" +
-  "## Reservas\n- Cómo: " + v("reserva") + "\n- WhatsApp del negocio: " + v("wa_negocio") + "\n- Política: " + v("politica") + "\n\n" +
-  "## Sobre mí\n- Bio: " + v("bio") + "\n- Cifras: " + v("cifras") + "\n\n" +
-  "## Cursos\n" + v("cursos") + "\n\n## Tarjetas regalo\n" + v("regalo") + "\n\n## Códigos y tiendas\n" + v("codigos") + "\n\n" +
-  "## Contacto\n- Dirección: " + v("direccion") + "\n- Horario: " + v("horario") + "\n- Redes: " + v("redes") + "\n- Dominio: " + v("dominio") + "\n- Idiomas: " + v("idiomas") + "\n";
+  return md;
 }
 
+var mdBlob = null, mdNombre = "cuestionario.md";
 function descargar(){
   var a = document.createElement("a");
   a.href = URL.createObjectURL(mdBlob);
@@ -175,31 +334,34 @@ function descargar(){
   a.click();
 }
 
-document.getElementById("f").addEventListener("submit", function(e){
+f.addEventListener("submit", function(e){
   e.preventDefault();
-  if (!this.reportValidity()) { document.getElementById("err").hidden = false; return; }
-  var fd = new FormData(this);
-  var md = generarMD(fd);
-  var slug = (fd.get("negocio")||"negocio").toString().trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "negocio";
-  mdNombre = "entrevista-" + slug + ".md";
-  mdBlob = new Blob([md], {type:"text/markdown"});
+  var falta = null;
+  f.querySelectorAll("[data-req]").forEach(function(fs){
+    var ok = !!fs.querySelector("input:checked");
+    fs.classList.toggle("falta", !ok);
+    if (!ok && !falta) falta = fs;
+  });
+  if (!f.checkValidity()) { document.getElementById("err").hidden = false; f.reportValidity(); return; }
+  if (falta) { document.getElementById("err").hidden = false; falta.scrollIntoView({behavior: "smooth", block: "center"}); return; }
+  var slug = f.elements.negocio.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "negocio";
+  mdNombre = "cuestionario-" + slug + ".md";
+  mdBlob = new Blob([generarMD()], {type: "text/markdown"});
   descargar();
-  this.hidden = true;
+  f.hidden = true;
   document.getElementById("final").hidden = false;
   var btnWa = document.getElementById("btn-wa");
   if (WHATSAPP) {
-    btnWa.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("¡Hola! Terminé la entrevista para mi web. Te mando el archivo y mis fotos.");
-  } else {
-    btnWa.hidden = true;
-  }
-  window.scrollTo(0,0);
+    btnWa.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("¡Hola! Terminé el cuestionario de mi web. Te mando el archivo de mis respuestas y mis archivos.");
+  } else { btnWa.hidden = true; }
+  window.scrollTo(0, 0);
 });
 
 document.getElementById("btn-descargar").addEventListener("click", descargar);
 document.getElementById("btn-share").addEventListener("click", function(){
-  var file = new File([mdBlob], mdNombre, {type:"text/markdown"});
-  if (navigator.canShare && navigator.canShare({files:[file]})) {
-    navigator.share({files:[file], title:"Entrevista web"});
+  var file = new File([mdBlob], mdNombre, {type: "text/markdown"});
+  if (navigator.canShare && navigator.canShare({files: [file]})) {
+    navigator.share({files: [file], title: "Cuestionario de mi web"});
   } else { descargar(); alert("Se descargó el archivo: adjúntalo en WhatsApp."); }
 });
 })();
