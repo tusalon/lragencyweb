@@ -199,3 +199,7 @@ footer a{margin:0 6px}
 .pagos-extra td .btn{padding:9px 18px;font-size:13px;white-space:nowrap}
 .pagos-extra .mant > div{display:grid;gap:14px;width:100%}
 .pagos-extra .mant .btn{justify-self:start}
+.btn-pagar:disabled{opacity:.7;cursor:wait;transform:none}
+.monto{display:grid;gap:6px;max-width:220px;font-size:14px;font-weight:600}
+.monto input{font:inherit;font-weight:500;padding:12px 16px;border:1.5px solid var(--taupe);border-radius:14px;background:var(--blanco)}
+.aviso-pago{max-width:660px;margin:0 auto 28px;background:var(--beige);border-radius:18px;padding:16px 22px;text-align:center;font-weight:600}

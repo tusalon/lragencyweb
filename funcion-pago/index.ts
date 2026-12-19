@@ -1,0 +1,99 @@
+// Función de Supabase «pago-lragency»: crea el cobro en Stripe al momento para lragencyweb.com/pagar.
+// Mismo modelo que «pago-lilly» de lillyreyes.com.
+// La clave va en el secreto STRIPE_SECRET_KEY_LRAGENCY, nunca aquí. Usa un nombre propio para no
+// cobrar con la clave de otra web que viva en el mismo proyecto de Supabase.
+// Al publicarla, «Verify JWT» debe ir apagado: la web la llama sin sesión, como en lillyreyes.com.
+// Los precios están aquí (no en la web) para que nadie pueda cambiarlos desde el navegador.
+// Duplican PRECIO de scripts/generar.py; si cambia un precio, cambiarlo en los dos sitios.
+
+const PLANES: Record<string, [string, number]> = {
+  essential: ["Essential", 600],
+  professional: ["Professional", 800],
+  premium: ["Premium", 1000],
+};
+const MEJORAS: Record<string, [string, number]> = {
+  "essential-professional": ["Essential → Professional", 200],
+  "professional-premium": ["Professional → Premium", 200],
+  "essential-premium": ["Essential → Premium", 400],
+};
+const ORIGENES = ["https://lragencyweb.com", "https://www.lragencyweb.com", "http://localhost:8322"];
+
+Deno.serve(async (req) => {
+  const origen = req.headers.get("origin") ?? "";
+  const base = ORIGENES.includes(origen) ? origen : ORIGENES[0];
+  const cors = {
+    "Access-Control-Allow-Origin": base,
+    "Access-Control-Allow-Headers": "content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+  };
+  const json = (b: unknown, status = 200) =>
+    new Response(JSON.stringify(b), { status, headers: { ...cors, "Content-Type": "application/json" } });
+
+  if (req.method === "OPTIONS") return new Response(null, { headers: cors });
+  if (req.method !== "POST") return json({ error: "Método no permitido" }, 405);
+
+  let d: { concepto?: string; idioma?: string; monto?: number } = {};
+  try { d = await req.json(); } catch { /* cuerpo inválido */ }
+  const en = d.idioma === "en";
+  const T = (es: string, ing: string) => (en ? ing : es);
+  const usd = (n: number) => `$${n.toLocaleString("en-US")} USD`;
+  const c = String(d.concepto ?? "");
+
+  let nombre = "", descripcion = "", dolares = 0;
+  const m = c.match(/^([a-z]+)-(anticipo|final)$/);
+  if (m && PLANES[m[1]]) {
+    const [n, total] = PLANES[m[1]];
+    dolares = total / 2;
+    if (m[2] === "anticipo") {
+      nombre = T(`Web ${n} · anticipo 50 %`, `${n} website · 50% deposit`);
+      descripcion = T(`Total del plan: ${usd(total)}. El 50 % restante se paga antes de publicar.`,
+                      `Plan total: ${usd(total)}. The other 50% is paid before launch.`);
+    } else {
+      nombre = T(`Web ${n} · pago final 50 %`, `${n} website · final 50%`);
+      descripcion = T(`Total del plan: ${usd(total)}. Segundo y último pago.`,
+                      `Plan total: ${usd(total)}. Second and final payment.`);
+    }
+  } else if (MEJORAS[c]) {
+    const [n, precio] = MEJORAS[c];
+    dolares = precio;
+    nombre = T(`Mejora de plan · ${n}`, `Plan upgrade · ${n}`);
+  } else if (c === "otro") {
+    const monto = Math.round(Number(d.monto));
+    if (!(monto >= 1 && monto <= 10000)) return json({ error: "Monto no válido" }, 400);
+    dolares = monto;
+    nombre = T("Pago acordado · LR Agency", "Agreed payment · LR Agency");
+  } else {
+    return json({ error: "Concepto no encontrado" }, 400);
+  }
+
+  const pagina = en ? "/en/pay/" : "/pagar/";
+  const p = new URLSearchParams({
+    mode: "payment",
+    locale: en ? "en" : "es",
+    customer_creation: "always",
+    "phone_number_collection[enabled]": "true",
+    "line_items[0][quantity]": "1",
+    "line_items[0][price_data][currency]": "usd",
+    "line_items[0][price_data][unit_amount]": String(dolares * 100),
+    "line_items[0][price_data][product_data][name]": nombre,
+    "metadata[concepto]": c,
+    success_url: `${base}${pagina}?pago=ok`,
+    cancel_url: `${base}${pagina}`,
+  });
+  if (descripcion) p.set("line_items[0][price_data][product_data][description]", descripcion);
+
+  const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${Deno.env.get("STRIPE_SECRET_KEY_LRAGENCY")}`,
+      "Content-Type": "application/x-www-form-urlencoded",
+    },
+    body: p,
+  });
+  const s = await r.json();
+  if (!r.ok) {
+    console.error("Stripe:", s.error?.message);
+    return json({ error: "No se pudo iniciar el pago" }, 502);
+  }
+  return json({ url: s.url });
+});

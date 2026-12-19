@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Genera index.html (español) y en/index.html (inglés) para la web de LR Agency."""
-import sys, os, urllib.parse
+import sys, os, json, urllib.parse
 
 OUT = sys.argv[1]
 WA = "13053216122"  # +1 (305) 321-6122, dado por Raudael el 16 dic
@@ -11,29 +11,10 @@ TIENDA = "https://lrproline.com"
 # Precios: (regular, lanzamiento). Los usan los planes y la página de pagos.
 PRECIO = {"Essential": ("$800", "$600"), "Professional": ("$1,000", "$800"), "Premium": ("$1,400", "$1,000")}
 
-# Enlaces de pago de Stripe (Payment Links). Raudael los crea en su cuenta de Stripe
-# y los pega aquí, entre las comillas. Deben empezar por https://buy.stripe.com/
-# Mientras un enlace esté vacío, su botón abre WhatsApp para pedir el enlace.
-STRIPE = {
-    "Essential":    {"anticipo": "", "final": ""},   # $300 + $300
-    "Professional": {"anticipo": "", "final": ""},   # $400 + $400
-    "Premium":      {"anticipo": "", "final": ""},   # $500 + $500
-    "Essential → Professional": "",   # $200
-    "Professional → Premium": "",     # $200
-    "Essential → Premium": "",        # $400
-    "otro": "",   # enlace con "el cliente elige el monto" (mantenimiento, Creative Studio, etc.)
-}
-
-def _check_stripe():
-    vals = []
-    for v in STRIPE.values():
-        vals += list(v.values()) if isinstance(v, dict) else [v]
-    for v in vals:
-        if v and not v.startswith("https://buy.stripe.com/"):
-            sys.exit(f"Enlace de Stripe no válido (debe empezar por https://buy.stripe.com/): {v}")
-        if "/test_" in v:
-            print(f"AVISO: este enlace es de modo prueba y no cobra de verdad: {v}")
-_check_stripe()
+# Cobro con Stripe, como en lillyreyes.com: el botón llama a una función de Supabase
+# (funcion-pago/index.ts) que crea el pago en Stripe al momento y devuelve el enlace.
+# Los montos viven en la función, no en la web. Vacío = los botones abren WhatsApp.
+PAGO_API = ""  # p. ej. https://uhfpwamazcqdjerwhhkf.supabase.co/functions/v1/pago-lragency
 
 def mitad(precio):
     n = int(precio.replace("$", "").replace(",", ""))
@@ -422,17 +403,17 @@ def build_pagar(L):
     otro = "../en/pay/" if es else "../../pagar/"
     base = f"https://{DOMINIO}/"
 
-    def boton(enlace, texto, clase, pedir):
-        if enlace:
-            return f'<a class="btn {clase}" href="{enlace}" target="_blank" rel="noopener">{texto}</a>'
-        return f'<a class="btn {clase}" href="{wa(pedir)}" target="_blank" rel="noopener">{texto} · {T("pedir enlace","ask for link")}</a>'
+    def boton(concepto, texto, clase, pedir):
+        if PAGO_API:
+            return f'<button class="btn {clase} btn-pagar" type="button" data-concepto="{concepto}" data-wa="{wa(pedir)}">{texto}</button>'
+        return f'<a class="btn {clase}" href="{wa(pedir)}" target="_blank" rel="noopener">{texto}</a>'
 
     def tarjeta(n, dest):
-        total = PRECIO[n][1]; m = mitad(total); e = STRIPE[n]
+        total = PRECIO[n][1]; m = mitad(total); k = n.lower()
         cinta = f'<span class="cinta">{T("Como lillyreyes.com","Like lillyreyes.com")}</span>' if dest else ""
-        b1 = boton(e["anticipo"], T(f"Pagar anticipo · {m}", f"Pay deposit · {m}"), "btn-osc",
+        b1 = boton(f"{k}-anticipo", T(f"Pagar anticipo · {m}", f"Pay deposit · {m}"), "btn-osc",
                    T(f"Hola, quiero pagar el anticipo del plan {n} ({m}).", f"Hi, I'd like to pay the {n} plan deposit ({m})."))
-        b2 = boton(e["final"], T(f"Pagar el 50% final · {m}", f"Pay final 50% · {m}"), "btn-linea",
+        b2 = boton(f"{k}-final", T(f"Pagar el 50% final · {m}", f"Pay final 50% · {m}"), "btn-linea",
                    T(f"Hola, quiero pagar el 50% final del plan {n} ({m}).", f"Hi, I'd like to pay the final 50% of the {n} plan ({m})."))
         clase = "plan pago dest" if dest else "plan pago"
         return f"""<article class="{clase} rv">{cinta}
@@ -442,14 +423,27 @@ def build_pagar(L):
         <div class="botones">{b1}{b2}</div>
       </article>"""
 
-    mejoras = [("Essential → Professional", "$200"), ("Professional → Premium", "$200"), ("Essential → Premium", "$400")]
+    mejoras = [("essential-professional", "Essential → Professional", "$200"),
+               ("professional-premium", "Professional → Premium", "$200"),
+               ("essential-premium", "Essential → Premium", "$400")]
     filas = "".join(
         f'<tr><td>{k}</td><td class="num">{v}</td><td>'
-        + boton(STRIPE[k], T("Pagar", "Pay"), "btn-linea",
+        + boton(c, T("Pagar", "Pay"), "btn-linea",
                 T(f"Hola, quiero pagar la mejora {k} ({v}).", f"Hi, I'd like to pay the {k} upgrade ({v})."))
-        + '</td></tr>' for k, v in mejoras)
-    b_otro = boton(STRIPE["otro"], T("Pagar otro monto", "Pay another amount"), "btn-osc",
-                   T("Hola, quiero pagar un monto que acordamos.", "Hi, I'd like to pay an amount we agreed on."))
+        + '</td></tr>' for c, k, v in mejoras)
+    pedir_otro = T("Hola, quiero pagar un monto que acordamos.", "Hi, I'd like to pay an amount we agreed on.")
+    if PAGO_API:
+        b_otro = (f'<label class="monto"><span>{T("Monto en USD","Amount in USD")}</span>'
+                  f'<input type="number" id="monto" min="1" max="10000" step="1" inputmode="numeric" placeholder="100"></label>'
+                  + boton("otro", T("Pagar este monto", "Pay this amount"), "btn-osc", pedir_otro))
+    else:
+        b_otro = boton("otro", T("Pagar otro monto", "Pay another amount"), "btn-osc", pedir_otro)
+    msg_ok = T("¡Pago recibido! Te llega el recibo por email. Escríbenos por WhatsApp y empezamos.",
+               "Payment received! Your receipt is on its way by email. Message us on WhatsApp and we'll get started.")
+    msg_err = T("No se pudo abrir el pago. Te llevamos a WhatsApp para ayudarte.",
+                "We couldn't open the payment. We'll take you to WhatsApp to help.")
+    msg_monto = T("Escribe el monto que acordamos, en dólares.", "Enter the amount we agreed on, in dollars.")
+    msg_abriendo = T("Abriendo pago seguro…", "Opening secure checkout…")
 
     return f"""<!DOCTYPE html>
 <html lang="{L}">
@@ -483,13 +477,14 @@ def build_pagar(L):
 </div></nav>
 
 <section aria-labelledby="t-pagar"><div class="wrap">
+  <p class="aviso-pago" id="aviso-pago" hidden>{msg_ok}</p>
   <div class="cabeza rv"><span class="eyebrow">{T("Pagos","Payments")}</span>
     <h1 id="t-pagar" class="h-pago">{T("Paga tu web <em>con tarjeta</em>","Pay for your website <em>by card</em>")}</h1>
     <p>{T("Pago seguro con Stripe. Paga la parte que acordamos contigo: el 50% de anticipo para empezar o el 50% final antes de publicar.","Secure payment through Stripe. Pay the part we agreed with you: the 50% deposit to start, or the final 50% before launch.")}</p></div>
   <div class="planes">
     {tarjeta("Essential", False)}{tarjeta("Professional", False)}{tarjeta("Premium", True)}
   </div>
-  <p class="letra rv">{T("Precios de lanzamiento para las 5 primeras clientas de cada plan. Al pulsar, se abre la página segura de Stripe y recibes el recibo en tu email. Los 5 días de trabajo cuentan desde que recibimos tu anticipo.","Launch prices for the first 5 clients of each plan. Tapping a button opens Stripe's secure checkout, and your receipt arrives by email. The 5 working days start once we receive your deposit.")}</p>
+  <p class="letra rv">{T("Precios de lanzamiento para las 5 primeras clientas de cada plan. Pagas con tarjeta, Apple Pay o Google Pay en la página segura de Stripe y recibes el recibo en tu email. Los 5 días de trabajo cuentan desde que recibimos tu anticipo.","Launch prices for the first 5 clients of each plan. You pay by card, Apple Pay or Google Pay on Stripe's secure checkout, and your receipt arrives by email. The 5 working days start once we receive your deposit.")}</p>
 </div></section>
 
 <section class="suave" aria-labelledby="t-mejoras"><div class="wrap">
@@ -518,6 +513,23 @@ def build_pagar(L):
     es.forEach(function(e){{ if(e.isIntersecting){{ e.target.classList.add('on'); io.unobserve(e.target); }} }});
   }},{{rootMargin:'0px 0px -8% 0px'}}) : null;
   document.querySelectorAll('.rv').forEach(function(el){{ io ? io.observe(el) : el.classList.add('on'); }});
+  if (/[?&]pago=ok/.test(location.search)) {{ var av = document.getElementById('aviso-pago'); av.hidden = false; }}
+  var API = {json.dumps(PAGO_API)};
+  document.querySelectorAll('.btn-pagar').forEach(function(b){{
+    b.onclick = function(){{
+      var datos = {{concepto: b.dataset.concepto, idioma: {json.dumps(L)}}};
+      if (b.dataset.concepto === 'otro') {{
+        var m = document.getElementById('monto'), v = parseInt(m.value, 10);
+        if (!(v >= 1 && v <= 10000)) {{ alert({json.dumps(msg_monto, ensure_ascii=False)}); m.focus(); return; }}
+        datos.monto = v;
+      }}
+      var t = b.textContent; b.disabled = true; b.textContent = {json.dumps(msg_abriendo, ensure_ascii=False)};
+      fetch(API, {{method: 'POST', headers: {{'Content-Type': 'application/json'}}, body: JSON.stringify(datos)}})
+        .then(function(r){{ return r.json(); }})
+        .then(function(d){{ if (!d.url) throw 0; location.href = d.url; }})
+        .catch(function(){{ b.disabled = false; b.textContent = t; alert({json.dumps(msg_err, ensure_ascii=False)}); location.href = b.dataset.wa; }});
+    }};
+  }});
 }})();
 </script>
 </body>
