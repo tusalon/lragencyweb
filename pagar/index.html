@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="../css/estilo.css?v=8">
+<link rel="stylesheet" href="../css/estilo.css?v=9">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -25,24 +25,28 @@
   <div class="menu">
     <a class="ocultable" href="../#planes">Planes</a>
     <a class="idioma" href="../en/pay/" hreflang="en" lang="en">EN</a>
-    <a class="btn btn-osc" href="https://wa.me/13053216122?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20mi%20pago." target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn btn-osc btn-contacto" href="https://wa.me/13053216122?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20mi%20pago." target="_blank" rel="noopener">Contactar con nuestro equipo</a>
   </div>
 </div></nav>
 
 <section aria-labelledby="t-pagar"><div class="wrap">
   <div class="aviso-pago" id="aviso-pago" hidden><p>¡Pago recibido! Te llega el recibo por email. Escríbenos por WhatsApp y empezamos.</p><div id="aviso-entrevista" hidden><p>El siguiente paso es la entrevista de tu web: 5 a 10 minutos para contarnos de tu negocio.</p><a class="btn btn-osc" id="ir-entrevista" href="../entrevista/">Rellenar la entrevista</a></div></div>
   <div class="cabeza rv"><span class="eyebrow">Pagos</span>
-    <h1 id="t-pagar" class="h-pago">Paga tu web <em>con tarjeta</em></h1>
-    <p>Pago seguro con Stripe. Paga la parte que acordamos contigo: el 50% de anticipo para empezar o el 50% final antes de publicar.</p></div>
+    <h1 id="t-pagar" class="h-pago">Pago seguro <em>con Stripe</em></h1>
+    <p>Realiza tu pago de forma segura a través de Stripe. Según lo acordado para tu proyecto, podrás efectuar el pago inicial del 50 % para dar comienzo al desarrollo o completar el 50 % restante antes de la publicación de tu página web.</p></div>
   <div class="pago-datos rv">
-    <p class="pago-datos-tit">Antes de pagar</p>
+    <p class="pago-datos-tit">Información y confirmación del proyecto</p>
+    <p class="pago-sub">Información del cliente</p>
     <div class="dos">
-      <div class="campo"><label for="nombre-pago">Tu nombre completo *</label><input type="text" id="nombre-pago" autocomplete="name" maxlength="100"></div>
-      <div class="campo"><label for="negocio-pago">Nombre de tu negocio</label><input type="text" id="negocio-pago" autocomplete="organization" maxlength="100"></div>
+      <div class="campo"><label for="nombre-pago">Nombre completo *</label><input type="text" id="nombre-pago" autocomplete="name" maxlength="100" placeholder="Ingresa tu nombre y apellidos."></div>
+      <div class="campo"><label for="negocio-pago">Nombre comercial o de tu marca</label><input type="text" id="negocio-pago" autocomplete="organization" maxlength="100" placeholder="Escribe el nombre de tu negocio o marca."></div>
     </div>
-    <label class="acepto"><input type="checkbox" id="acepto-contrato"> <span>He leído y acepto el <a href="../contrato/" target="_blank" rel="noopener">contrato de servicio de LR Agency</a> (versión 1). *</span></label>
-    <label class="acepto"><input type="checkbox" id="permiso-grabacion"> <span>Doy permiso para grabar parte del proceso y usar mi caso para promoción de LR Agency, como explica el apartado 4 del contrato. (Opcional)</span></label>
-    <p class="nota-datos">Tu aceptación queda registrada con el pago, y la confirmación te llega por correo.</p>
+    <p class="pago-sub">Confirmación y autorizaciones</p>
+    <label class="acepto"><input type="checkbox" id="acepto-contrato"> <span>Acepto el <a href="../contrato/" target="_blank" rel="noopener">Contrato de Servicios de LR AGENCY – Versión 1</a>. *</span></label>
+    <details class="leer-mas"><summary>Leer más</summary><p>He leído y acepto los términos y condiciones establecidos en el <a href="../contrato/" target="_blank" rel="noopener">Contrato de Servicios de LR AGENCY – Versión 1</a>. Esta aceptación es obligatoria para continuar con el proceso de pago.</p></details>
+    <label class="acepto"><input type="checkbox" id="permiso-grabacion"> <span>Autorizo el uso de contenido con fines promocionales. (Opcional)</span></label>
+    <details class="leer-mas"><summary>Leer más</summary><p>Autorizo a LR AGENCY a documentar y compartir fragmentos del proceso de desarrollo de mi proyecto, así como a utilizar el resultado final en su portafolio, redes sociales y materiales promocionales, de acuerdo con lo establecido en el apartado 4 del contrato.</p></details>
+    <p class="nota-datos">Tu aceptación del contrato quedará registrada junto con la transacción. Recibirás una confirmación de pago y los detalles correspondientes en tu correo electrónico.</p>
   </div>
   <div class="planes">
     <article class="plan pago rv">

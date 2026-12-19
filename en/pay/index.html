@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="../../css/estilo.css?v=8">
+<link rel="stylesheet" href="../../css/estilo.css?v=9">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -25,24 +25,28 @@
   <div class="menu">
     <a class="ocultable" href="../#planes">Plans</a>
     <a class="idioma" href="../../pagar/" hreflang="es" lang="es">ES</a>
-    <a class="btn btn-osc" href="https://wa.me/13053216122?text=Hi%2C%20I%20have%20a%20question%20about%20my%20payment." target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn btn-osc btn-contacto" href="https://wa.me/13053216122?text=Hi%2C%20I%20have%20a%20question%20about%20my%20payment." target="_blank" rel="noopener">Contact our team</a>
   </div>
 </div></nav>
 
 <section aria-labelledby="t-pagar"><div class="wrap">
   <div class="aviso-pago" id="aviso-pago" hidden><p>Payment received! Your receipt is on its way by email. Message us on WhatsApp and we'll get started.</p><div id="aviso-entrevista" hidden><p>Next step: the interview for your website, 5 to 10 minutes about your business (in Spanish).</p><a class="btn btn-osc" id="ir-entrevista" href="../../entrevista/">Fill in the interview</a></div></div>
   <div class="cabeza rv"><span class="eyebrow">Payments</span>
-    <h1 id="t-pagar" class="h-pago">Pay for your website <em>by card</em></h1>
-    <p>Secure payment through Stripe. Pay the part we agreed with you: the 50% deposit to start, or the final 50% before launch.</p></div>
+    <h1 id="t-pagar" class="h-pago">Secure payment <em>with Stripe</em></h1>
+    <p>Make your payment securely through Stripe. As agreed for your project, you can make the initial 50% payment to start development, or complete the remaining 50% before your website goes live.</p></div>
   <div class="pago-datos rv">
-    <p class="pago-datos-tit">Before you pay</p>
+    <p class="pago-datos-tit">Project information and confirmation</p>
+    <p class="pago-sub">Client information</p>
     <div class="dos">
-      <div class="campo"><label for="nombre-pago">Your full name *</label><input type="text" id="nombre-pago" autocomplete="name" maxlength="100"></div>
-      <div class="campo"><label for="negocio-pago">Your business name</label><input type="text" id="negocio-pago" autocomplete="organization" maxlength="100"></div>
+      <div class="campo"><label for="nombre-pago">Full name *</label><input type="text" id="nombre-pago" autocomplete="name" maxlength="100" placeholder="Enter your first and last name."></div>
+      <div class="campo"><label for="negocio-pago">Business or brand name</label><input type="text" id="negocio-pago" autocomplete="organization" maxlength="100" placeholder="Enter your business or brand name."></div>
     </div>
-    <label class="acepto"><input type="checkbox" id="acepto-contrato"> <span>I have read and accept the <a href="../../contrato/" target="_blank" rel="noopener">LR Agency service contract</a> (version 1, in Spanish). *</span></label>
-    <label class="acepto"><input type="checkbox" id="permiso-grabacion"> <span>I allow LR Agency to record part of the process and use my case for promotion, as section 4 of the contract explains. (Optional)</span></label>
-    <p class="nota-datos">Your acceptance is recorded with the payment, and the confirmation is emailed to you.</p>
+    <p class="pago-sub">Confirmation and authorizations</p>
+    <label class="acepto"><input type="checkbox" id="acepto-contrato"> <span>I accept the <a href="../../contrato/" target="_blank" rel="noopener">LR AGENCY Service Contract – Version 1</a> (in Spanish). *</span></label>
+    <details class="leer-mas"><summary>Read more</summary><p>I have read and accept the terms and conditions set out in the <a href="../../contrato/" target="_blank" rel="noopener">LR AGENCY Service Contract – Version 1</a>. This acceptance is required to continue with the payment.</p></details>
+    <label class="acepto"><input type="checkbox" id="permiso-grabacion"> <span>I authorize the use of content for promotional purposes. (Optional)</span></label>
+    <details class="leer-mas"><summary>Read more</summary><p>I authorize LR AGENCY to document and share parts of the development process of my project, and to use the final result in its portfolio, social media and promotional materials, as set out in section 4 of the contract.</p></details>
+    <p class="nota-datos">Your acceptance of the contract will be recorded with the transaction. You will receive a payment confirmation and the details by email.</p>
   </div>
   <div class="planes">
     <article class="plan pago rv">

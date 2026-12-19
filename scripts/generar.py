@@ -443,14 +443,18 @@ def build_pagar(L):
     entrevista = "../entrevista/" if es else "../../entrevista/"
     contrato_url = ("../contrato/" if es else "../../contrato/")
     campo_negocio = (f'''<div class="pago-datos rv">
-    <p class="pago-datos-tit">{T("Antes de pagar","Before you pay")}</p>
+    <p class="pago-datos-tit">{T("Información y confirmación del proyecto","Project information and confirmation")}</p>
+    <p class="pago-sub">{T("Información del cliente","Client information")}</p>
     <div class="dos">
-      <div class="campo"><label for="nombre-pago">{T("Tu nombre completo *","Your full name *")}</label><input type="text" id="nombre-pago" autocomplete="name" maxlength="100"></div>
-      <div class="campo"><label for="negocio-pago">{T("Nombre de tu negocio","Your business name")}</label><input type="text" id="negocio-pago" autocomplete="organization" maxlength="100"></div>
+      <div class="campo"><label for="nombre-pago">{T("Nombre completo *","Full name *")}</label><input type="text" id="nombre-pago" autocomplete="name" maxlength="100" placeholder="{T("Ingresa tu nombre y apellidos.","Enter your first and last name.")}"></div>
+      <div class="campo"><label for="negocio-pago">{T("Nombre comercial o de tu marca","Business or brand name")}</label><input type="text" id="negocio-pago" autocomplete="organization" maxlength="100" placeholder="{T("Escribe el nombre de tu negocio o marca.","Enter your business or brand name.")}"></div>
     </div>
-    <label class="acepto"><input type="checkbox" id="acepto-contrato"> <span>{T(f'He leído y acepto el <a href="{contrato_url}" target="_blank" rel="noopener">contrato de servicio de LR Agency</a> (versión {CONTRATO[1:]}). *', f'I have read and accept the <a href="{contrato_url}" target="_blank" rel="noopener">LR Agency service contract</a> (version {CONTRATO[1:]}, in Spanish). *')}</span></label>
-    <label class="acepto"><input type="checkbox" id="permiso-grabacion"> <span>{T("Doy permiso para grabar parte del proceso y usar mi caso para promoción de LR Agency, como explica el apartado 4 del contrato. (Opcional)","I allow LR Agency to record part of the process and use my case for promotion, as section 4 of the contract explains. (Optional)")}</span></label>
-    <p class="nota-datos">{T("Tu aceptación queda registrada con el pago, y la confirmación te llega por correo.","Your acceptance is recorded with the payment, and the confirmation is emailed to you.")}</p>
+    <p class="pago-sub">{T("Confirmación y autorizaciones","Confirmation and authorizations")}</p>
+    <label class="acepto"><input type="checkbox" id="acepto-contrato"> <span>{T(f'Acepto el <a href="{contrato_url}" target="_blank" rel="noopener">Contrato de Servicios de LR AGENCY – Versión {CONTRATO[1:]}</a>. *', f'I accept the <a href="{contrato_url}" target="_blank" rel="noopener">LR AGENCY Service Contract – Version {CONTRATO[1:]}</a> (in Spanish). *')}</span></label>
+    <details class="leer-mas"><summary>{T("Leer más","Read more")}</summary><p>{T(f'He leído y acepto los términos y condiciones establecidos en el <a href="{contrato_url}" target="_blank" rel="noopener">Contrato de Servicios de LR AGENCY – Versión {CONTRATO[1:]}</a>. Esta aceptación es obligatoria para continuar con el proceso de pago.', f'I have read and accept the terms and conditions set out in the <a href="{contrato_url}" target="_blank" rel="noopener">LR AGENCY Service Contract – Version {CONTRATO[1:]}</a>. This acceptance is required to continue with the payment.')}</p></details>
+    <label class="acepto"><input type="checkbox" id="permiso-grabacion"> <span>{T("Autorizo el uso de contenido con fines promocionales. (Opcional)","I authorize the use of content for promotional purposes. (Optional)")}</span></label>
+    <details class="leer-mas"><summary>{T("Leer más","Read more")}</summary><p>{T("Autorizo a LR AGENCY a documentar y compartir fragmentos del proceso de desarrollo de mi proyecto, así como a utilizar el resultado final en su portafolio, redes sociales y materiales promocionales, de acuerdo con lo establecido en el apartado 4 del contrato.","I authorize LR AGENCY to document and share parts of the development process of my project, and to use the final result in its portfolio, social media and promotional materials, as set out in section 4 of the contract.")}</p></details>
+    <p class="nota-datos">{T("Tu aceptación del contrato quedará registrada junto con la transacción. Recibirás una confirmación de pago y los detalles correspondientes en tu correo electrónico.","Your acceptance of the contract will be recorded with the transaction. You will receive a payment confirmation and the details by email.")}</p>
   </div>''') if PAGO_API else ""
     msg_falta = T("Escribe tu nombre y marca la casilla del contrato para pagar.", "Enter your name and tick the contract box to pay.")
     msg_entrevista = T("El siguiente paso es la entrevista de tu web: 5 a 10 minutos para contarnos de tu negocio.",
@@ -480,7 +484,7 @@ def build_pagar(L):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="{pre}css/estilo.css?v=8">
+<link rel="stylesheet" href="{pre}css/estilo.css?v=9">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -490,15 +494,15 @@ def build_pagar(L):
   <div class="menu">
     <a class="ocultable" href="{inicio}#planes">{T("Planes","Plans")}</a>
     <a class="idioma" href="{otro}" hreflang="{T("en","es")}" lang="{T("en","es")}">{T("EN","ES")}</a>
-    <a class="btn btn-osc" href="{wa(T("Hola, tengo una pregunta sobre mi pago.","Hi, I have a question about my payment."))}" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn btn-osc btn-contacto" href="{wa(T("Hola, tengo una pregunta sobre mi pago.","Hi, I have a question about my payment."))}" target="_blank" rel="noopener">{T("Contactar con nuestro equipo","Contact our team")}</a>
   </div>
 </div></nav>
 
 <section aria-labelledby="t-pagar"><div class="wrap">
   <div class="aviso-pago" id="aviso-pago" hidden><p>{msg_ok}</p><div id="aviso-entrevista" hidden><p>{msg_entrevista}</p><a class="btn btn-osc" id="ir-entrevista" href="{entrevista}">{btn_entrevista}</a></div></div>
   <div class="cabeza rv"><span class="eyebrow">{T("Pagos","Payments")}</span>
-    <h1 id="t-pagar" class="h-pago">{T("Paga tu web <em>con tarjeta</em>","Pay for your website <em>by card</em>")}</h1>
-    <p>{T("Pago seguro con Stripe. Paga la parte que acordamos contigo: el 50% de anticipo para empezar o el 50% final antes de publicar.","Secure payment through Stripe. Pay the part we agreed with you: the 50% deposit to start, or the final 50% before launch.")}</p></div>
+    <h1 id="t-pagar" class="h-pago">{T("Pago seguro <em>con Stripe</em>","Secure payment <em>with Stripe</em>")}</h1>
+    <p>{T("Realiza tu pago de forma segura a través de Stripe. Según lo acordado para tu proyecto, podrás efectuar el pago inicial del 50 % para dar comienzo al desarrollo o completar el 50 % restante antes de la publicación de tu página web.","Make your payment securely through Stripe. As agreed for your project, you can make the initial 50% payment to start development, or complete the remaining 50% before your website goes live.")}</p></div>
   {campo_negocio}
   <div class="planes">
     {tarjeta("Essential", False)}{tarjeta("Professional", False)}{tarjeta("Premium", True)}
