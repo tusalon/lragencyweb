@@ -15,7 +15,7 @@ PRECIO = {"Essential": ("$800", "$600"), "Professional": ("$1,000", "$800"), "Pr
 # (funcion-pago/index.ts) que crea el pago en Stripe al momento y devuelve el enlace.
 # Los montos viven en la función, no en la web. Vacío = los botones abren WhatsApp.
 # Versión del contrato de servicio que la clienta acepta al pagar (contrato/<versión>/). Debe coincidir con la función.
-CONTRATO = "v1"
+CONTRATO = "v2"
 PAGO_API = "https://uhfpwamazcqdjerwhhkf.supabase.co/functions/v1/pago-lragency"
 
 def mitad(precio):
@@ -440,7 +440,7 @@ def build_pagar(L):
     else:
         b_otro = boton("otro", T("Pagar otro monto", "Pay another amount"), "btn-osc", pedir_otro)
     entrevista = "../entrevista/" if es else "../../entrevista/"
-    contrato_url = ("../contrato/" if es else "../../contrato/")
+    contrato_url = (f"../contrato/{CONTRATO}/" if es else f"../../contrato/{CONTRATO}/")
     campo_negocio = (f'''<div class="pago-datos rv">
     <p class="pago-datos-tit">{T("Información y confirmación del proyecto","Project information and confirmation")}</p>
     <p class="pago-sub">{T("Información del cliente","Client information")}</p>
@@ -449,10 +449,10 @@ def build_pagar(L):
       <div class="campo"><label for="negocio-pago">{T("Nombre comercial o de tu marca","Business or brand name")}</label><input type="text" id="negocio-pago" autocomplete="organization" maxlength="100" placeholder="{T("Escribe el nombre de tu negocio o marca.","Enter your business or brand name.")}"></div>
     </div>
     <p class="pago-sub">{T("Confirmación y autorizaciones","Confirmation and authorizations")}</p>
-    <label class="acepto"><input type="checkbox" id="acepto-contrato"> <span>{T(f'Acepto el <a href="{contrato_url}" target="_blank" rel="noopener">Contrato de Servicios de LR AGENCY – Versión {CONTRATO[1:]}</a>. *', f'I accept the <a href="{contrato_url}" target="_blank" rel="noopener">LR AGENCY Service Contract – Version {CONTRATO[1:]}</a> (in Spanish). *')}</span></label>
+    <label class="acepto"><input type="checkbox" id="acepto-contrato"> <span>{T(f'He leído y acepto el <a href="{contrato_url}" target="_blank" rel="noopener">Contrato de Servicios de LR AGENCY – Versión {CONTRATO[1:]}</a>. *', f'I have read and accept the <a href="{contrato_url}" target="_blank" rel="noopener">LR AGENCY Service Contract – Version {CONTRATO[1:]}</a> (in Spanish). *')}</span></label>
     <details class="leer-mas"><summary>{T("Leer más","Read more")}</summary><p>{T(f'He leído y acepto los términos y condiciones establecidos en el <a href="{contrato_url}" target="_blank" rel="noopener">Contrato de Servicios de LR AGENCY – Versión {CONTRATO[1:]}</a>. Esta aceptación es obligatoria para continuar con el proceso de pago.', f'I have read and accept the terms and conditions set out in the <a href="{contrato_url}" target="_blank" rel="noopener">LR AGENCY Service Contract – Version {CONTRATO[1:]}</a>. This acceptance is required to continue with the payment.')}</p></details>
     <label class="acepto"><input type="checkbox" id="permiso-grabacion"> <span>{T("Autorizo el uso de contenido con fines promocionales. (Opcional)","I authorize the use of content for promotional purposes. (Optional)")}</span></label>
-    <details class="leer-mas"><summary>{T("Leer más","Read more")}</summary><p>{T("Autorizo a LR AGENCY a documentar y compartir fragmentos del proceso de desarrollo de mi proyecto, así como a utilizar el resultado final en su portafolio, redes sociales y materiales promocionales, de acuerdo con lo establecido en el apartado 4 del contrato.","I authorize LR AGENCY to document and share parts of the development process of my project, and to use the final result in its portfolio, social media and promotional materials, as set out in section 4 of the contract.")}</p></details>
+    <details class="leer-mas"><summary>{T("Leer más","Read more")}</summary><p>{T("Autorizo a LR AGENCY a documentar y compartir fragmentos del proceso de desarrollo de mi proyecto, así como a utilizar el resultado final en su portafolio, redes sociales y materiales promocionales, de acuerdo con lo establecido en el apartado 15 del contrato.","I authorize LR AGENCY to document and share parts of the development process of my project, and to use the final result in its portfolio, social media and promotional materials, as set out in section 15 of the contract.")}</p></details>
     <p class="nota-datos">{T("Tu aceptación del contrato quedará registrada junto con la transacción. Recibirás una confirmación de pago y los detalles correspondientes en tu correo electrónico.","Your acceptance of the contract will be recorded with the transaction. You will receive a payment confirmation and the details by email.")}</p>
   </div>''') if PAGO_API else ""
     msg_falta = T("Escribe tu nombre y marca la casilla del contrato para pagar.", "Enter your name and tick the contract box to pay.")
@@ -483,7 +483,7 @@ def build_pagar(L):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="{pre}css/estilo.css?v=10">
+<link rel="stylesheet" href="{pre}css/estilo.css?v=11">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>

@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="../../css/estilo.css?v=10">
+<link rel="stylesheet" href="../../css/estilo.css?v=11">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -42,10 +42,10 @@
       <div class="campo"><label for="negocio-pago">Business or brand name</label><input type="text" id="negocio-pago" autocomplete="organization" maxlength="100" placeholder="Enter your business or brand name."></div>
     </div>
     <p class="pago-sub">Confirmation and authorizations</p>
-    <label class="acepto"><input type="checkbox" id="acepto-contrato"> <span>I accept the <a href="../../contrato/" target="_blank" rel="noopener">LR AGENCY Service Contract – Version 1</a> (in Spanish). *</span></label>
-    <details class="leer-mas"><summary>Read more</summary><p>I have read and accept the terms and conditions set out in the <a href="../../contrato/" target="_blank" rel="noopener">LR AGENCY Service Contract – Version 1</a>. This acceptance is required to continue with the payment.</p></details>
+    <label class="acepto"><input type="checkbox" id="acepto-contrato"> <span>I have read and accept the <a href="../../contrato/v2/" target="_blank" rel="noopener">LR AGENCY Service Contract – Version 2</a> (in Spanish). *</span></label>
+    <details class="leer-mas"><summary>Read more</summary><p>I have read and accept the terms and conditions set out in the <a href="../../contrato/v2/" target="_blank" rel="noopener">LR AGENCY Service Contract – Version 2</a>. This acceptance is required to continue with the payment.</p></details>
     <label class="acepto"><input type="checkbox" id="permiso-grabacion"> <span>I authorize the use of content for promotional purposes. (Optional)</span></label>
-    <details class="leer-mas"><summary>Read more</summary><p>I authorize LR AGENCY to document and share parts of the development process of my project, and to use the final result in its portfolio, social media and promotional materials, as set out in section 4 of the contract.</p></details>
+    <details class="leer-mas"><summary>Read more</summary><p>I authorize LR AGENCY to document and share parts of the development process of my project, and to use the final result in its portfolio, social media and promotional materials, as set out in section 15 of the contract.</p></details>
     <p class="nota-datos">Your acceptance of the contract will be recorded with the transaction. You will receive a payment confirmation and the details by email.</p>
   </div>
   <div class="planes">
@@ -115,7 +115,7 @@
       var nom = document.getElementById('nombre-pago'), n = document.getElementById('negocio-pago'), ac = document.getElementById('acepto-contrato');
       if (!nom.value.trim() || !ac.checked) { alert("Enter your name and tick the contract box to pay."); (nom.value.trim() ? ac : nom).focus(); return; }
       datos.nombre = nom.value.trim(); datos.negocio = n.value.trim();
-      datos.contrato = "v1"; datos.permiso = document.getElementById('permiso-grabacion').checked;
+      datos.contrato = "v2"; datos.permiso = document.getElementById('permiso-grabacion').checked;
       try { localStorage.setItem('lr_pago', JSON.stringify({concepto: datos.concepto, negocio: n ? n.value.trim() : ''})); } catch (e) {}
       var t = b.textContent; b.disabled = true; b.textContent = "Opening secure checkout…";
       fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(datos)})

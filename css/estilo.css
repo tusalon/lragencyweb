@@ -276,4 +276,10 @@ input.otro{margin-top:10px}
 .contrato p,.contrato li{margin-bottom:10px;font-size:15.5px}
 .contrato ul{padding-left:22px}
 .contrato table{margin:6px 0 16px}
+.contrato h3{font-family:var(--serif);font-size:18px;margin:18px 0 8px}
+.contrato ol{padding-left:22px}
+.contrato .datos-contrato th{width:46%}
+.contrato .datos-contrato td{border-bottom:1px solid var(--linea);min-width:120px}
+@media(max-width:560px){.contrato table{font-size:12.5px}.contrato th,.contrato td{padding:10px 8px}.contrato .num{white-space:normal}.contrato td.num{font-size:15px}}
+.cierre-contrato{text-align:center;border-top:1px solid var(--linea);padding-top:24px}
 .plan.pago{scroll-margin-top:84px}
