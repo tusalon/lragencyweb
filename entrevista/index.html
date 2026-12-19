@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="../css/estilo.css?v=6">
+<link rel="stylesheet" href="../css/estilo.css?v=7">
 <!-- Página estática (no la genera scripts/generar.py). Cuestionario de LR Agency (texto de Raudael, 19 dic 2026).
      Las respuestas no se guardan en ningún servidor: se descargan en un archivo que la clienta manda por WhatsApp,
      igual que el formulario anterior (tusalon/entrevista-bwr), pero al WhatsApp de LR Agency (decisión de Raudael, 19 dic).
@@ -38,6 +38,7 @@
 </header>
 
 <form id="f" class="form" novalidate>
+  <div class="progreso" aria-live="polite"><span id="paso-txt">Paso 1 de 9</span><div class="barra"><i id="paso-barra"></i></div></div>
   <div id="preguntas"></div>
 
   <section class="bloque">
@@ -46,7 +47,11 @@
   </section>
 
   <p class="error" id="err" hidden>Faltan los campos marcados con *</p>
-  <button type="submit" class="btn btn-osc">Enviar cuestionario</button>
+  <div class="pasos-nav">
+    <button type="button" class="btn btn-linea" id="atras">Atrás</button>
+    <button type="button" class="btn btn-osc" id="siguiente">Siguiente</button>
+    <button type="submit" class="btn btn-osc" id="enviar" hidden>Enviar cuestionario</button>
+  </div>
   <p class="privado">Tus respuestas no se guardan en ningún sitio: se descargan en tu teléfono o computadora y tú nos las mandas por WhatsApp, junto con tus archivos.</p>
 </form>
 
@@ -298,6 +303,45 @@ var planParam = (params.get("plan") || "").toLowerCase();
 f.querySelectorAll("input[name=plan]").forEach(function(i){ if (planParam && i.value.toLowerCase().indexOf(planParam) === 0) i.checked = true; });
 actualizar();
 
+// Un paso por sección: barra de progreso y botones Atrás / Siguiente.
+var pasos = Array.prototype.slice.call(f.querySelectorAll("section.bloque")), actual = 0;
+function faltanEn(sec){
+  var falta = null;
+  sec.querySelectorAll("[data-req]").forEach(function(fs){
+    var ok = !!fs.querySelector("input:checked");
+    fs.classList.toggle("falta", !ok);
+    if (!ok && !falta) falta = fs;
+  });
+  sec.querySelectorAll("input[required]").forEach(function(i){
+    if (!falta && !i.checkValidity()) { falta = i; i.reportValidity(); }
+  });
+  return falta;
+}
+function mostrar(n){
+  actual = n;
+  pasos.forEach(function(sec, i){ sec.hidden = i !== n; });
+  var ultimo = n === pasos.length - 1;
+  document.getElementById("atras").hidden = n === 0;
+  document.getElementById("siguiente").hidden = ultimo;
+  document.getElementById("enviar").hidden = !ultimo;
+  document.getElementById("paso-txt").textContent = "Paso " + (n + 1) + " de " + pasos.length;
+  document.getElementById("paso-barra").style.width = ((n + 1) / pasos.length * 100) + "%";
+  document.getElementById("err").hidden = true;
+}
+document.getElementById("siguiente").addEventListener("click", function(){
+  if (actual >= pasos.length - 1) return;
+  var falta = faltanEn(pasos[actual]);
+  if (falta) { document.getElementById("err").hidden = false; falta.scrollIntoView({behavior: "smooth", block: "center"}); return; }
+  mostrar(actual + 1);
+  f.scrollIntoView({behavior: "smooth", block: "start"});
+});
+document.getElementById("atras").addEventListener("click", function(){
+  if (actual === 0) return;
+  mostrar(actual - 1);
+  f.scrollIntoView({behavior: "smooth", block: "start"});
+});
+mostrar(0);
+
 function valor(p){
   var t = p.tipo || "texto";
   if (t === "redes") return ["Instagram", "TikTok", "Facebook", "Otras"].map(function(r){
@@ -336,14 +380,12 @@ function descargar(){
 
 f.addEventListener("submit", function(e){
   e.preventDefault();
-  var falta = null;
-  f.querySelectorAll("[data-req]").forEach(function(fs){
-    var ok = !!fs.querySelector("input:checked");
-    fs.classList.toggle("falta", !ok);
-    if (!ok && !falta) falta = fs;
-  });
-  if (!f.checkValidity()) { document.getElementById("err").hidden = false; f.reportValidity(); return; }
-  if (falta) { document.getElementById("err").hidden = false; falta.scrollIntoView({behavior: "smooth", block: "center"}); return; }
+  for (var i = 0; i < pasos.length; i++) {
+    pasos[i].hidden = false;
+    var falta = faltanEn(pasos[i]);
+    pasos[i].hidden = i !== actual;
+    if (falta) { mostrar(i); document.getElementById("err").hidden = false; falta.scrollIntoView({behavior: "smooth", block: "center"}); return; }
+  }
   var slug = f.elements.negocio.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "negocio";
   mdNombre = "cuestionario-" + slug + ".md";
   mdBlob = new Blob([generarMD()], {type: "text/markdown"});

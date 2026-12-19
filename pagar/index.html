@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="../css/estilo.css?v=6">
+<link rel="stylesheet" href="../css/estilo.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -34,7 +34,16 @@
   <div class="cabeza rv"><span class="eyebrow">Pagos</span>
     <h1 id="t-pagar" class="h-pago">Paga tu web <em>con tarjeta</em></h1>
     <p>Pago seguro con Stripe. Paga la parte que acordamos contigo: el 50% de anticipo para empezar o el 50% final antes de publicar.</p></div>
-  <div class="pago-negocio rv"><label for="negocio-pago">Nombre de tu negocio (opcional)</label><input type="text" id="negocio-pago" autocomplete="organization"></div>
+  <div class="pago-datos rv">
+    <p class="pago-datos-tit">Antes de pagar</p>
+    <div class="dos">
+      <div class="campo"><label for="nombre-pago">Tu nombre completo *</label><input type="text" id="nombre-pago" autocomplete="name" maxlength="100"></div>
+      <div class="campo"><label for="negocio-pago">Nombre de tu negocio</label><input type="text" id="negocio-pago" autocomplete="organization" maxlength="100"></div>
+    </div>
+    <label class="acepto"><input type="checkbox" id="acepto-contrato"> <span>He leído y acepto el <a href="../contrato/" target="_blank" rel="noopener">contrato de servicio de LR Agency</a> (versión v1). *</span></label>
+    <label class="acepto"><input type="checkbox" id="permiso-grabacion"> <span>Doy permiso para grabar parte del proceso y usar mi caso para promoción de LR Agency, como explica el apartado 4 del contrato. (Opcional)</span></label>
+    <p class="nota-datos">Tu aceptación queda registrada con el pago, y la confirmación te llega por correo.</p>
+  </div>
   <div class="planes">
     <article class="plan pago rv">
         <h3>Essential</h3>
@@ -99,7 +108,10 @@
         if (!(v >= 1 && v <= 10000)) { alert("Escribe el monto que acordamos, en dólares."); m.focus(); return; }
         datos.monto = v;
       }
-      var n = document.getElementById('negocio-pago');
+      var nom = document.getElementById('nombre-pago'), n = document.getElementById('negocio-pago'), ac = document.getElementById('acepto-contrato');
+      if (!nom.value.trim() || !ac.checked) { alert("Escribe tu nombre y marca la casilla del contrato para pagar."); (nom.value.trim() ? ac : nom).focus(); return; }
+      datos.nombre = nom.value.trim(); datos.negocio = n.value.trim();
+      datos.contrato = "v1"; datos.permiso = document.getElementById('permiso-grabacion').checked;
       try { localStorage.setItem('lr_pago', JSON.stringify({concepto: datos.concepto, negocio: n ? n.value.trim() : ''})); } catch (e) {}
       var t = b.textContent; b.disabled = true; b.textContent = "Abriendo pago seguro…";
       fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(datos)})

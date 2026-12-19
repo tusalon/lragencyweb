@@ -16,6 +16,8 @@ const MEJORAS: Record<string, [string, number]> = {
   "professional-premium": ["Professional → Premium", 200],
   "essential-premium": ["Essential → Premium", 400],
 };
+// Versión del contrato que la clienta acepta en /pagar (lragencyweb.com/contrato/v1/). Igual que CONTRATO en generar.py.
+const CONTRATO = "v1";
 const ORIGENES = ["https://lragencyweb.com", "https://www.lragencyweb.com", "http://localhost:8322"];
 
 Deno.serve(async (req) => {
@@ -32,7 +34,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   if (req.method !== "POST") return json({ error: "Método no permitido" }, 405);
 
-  let d: { concepto?: string; idioma?: string; monto?: number } = {};
+  let d: { concepto?: string; idioma?: string; monto?: number; nombre?: string; negocio?: string; contrato?: string; permiso?: boolean } = {};
   try { d = await req.json(); } catch { /* cuerpo inválido */ }
   const en = d.idioma === "en";
   const T = (es: string, ing: string) => (en ? ing : es);
@@ -66,6 +68,18 @@ Deno.serve(async (req) => {
     return json({ error: "Concepto no encontrado" }, 400);
   }
 
+  // Aceptación del contrato: obligatoria, queda guardada en el pago de Stripe.
+  const limpio = (t: unknown) => String(t ?? "").replace(/\s+/g, " ").trim().slice(0, 100);
+  const cliente = limpio(d.nombre), negocio = limpio(d.negocio);
+  if (d.contrato !== CONTRATO || !cliente) return json({ error: "Falta aceptar el contrato" }, 400);
+  const permiso = d.permiso === true ? "sí" : "no";
+  const aceptado = new Date().toISOString();
+  const enlaceContrato = `lragencyweb.com/contrato/${CONTRATO}/`;
+  const registro: Record<string, string> = {
+    concepto: c, contrato: CONTRATO, contrato_aceptado: aceptado,
+    nombre: cliente, negocio: negocio || "—", permiso_grabacion: permiso,
+  };
+
   const pagina = en ? "/en/pay/" : "/pagar/";
   const p = new URLSearchParams({
     mode: "payment",
@@ -76,11 +90,20 @@ Deno.serve(async (req) => {
     "line_items[0][price_data][currency]": "usd",
     "line_items[0][price_data][unit_amount]": String(dolares * 100),
     "line_items[0][price_data][product_data][name]": nombre,
-    "metadata[concepto]": c,
     success_url: `${base}${pagina}?pago=ok`,
     cancel_url: `${base}${pagina}`,
   });
   if (descripcion) p.set("line_items[0][price_data][product_data][description]", descripcion);
+  for (const [k, v] of Object.entries(registro)) {
+    p.set(`metadata[${k}]`, v);
+    p.set(`payment_intent_data[metadata][${k}]`, v);
+  }
+  // Va en el recibo que Stripe manda por correo a la clienta.
+  p.set("payment_intent_data[description]",
+    `${nombre} · ${cliente}${negocio ? " (" + negocio + ")" : ""} aceptó el Contrato de servicios de LR Agency ${CONTRATO} (${enlaceContrato}) el ${aceptado.slice(0, 10)}. Permiso de grabación y uso promocional: ${permiso}.`);
+  p.set("custom_text[submit][message]", T(
+    `Al pagar confirmas que aceptaste el Contrato de servicios de LR Agency ${CONTRATO}: ${enlaceContrato}`,
+    `By paying you confirm that you accepted the LR Agency service contract ${CONTRATO}: ${enlaceContrato}`));
 
   const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",

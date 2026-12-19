@@ -14,6 +14,8 @@ PRECIO = {"Essential": ("$800", "$600"), "Professional": ("$1,000", "$800"), "Pr
 # Cobro con Stripe, como en lillyreyes.com: el botón llama a una función de Supabase
 # (funcion-pago/index.ts) que crea el pago en Stripe al momento y devuelve el enlace.
 # Los montos viven en la función, no en la web. Vacío = los botones abren WhatsApp.
+# Versión del contrato de servicio que la clienta acepta al pagar (contrato/<versión>/). Debe coincidir con la función.
+CONTRATO = "v1"
 PAGO_API = "https://uhfpwamazcqdjerwhhkf.supabase.co/functions/v1/pago-lragency"
 
 def mitad(precio):
@@ -191,7 +193,7 @@ def build(L):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="{pre}css/estilo.css?v=6">
+<link rel="stylesheet" href="{pre}css/estilo.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body id="inicio">
@@ -439,8 +441,18 @@ def build_pagar(L):
     else:
         b_otro = boton("otro", T("Pagar otro monto", "Pay another amount"), "btn-osc", pedir_otro)
     entrevista = "../entrevista/" if es else "../../entrevista/"
-    campo_negocio = (f'<div class="pago-negocio rv"><label for="negocio-pago">{T("Nombre de tu negocio (opcional)","Your business name (optional)")}</label>'
-                     f'<input type="text" id="negocio-pago" autocomplete="organization"></div>') if PAGO_API else ""
+    contrato_url = ("../contrato/" if es else "../../contrato/")
+    campo_negocio = (f'''<div class="pago-datos rv">
+    <p class="pago-datos-tit">{T("Antes de pagar","Before you pay")}</p>
+    <div class="dos">
+      <div class="campo"><label for="nombre-pago">{T("Tu nombre completo *","Your full name *")}</label><input type="text" id="nombre-pago" autocomplete="name" maxlength="100"></div>
+      <div class="campo"><label for="negocio-pago">{T("Nombre de tu negocio","Your business name")}</label><input type="text" id="negocio-pago" autocomplete="organization" maxlength="100"></div>
+    </div>
+    <label class="acepto"><input type="checkbox" id="acepto-contrato"> <span>{T(f'He leído y acepto el <a href="{contrato_url}" target="_blank" rel="noopener">contrato de servicio de LR Agency</a> (versión {CONTRATO}). *', f'I have read and accept the <a href="{contrato_url}" target="_blank" rel="noopener">LR Agency service contract</a> (version {CONTRATO}, in Spanish). *')}</span></label>
+    <label class="acepto"><input type="checkbox" id="permiso-grabacion"> <span>{T("Doy permiso para grabar parte del proceso y usar mi caso para promoción de LR Agency, como explica el apartado 4 del contrato. (Opcional)","I allow LR Agency to record part of the process and use my case for promotion, as section 4 of the contract explains. (Optional)")}</span></label>
+    <p class="nota-datos">{T("Tu aceptación queda registrada con el pago, y la confirmación te llega por correo.","Your acceptance is recorded with the payment, and the confirmation is emailed to you.")}</p>
+  </div>''') if PAGO_API else ""
+    msg_falta = T("Escribe tu nombre y marca la casilla del contrato para pagar.", "Enter your name and tick the contract box to pay.")
     msg_entrevista = T("El siguiente paso es la entrevista de tu web: 5 a 10 minutos para contarnos de tu negocio.",
                        "Next step: the interview for your website, 5 to 10 minutes about your business (in Spanish).")
     btn_entrevista = T("Rellenar la entrevista", "Fill in the interview")
@@ -468,7 +480,7 @@ def build_pagar(L):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="{pre}css/estilo.css?v=6">
+<link rel="stylesheet" href="{pre}css/estilo.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -537,7 +549,10 @@ def build_pagar(L):
         if (!(v >= 1 && v <= 10000)) {{ alert({json.dumps(msg_monto, ensure_ascii=False)}); m.focus(); return; }}
         datos.monto = v;
       }}
-      var n = document.getElementById('negocio-pago');
+      var nom = document.getElementById('nombre-pago'), n = document.getElementById('negocio-pago'), ac = document.getElementById('acepto-contrato');
+      if (!nom.value.trim() || !ac.checked) {{ alert({json.dumps(msg_falta, ensure_ascii=False)}); (nom.value.trim() ? ac : nom).focus(); return; }}
+      datos.nombre = nom.value.trim(); datos.negocio = n.value.trim();
+      datos.contrato = {json.dumps(CONTRATO)}; datos.permiso = document.getElementById('permiso-grabacion').checked;
       try {{ localStorage.setItem('lr_pago', JSON.stringify({{concepto: datos.concepto, negocio: n ? n.value.trim() : ''}})); }} catch (e) {{}}
       var t = b.textContent; b.disabled = true; b.textContent = {json.dumps(msg_abriendo, ensure_ascii=False)};
       fetch(API, {{method: 'POST', headers: {{'Content-Type': 'application/json'}}, body: JSON.stringify(datos)}})
