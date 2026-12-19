@@ -1,7 +1,7 @@
 // Función de Supabase «pago-lragency»: crea el cobro en Stripe al momento para lragencyweb.com/pagar.
 // Mismo modelo que «pago-lilly» de lillyreyes.com.
-// La clave va en el secreto STRIPE_SECRET_KEY_LRAGENCY, nunca aquí. Usa un nombre propio para no
-// cobrar con la clave de otra web que viva en el mismo proyecto de Supabase.
+// Cobra en el mismo Stripe de Lilly (decisión de Raudael, 19 dic): usa el mismo secreto STRIPE_SECRET_KEY
+// que «pago-lilly», en el mismo proyecto de Supabase. La clave vive en ese secreto, nunca aquí.
 // Al publicarla, «Verify JWT» debe ir apagado: la web la llama sin sesión, como en lillyreyes.com.
 // Los precios están aquí (no en la web) para que nadie pueda cambiarlos desde el navegador.
 // Duplican PRECIO de scripts/generar.py; si cambia un precio, cambiarlo en los dos sitios.
@@ -85,7 +85,7 @@ Deno.serve(async (req) => {
   const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${Deno.env.get("STRIPE_SECRET_KEY_LRAGENCY")}`,
+      Authorization: `Bearer ${Deno.env.get("STRIPE_SECRET_KEY")}`,
       "Content-Type": "application/x-www-form-urlencoded",
     },
     body: p,
