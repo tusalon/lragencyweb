@@ -186,8 +186,11 @@ var SECCIONES = [
   {id: "ayuda_textos", l: "¿Necesitas ayuda redactando los textos de tu página web?", tipo: "sn"}
  ]},
  {t: "06. Estrategia digital y funcionalidades", q: [
-  {id: "dominio", l: "¿Tienes un dominio propio? (Ejemplo: www.tumarca.com)."},
-  {id: "hosting", l: "¿Tienes contratado un servicio de hosting?", tipo: "sn"},
+  {id: "dominio", l: "¿Tienes un dominio propio? (Ejemplo: www.tumarca.com).", tipo: "uno", o: ["Sí, ya tengo dominio.", "No, quiero que me ayuden a comprarlo a mi nombre.", "No estoy segura."]},
+  {id: "dominio_nombre", l: "Si ya tienes dominio, escríbelo. Si no, dinos 2 o 3 nombres que te gustarían.", ayuda: "Ejemplo: tumarca.com, tumarcastudio.com. El dominio siempre queda a tu nombre."},
+  {id: "dominio_donde", l: "Si ya tienes dominio, ¿dónde lo compraste?", tipo: "uno", o: ["Hostinger.", "GoDaddy.", "Namecheap.", "Cloudflare.", "Squarespace / Google Domains.", "No lo sé.", "Otro."]},
+  {id: "correo_pro", l: "¿Quieres un correo profesional con tu dominio? (Ejemplo: hola@tumarca.com).", tipo: "sn"},
+  {id: "web_actual", l: "¿Tu página web actual está alojada en algún sitio?", tipo: "uno", o: ["Todavía no tengo página web.", "Wix.", "WordPress.", "Shopify.", "Squarespace.", "No lo sé.", "Otro."], ayuda: "Nos sirve para saber si hay algo que mover o desconectar."},
   {id: "herramientas", l: "¿Qué herramientas utilizas actualmente para gestionar tu negocio?", tipo: "varios", o: ["Booksy / Fresha / Calendly.", "Shopify / Square.", "Stripe / PayPal.", "WhatsApp Business.", "Email marketing.", "CRM.", "Otras."]},
   {id: "funciones", l: "¿Qué funcionalidades necesitas en tu página?", tipo: "varios", o: ["Botón directo a WhatsApp.", "Formulario de contacto.", "Sistema de reservas.", "Pagos online.", "Catálogo de productos.", "Carrito de compras.", "Integración con redes sociales.", "Captura de correos electrónicos.", "Blog.", "Página de testimonios.", "Área privada para clientes o estudiantes.", "Automatización de mensajes.", "Otra."]},
   {id: "idiomas", l: "¿Necesitas que tu página esté disponible en más de un idioma?"},
