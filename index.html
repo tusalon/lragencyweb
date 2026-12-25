@@ -17,12 +17,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="css/estilo.css?v=8">
+<link rel="stylesheet" href="css/estilo.css?v=12">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body id="inicio">
 
-<nav aria-label="Principal"><div class="wrap">
+<nav class="flota" aria-label="Principal"><div class="wrap">
   <a class="marca" href="#inicio"><img src="img/lr-monograma.webp" alt="" width="36" height="27">LR Agency <small>· Webs a medida</small></a>
   <div class="menu">
     <a class="ocultable" href="#planes">Planes</a>
@@ -56,6 +56,12 @@
     <div class="etiqueta"><b>lillyreyes.com</b>Plan Premium · desliza dentro ↕</div>
   </div>
 </header>
+
+<div class="cinta-palabras" aria-hidden="true"><div class="pista"><span>Manicuristas</span><span>Educadoras</span><span>Academias</span><span>Marcas de belleza</span><span>Tiendas online</span><span>Reservas por WhatsApp</span><span>Pagos con tarjeta</span><span>Dominio a tu nombre</span><span>Manicuristas</span><span>Educadoras</span><span>Academias</span><span>Marcas de belleza</span><span>Tiendas online</span><span>Reservas por WhatsApp</span><span>Pagos con tarjeta</span><span>Dominio a tu nombre</span></div></div>
+
+<section class="cifras" aria-label="LR Agency en cifras"><div class="wrap"><ul>
+  <li class="rv"><b data-n="5" data-s="">5</b><strong>días hábiles</strong><span>Para tener tu web publicada.</span></li><li class="rv"><b data-n="3" data-s="">3</b><strong>planes</strong><span>De pago único, desde $600.</span></li><li class="rv"><b data-n="2" data-s="">2</b><strong>rondas de ajustes</strong><span>Incluidas dentro de lo acordado.</span></li><li class="rv"><b data-n="50" data-s="%">50%</b><strong>para empezar</strong><span>Y el resto antes de publicar.</span></li>
+</ul></div></section>
 
 <section class="suave" aria-labelledby="t-publico"><div class="wrap">
   <div class="cabeza rv"><span class="eyebrow">Para quién</span>
@@ -131,6 +137,7 @@
     <h2 id="t-ejemplos">Webs reales, <em>hechas por nosotros</em></h2></div>
   <div class="ejemplos">
     <div class="real rv">
+      <div class="captura"><img src="img/ejemplo-lillyreyes.webp" alt="Portada de lillyreyes.com" width="1200" height="750" loading="lazy"></div>
       <span class="eyebrow">Plan Premium</span>
       <h3>lillyreyes.com</h3>
       <p>Web de una educadora y manicurista con servicios, cursos, galería y pagos online.</p>
@@ -202,6 +209,8 @@
   <a class="btn" href="https://wa.me/13053216122?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20webs." target="_blank" rel="noopener">Escribir por WhatsApp</a>
 </div>
 
+<a class="wa-flota" href="https://wa.me/13053216122?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20webs." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
 <footer>
   <img src="img/lr-agency.webp" alt="LR Agency · Creative &amp; Digital Studio" width="180" height="102" style="margin-bottom:14px">
   <p><a href="#planes">Planes</a>·<a href="#studio">Creative Studio</a>·<a href="#contacto">Contacto</a>·<a href="pagar/">Pagar</a>·<a href="en/" lang="en">English</a></p>
@@ -214,6 +223,19 @@
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
   },{rootMargin:'0px 0px -8% 0px'}) : null;
   document.querySelectorAll('.rv').forEach(function(el){ io ? io.observe(el) : el.classList.add('on'); });
+  // Cifras: cuentan hasta su valor al entrar en pantalla. Sin JavaScript, o con «reducir movimiento», se ven fijas.
+  var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (io && !quieto) {
+    var cu = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return; cu.unobserve(e.target);
+        var b = e.target, n = +b.getAttribute('data-n'), s = b.getAttribute('data-s') || '', t0 = null;
+        (function paso(t){ t0 = t0 || t; var k = Math.min(1, (t - t0) / 900), v = Math.round(n * (1 - Math.pow(1 - k, 3)));
+          b.textContent = v + s; if(k < 1) requestAnimationFrame(paso); })(performance.now());
+      });
+    }, {threshold:.6});
+    document.querySelectorAll('.cifras b[data-n]').forEach(function(b){ cu.observe(b); });
+  }
   var L = {"nombre": "Tu nombre", "negocio": "Tu negocio o Instagram", "tipo": "¿Qué tipo de negocio tienes?", "plan": "¿Qué plan te interesa?", "q1": "¿Qué tipo de clientas o alumnas quieres atraer?", "q2": "¿Cuál es tu especialidad y qué servicio o curso quieres destacar?", "q3": "¿Qué quieres que las personas sientan al entrar a tu web?", "q4": "¿Qué quieres recibir por tu web?", "q5": "¿Qué materiales tienes ya?", "q6": "¿Cómo te gustaría que creciera tu negocio en 12 a 24 meses?"};
   var f = document.getElementById('diagnostico');
   f.addEventListener('submit', function(ev){

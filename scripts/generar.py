@@ -172,6 +172,17 @@ def build(L):
     q4_val = [T("Reservas","Bookings"), T("Solicitudes","Inquiries"), T("Pagos","Payments"), T("Vender productos","Product sales")]
     q5_val = [T("Logo","Logo"), T("Fotos","Photos"), T("Videos","Videos"), T("Textos","Copy"), T("Lista de precios","Price list")]
 
+    palabras = [T("Manicuristas","Nail techs"), T("Educadoras","Educators"), T("Academias","Academies"), T("Marcas de belleza","Beauty brands"),
+                T("Tiendas online","Online stores"), T("Reservas por WhatsApp","WhatsApp bookings"), T("Pagos con tarjeta","Card payments"), T("Dominio a tu nombre","Domain in your name")]
+    pista = "".join(f"<span>{p}</span>" for p in palabras)
+    # Cifras: solo datos que ya están en esta misma página (plazo, planes, rondas y anticipo).
+    cifras = [
+      ("5", "", T("días hábiles","business days"), T("Para tener tu web publicada.","To have your site live.")),
+      ("3", "", T("planes","plans"), T(f"De pago único, desde {PRECIO['Essential'][1]}.", f"One-time payment, from {PRECIO['Essential'][1]}.")),
+      ("2", "", T("rondas de ajustes","rounds of changes"), T("Incluidas dentro de lo acordado.","Included within scope.")),
+      ("50", "%", T("para empezar","to start"), T("Y el resto antes de publicar.","The rest before launch.")),
+    ]
+
     import json
     js_labels = json.dumps({k: v for k, v in form_labels.items()}, ensure_ascii=False)
     saludo = T("Hola, quiero mi web. Estas son mis respuestas:", "Hi, I want my website. Here are my answers:")
@@ -192,12 +203,12 @@ def build(L):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="{pre}css/estilo.css?v=8">
+<link rel="stylesheet" href="{pre}css/estilo.css?v=12">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body id="inicio">
 
-<nav aria-label="{T("Principal","Main")}"><div class="wrap">
+<nav class="flota" aria-label="{T("Principal","Main")}"><div class="wrap">
   <a class="marca" href="#inicio"><img src="{pre}img/lr-monograma.webp" alt="" width="36" height="27">LR Agency <small>· {T("Webs a medida","Custom websites")}</small></a>
   <div class="menu">
     <a class="ocultable" href="#planes">{T("Planes","Plans")}</a>
@@ -231,6 +242,12 @@ def build(L):
     <div class="etiqueta"><b>lillyreyes.com</b>{T("Plan Premium · desliza dentro ↕","Premium plan · scroll inside ↕")}</div>
   </div>
 </header>
+
+<div class="cinta-palabras" aria-hidden="true"><div class="pista">{pista}{pista}</div></div>
+
+<section class="cifras" aria-label="{T("LR Agency en cifras","LR Agency in numbers")}"><div class="wrap"><ul>
+  {"".join(f'<li class="rv"><b data-n="{n}" data-s="{s}">{n}{s}</b><strong>{h}</strong><span>{p}</span></li>' for n,s,h,p in cifras)}
+</ul></div></section>
 
 <section class="suave" aria-labelledby="t-publico"><div class="wrap">
   <div class="cabeza rv"><span class="eyebrow">{T("Para quién","Who it's for")}</span>
@@ -285,6 +302,7 @@ def build(L):
     <h2 id="t-ejemplos">{T("Webs reales, <em>hechas por nosotros</em>","Real sites, <em>built by us</em>")}</h2></div>
   <div class="ejemplos">
     <div class="real rv">
+      <div class="captura"><img src="{pre}img/ejemplo-lillyreyes.webp" alt="{T("Portada de lillyreyes.com","Home page of lillyreyes.com")}" width="1200" height="750" loading="lazy"></div>
       <span class="eyebrow">{T("Plan Premium","Premium plan")}</span>
       <h3>lillyreyes.com</h3>
       <p>{T("Web de una educadora y manicurista con servicios, cursos, galería y pagos online.","Site for a nail educator and nail tech with services, courses, a gallery and online payments.")}</p>
@@ -356,6 +374,8 @@ def build(L):
   <a class="btn" href="{wa(T("Hola, quiero información sobre las webs.","Hi, I'd like information about your websites."))}" target="_blank" rel="noopener">{T("Escribir por WhatsApp","Message us on WhatsApp")}</a>
 </div>
 
+<a class="wa-flota" href="{wa(T("Hola, quiero información sobre las webs.","Hi, I'd like information about your websites."))}" target="_blank" rel="noopener" aria-label="{T("Escribir por WhatsApp","Message us on WhatsApp")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
 <footer>
   <img src="{pre}img/lr-agency.webp" alt="LR Agency · Creative &amp; Digital Studio" width="180" height="102" style="margin-bottom:14px">
   <p><a href="#planes">{T("Planes","Plans")}</a>·<a href="#studio">Creative Studio</a>·<a href="#contacto">{T("Contacto","Contact")}</a>·<a href="{T("pagar/","pay/")}">{T("Pagar","Pay")}</a>·<a href="{otro}" lang="{T("en","es")}">{T("English","Español")}</a></p>
@@ -368,6 +388,19 @@ def build(L):
     es.forEach(function(e){{ if(e.isIntersecting){{ e.target.classList.add('on'); io.unobserve(e.target); }} }});
   }},{{rootMargin:'0px 0px -8% 0px'}}) : null;
   document.querySelectorAll('.rv').forEach(function(el){{ io ? io.observe(el) : el.classList.add('on'); }});
+  // Cifras: cuentan hasta su valor al entrar en pantalla. Sin JavaScript, o con «reducir movimiento», se ven fijas.
+  var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (io && !quieto) {{
+    var cu = new IntersectionObserver(function(es){{
+      es.forEach(function(e){{
+        if(!e.isIntersecting) return; cu.unobserve(e.target);
+        var b = e.target, n = +b.getAttribute('data-n'), s = b.getAttribute('data-s') || '', t0 = null;
+        (function paso(t){{ t0 = t0 || t; var k = Math.min(1, (t - t0) / 900), v = Math.round(n * (1 - Math.pow(1 - k, 3)));
+          b.textContent = v + s; if(k < 1) requestAnimationFrame(paso); }})(performance.now());
+      }});
+    }}, {{threshold:.6}});
+    document.querySelectorAll('.cifras b[data-n]').forEach(function(b){{ cu.observe(b); }});
+  }}
   var L = {js_labels};
   var f = document.getElementById('diagnostico');
   f.addEventListener('submit', function(ev){{
