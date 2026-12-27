@@ -18,6 +18,11 @@ PRECIO = {"Essential": ("$800", "$600"), "Professional": ("$1,000", "$800"), "Pr
 CONTRATO = "v2"
 PAGO_API = "https://uhfpwamazcqdjerwhhkf.supabase.co/functions/v1/pago-lragency"
 
+# Reseñas: función de Supabase «resenas» (funcion-resenas/index.ts), en el mismo proyecto que los pagos.
+# Guarda cada reseña como pendiente y solo devuelve las aprobadas. Vacío = la sección no se genera.
+RESENAS_API = "https://uhfpwamazcqdjerwhhkf.supabase.co/functions/v1/resenas"
+ESTRELLA = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.4l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg>'
+
 def mitad(precio):
     n = int(precio.replace("$", "").replace(",", ""))
     return f"${n // 2:,}"
@@ -183,6 +188,51 @@ def build(L):
       ("50", "%", T("para empezar","to start"), T("Y el resto antes de publicar.","The rest before launch.")),
     ]
 
+    # Reseñas: sin ninguna aprobada solo se ve la invitación; resenas.js pinta las aprobadas que devuelve la función.
+    def estrella_op(n):
+        nombre = T("1 estrella", "1 star") if n == 1 else T(f"{n} estrellas", f"{n} stars")
+        return f'<label><input type="radio" name="estrellas" value="{n}" aria-describedby="e-estrellas">{ESTRELLA}<span class="res-sr">{nombre}</span></label>'
+    resenas = f'''<section class="suave resenas" id="resenas" aria-labelledby="t-resenas" data-resenas data-api="{RESENAS_API}" data-sitio="lragency"><div class="wrap">
+  <div class="cabeza rv"><span class="eyebrow">{T("Reseñas","Reviews")}</span>
+    <h2 id="t-resenas"><span class="res-tit-vacio">{T("¿Ya tienes tu web? <em>Cuéntanos cómo fue.</em>","Already have your site? <em>Tell us how it went.</em>")}</span><span class="res-tit-con">{T("Lo que dicen <em>nuestras clientas</em>","What <em>our clients</em> say")}</span></h2></div>
+  <div class="res-resumen" data-res="resumen" hidden><b data-res="media"></b><span data-res="media-estrellas"></span><span class="res-total" data-res="total"></span></div>
+  <ul class="res-lista" data-res="lista" data-visibles="6" hidden></ul>
+  <p class="res-mas"><button class="btn btn-linea" type="button" data-res="mas" hidden>{T("Ver más reseñas","See more reviews")}</button></p>
+  <div class="res-invita rv">
+    <p data-res="invita-texto" data-con="{T("¿Trabajaste con nosotros? Deja también la tuya.","Worked with us? Leave yours too.")}">{T("Aún no hay reseñas publicadas. Si trabajaste con nosotros, la primera puede ser la tuya.","No reviews published yet. If you worked with us, yours can be the first.")}</p>
+    <button class="btn btn-osc" type="button" data-res="abrir" aria-expanded="false" aria-controls="res-form" hidden>{T("Dejar mi reseña","Leave my review")}</button>
+    <noscript><p class="res-nota">{T("Para dejar tu reseña necesitas activar JavaScript, o puedes escribirnos por WhatsApp.","To leave a review you need JavaScript enabled, or you can message us on WhatsApp.")}</p></noscript>
+  </div>
+  <form class="form res-form" id="res-form" data-res="form" novalidate hidden>
+    <fieldset class="campo res-puntos" data-campo="estrellas"><legend>{T("Tu valoración","Your rating")}</legend>
+      <div class="res-elige">{"".join(estrella_op(n) for n in range(1, 6))}</div>
+      <p class="res-error" id="e-estrellas" hidden></p></fieldset>
+    <div class="campo" data-campo="texto"><label for="res-texto">{T("Tu reseña","Your review")}</label>
+      <textarea id="res-texto" name="texto" rows="5" maxlength="600" aria-describedby="a-texto e-texto"></textarea>
+      <p class="res-ayuda" id="a-texto"><span data-res="cuenta">0</span> / 600</p>
+      <p class="res-error" id="e-texto" hidden></p></div>
+    <div class="dos">
+      <div class="campo" data-campo="nombre"><label for="res-nombre">{T("Tu nombre","Your name")}</label>
+        <input type="text" id="res-nombre" name="nombre" autocomplete="name" maxlength="60" aria-describedby="e-nombre">
+        <p class="res-error" id="e-nombre" hidden></p></div>
+      <div class="campo" data-campo="instagram"><label for="res-instagram">{T("Tu Instagram","Your Instagram")}</label>
+        <div class="res-arroba"><span aria-hidden="true">@</span><input type="text" id="res-instagram" name="instagram" maxlength="80" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="{T("tunombre","yourname")}" aria-describedby="a-instagram e-instagram"></div>
+        <p class="res-ayuda" id="a-instagram">{T("Tu reseña enlazará a tu perfil.","Your review will link to your profile.")}</p>
+        <p class="res-error" id="e-instagram" hidden></p></div>
+    </div>
+    <div class="res-trampa" aria-hidden="true"><label for="res-web">{T("Sitio web (déjalo vacío)","Website (leave empty)")}</label><input type="text" id="res-web" name="web" tabindex="-1" autocomplete="off"></div>
+    <label class="acepto res-acepto" data-campo="acepta"><input type="checkbox" name="acepta" aria-describedby="e-acepta"> <span>{T("Acepto que mi nombre, mi Instagram y mi reseña se publiquen en esta web.","I agree to have my name, my Instagram and my review published on this site.")}</span></label>
+    <p class="res-error" id="e-acepta" hidden></p>
+    <p class="res-error res-general" data-res="general" role="alert" hidden></p>
+    <div class="res-botones"><button class="btn btn-osc" type="submit">{T("Enviar reseña","Send review")}</button><button class="btn btn-linea" type="button" data-res="cancelar">{T("Cancelar","Cancel")}</button></div>
+    <p class="privado">{T("Leemos cada reseña antes de publicarla. Si después quieres cambiarla o borrarla, escríbenos por WhatsApp.","We read every review before publishing it. If you later want to change or remove it, message us on WhatsApp.")}</p>
+  </form>
+  <div class="res-gracias" data-res="gracias" role="status" hidden><b>{T("¡Gracias!","Thank you!")}</b><p>{T("Recibimos tu reseña. La publicaremos aquí en cuanto la revisemos.","We got your review. We'll publish it here as soon as we've read it.")}</p></div>
+</div></section>
+''' if RESENAS_API else ""
+    resenas_js = f'<script src="{pre}js/resenas.js?v=1" defer></script>\n' if RESENAS_API else ""
+    resenas_pie = f'<a href="#resenas">{T("Reseñas","Reviews")}</a>·' if RESENAS_API else ""
+
     import json
     js_labels = json.dumps({k: v for k, v in form_labels.items()}, ensure_ascii=False)
     saludo = T("Hola, quiero mi web. Estas son mis respuestas:", "Hi, I want my website. Here are my answers:")
@@ -203,7 +253,7 @@ def build(L):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="{pre}css/estilo.css?v=12">
+<link rel="stylesheet" href="{pre}css/estilo.css?v=13">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body id="inicio">
@@ -367,7 +417,7 @@ def build(L):
   </div>
 </div></section>
 
-<div class="cierre rv">
+{resenas}<div class="cierre rv">
   <span class="eyebrow">LR Agency</span>
   <h2>{T("Tu web, lista en 5 días hábiles.","Your website, ready in 5 business days.")}</h2>
   <p>{T("Escríbenos y te decimos qué plan te conviene.","Message us and we'll tell you which plan fits you.")}</p>
@@ -378,7 +428,7 @@ def build(L):
 
 <footer>
   <img src="{pre}img/lr-agency.webp" alt="LR Agency · Creative &amp; Digital Studio" width="180" height="102" style="margin-bottom:14px">
-  <p><a href="#planes">{T("Planes","Plans")}</a>·<a href="#studio">Creative Studio</a>·<a href="#contacto">{T("Contacto","Contact")}</a>·<a href="{T("pagar/","pay/")}">{T("Pagar","Pay")}</a>·<a href="{otro}" lang="{T("en","es")}">{T("English","Español")}</a></p>
+  <p><a href="#planes">{T("Planes","Plans")}</a>·<a href="#studio">Creative Studio</a>·<a href="#contacto">{T("Contacto","Contact")}</a>·{resenas_pie}<a href="{T("pagar/","pay/")}">{T("Pagar","Pay")}</a>·<a href="{otro}" lang="{T("en","es")}">{T("English","Español")}</a></p>
   <p style="margin-top:10px">© 2026 LR Agency · Book With Roma</p>
 </footer>
 
@@ -422,7 +472,7 @@ def build(L):
   }});
 }})();
 </script>
-</body>
+{resenas_js}</body>
 </html>
 '''
     return html
@@ -604,6 +654,49 @@ def build_pagar(L):
 """
 
 
+def build_moderar():
+    """Página privada (sin indexar) para aprobar o rechazar una reseña desde el enlace del correo. Sirve a las dos webs."""
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisar reseña · LR Agency</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F8F5F0">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
+<link rel="stylesheet" href="../../css/estilo.css?v=13">
+</head>
+<body>
+<main class="wrap moderar" data-api="{RESENAS_API}">
+  <img class="logo-cuestionario" src="../../img/lr-agency.webp" alt="LR Agency" width="200" height="113">
+  <span class="eyebrow">Reseñas</span>
+  <h1>Revisar reseña</h1>
+  <p class="mod-estado" id="mod-estado" role="status">Cargando…</p>
+  <article class="mod-ficha" id="mod-ficha" hidden>
+    <p class="mod-web">En <b id="mod-web"></b> · <span class="mod-pill" id="mod-pill"></span></p>
+    <p class="mod-estrellas" id="mod-estrellas"></p>
+    <blockquote id="mod-texto"></blockquote>
+    <p class="mod-autor"><b id="mod-nombre"></b> · <span id="mod-usuario"></span></p>
+    <a class="btn btn-linea" id="mod-perfil" target="_blank" rel="noopener noreferrer">Ver su perfil de Instagram ↗</a>
+    <p class="res-nota">Mira el perfil antes de aprobar: la web solo comprueba que el usuario esté bien escrito, no que la cuenta sea de quien envió la reseña.</p>
+    <div class="mod-botones">
+      <button class="btn btn-osc" type="button" id="mod-aprobar">Aprobar y publicar</button>
+      <button class="btn btn-linea" type="button" id="mod-rechazar">Rechazar</button>
+    </div>
+    <p class="res-nota" id="mod-ver" hidden><a id="mod-enlace">Ver la sección de reseñas en la web ↗</a></p>
+  </article>
+</main>
+<script src="../../js/moderar.js?v=1" defer></script>
+</body>
+</html>
+"""
+
+
 os.makedirs(os.path.join(OUT, "en"), exist_ok=True)
 os.makedirs(os.path.join(OUT, "pagar"), exist_ok=True)
 os.makedirs(os.path.join(OUT, "en", "pay"), exist_ok=True)
@@ -611,4 +704,7 @@ open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(build("es"))
 open(os.path.join(OUT, "en", "index.html"), "w", encoding="utf-8").write(build("en"))
 open(os.path.join(OUT, "pagar", "index.html"), "w", encoding="utf-8").write(build_pagar("es"))
 open(os.path.join(OUT, "en", "pay", "index.html"), "w", encoding="utf-8").write(build_pagar("en"))
+if RESENAS_API:
+    os.makedirs(os.path.join(OUT, "resenas", "moderar"), exist_ok=True)
+    open(os.path.join(OUT, "resenas", "moderar", "index.html"), "w", encoding="utf-8").write(build_moderar())
 print("ok")

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="css/estilo.css?v=12">
+<link rel="stylesheet" href="css/estilo.css?v=13">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body id="inicio">
@@ -202,6 +202,43 @@
   </div>
 </div></section>
 
+<section class="suave resenas" id="resenas" aria-labelledby="t-resenas" data-resenas data-api="https://uhfpwamazcqdjerwhhkf.supabase.co/functions/v1/resenas" data-sitio="lragency"><div class="wrap">
+  <div class="cabeza rv"><span class="eyebrow">Reseñas</span>
+    <h2 id="t-resenas"><span class="res-tit-vacio">¿Ya tienes tu web? <em>Cuéntanos cómo fue.</em></span><span class="res-tit-con">Lo que dicen <em>nuestras clientas</em></span></h2></div>
+  <div class="res-resumen" data-res="resumen" hidden><b data-res="media"></b><span data-res="media-estrellas"></span><span class="res-total" data-res="total"></span></div>
+  <ul class="res-lista" data-res="lista" data-visibles="6" hidden></ul>
+  <p class="res-mas"><button class="btn btn-linea" type="button" data-res="mas" hidden>Ver más reseñas</button></p>
+  <div class="res-invita rv">
+    <p data-res="invita-texto" data-con="¿Trabajaste con nosotros? Deja también la tuya.">Aún no hay reseñas publicadas. Si trabajaste con nosotros, la primera puede ser la tuya.</p>
+    <button class="btn btn-osc" type="button" data-res="abrir" aria-expanded="false" aria-controls="res-form" hidden>Dejar mi reseña</button>
+    <noscript><p class="res-nota">Para dejar tu reseña necesitas activar JavaScript, o puedes escribirnos por WhatsApp.</p></noscript>
+  </div>
+  <form class="form res-form" id="res-form" data-res="form" novalidate hidden>
+    <fieldset class="campo res-puntos" data-campo="estrellas"><legend>Tu valoración</legend>
+      <div class="res-elige"><label><input type="radio" name="estrellas" value="1" aria-describedby="e-estrellas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.4l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><span class="res-sr">1 estrella</span></label><label><input type="radio" name="estrellas" value="2" aria-describedby="e-estrellas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.4l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><span class="res-sr">2 estrellas</span></label><label><input type="radio" name="estrellas" value="3" aria-describedby="e-estrellas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.4l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><span class="res-sr">3 estrellas</span></label><label><input type="radio" name="estrellas" value="4" aria-describedby="e-estrellas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.4l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><span class="res-sr">4 estrellas</span></label><label><input type="radio" name="estrellas" value="5" aria-describedby="e-estrellas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.4l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><span class="res-sr">5 estrellas</span></label></div>
+      <p class="res-error" id="e-estrellas" hidden></p></fieldset>
+    <div class="campo" data-campo="texto"><label for="res-texto">Tu reseña</label>
+      <textarea id="res-texto" name="texto" rows="5" maxlength="600" aria-describedby="a-texto e-texto"></textarea>
+      <p class="res-ayuda" id="a-texto"><span data-res="cuenta">0</span> / 600</p>
+      <p class="res-error" id="e-texto" hidden></p></div>
+    <div class="dos">
+      <div class="campo" data-campo="nombre"><label for="res-nombre">Tu nombre</label>
+        <input type="text" id="res-nombre" name="nombre" autocomplete="name" maxlength="60" aria-describedby="e-nombre">
+        <p class="res-error" id="e-nombre" hidden></p></div>
+      <div class="campo" data-campo="instagram"><label for="res-instagram">Tu Instagram</label>
+        <div class="res-arroba"><span aria-hidden="true">@</span><input type="text" id="res-instagram" name="instagram" maxlength="80" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="tunombre" aria-describedby="a-instagram e-instagram"></div>
+        <p class="res-ayuda" id="a-instagram">Tu reseña enlazará a tu perfil.</p>
+        <p class="res-error" id="e-instagram" hidden></p></div>
+    </div>
+    <div class="res-trampa" aria-hidden="true"><label for="res-web">Sitio web (déjalo vacío)</label><input type="text" id="res-web" name="web" tabindex="-1" autocomplete="off"></div>
+    <label class="acepto res-acepto" data-campo="acepta"><input type="checkbox" name="acepta" aria-describedby="e-acepta"> <span>Acepto que mi nombre, mi Instagram y mi reseña se publiquen en esta web.</span></label>
+    <p class="res-error" id="e-acepta" hidden></p>
+    <p class="res-error res-general" data-res="general" role="alert" hidden></p>
+    <div class="res-botones"><button class="btn btn-osc" type="submit">Enviar reseña</button><button class="btn btn-linea" type="button" data-res="cancelar">Cancelar</button></div>
+    <p class="privado">Leemos cada reseña antes de publicarla. Si después quieres cambiarla o borrarla, escríbenos por WhatsApp.</p>
+  </form>
+  <div class="res-gracias" data-res="gracias" role="status" hidden><b>¡Gracias!</b><p>Recibimos tu reseña. La publicaremos aquí en cuanto la revisemos.</p></div>
+</div></section>
 <div class="cierre rv">
   <span class="eyebrow">LR Agency</span>
   <h2>Tu web, lista en 5 días hábiles.</h2>
@@ -213,7 +250,7 @@
 
 <footer>
   <img src="img/lr-agency.webp" alt="LR Agency · Creative &amp; Digital Studio" width="180" height="102" style="margin-bottom:14px">
-  <p><a href="#planes">Planes</a>·<a href="#studio">Creative Studio</a>·<a href="#contacto">Contacto</a>·<a href="pagar/">Pagar</a>·<a href="en/" lang="en">English</a></p>
+  <p><a href="#planes">Planes</a>·<a href="#studio">Creative Studio</a>·<a href="#contacto">Contacto</a>·<a href="#resenas">Reseñas</a>·<a href="pagar/">Pagar</a>·<a href="en/" lang="en">English</a></p>
   <p style="margin-top:10px">© 2026 LR Agency · Book With Roma</p>
 </footer>
 
@@ -257,5 +294,6 @@
   });
 })();
 </script>
+<script src="js/resenas.js?v=1" defer></script>
 </body>
 </html>

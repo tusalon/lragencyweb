@@ -1,0 +1,8 @@
+{
+  "name": "funcion-resenas-pruebas",
+  "private": true,
+  "type": "module",
+  "description": "Solo para probar en local la función «resenas» y su SQL (Postgres en memoria). No se publica en Supabase.",
+  "scripts": { "prueba": "node prueba.ts", "local": "node servidor-local.ts" },
+  "devDependencies": { "@electric-sql/pglite": "^0.3.0" }
+}

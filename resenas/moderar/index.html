@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisar reseña · LR Agency</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F8F5F0">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
+<link rel="stylesheet" href="../../css/estilo.css?v=13">
+</head>
+<body>
+<main class="wrap moderar" data-api="https://uhfpwamazcqdjerwhhkf.supabase.co/functions/v1/resenas">
+  <img class="logo-cuestionario" src="../../img/lr-agency.webp" alt="LR Agency" width="200" height="113">
+  <span class="eyebrow">Reseñas</span>
+  <h1>Revisar reseña</h1>
+  <p class="mod-estado" id="mod-estado" role="status">Cargando…</p>
+  <article class="mod-ficha" id="mod-ficha" hidden>
+    <p class="mod-web">En <b id="mod-web"></b> · <span class="mod-pill" id="mod-pill"></span></p>
+    <p class="mod-estrellas" id="mod-estrellas"></p>
+    <blockquote id="mod-texto"></blockquote>
+    <p class="mod-autor"><b id="mod-nombre"></b> · <span id="mod-usuario"></span></p>
+    <a class="btn btn-linea" id="mod-perfil" target="_blank" rel="noopener noreferrer">Ver su perfil de Instagram ↗</a>
+    <p class="res-nota">Mira el perfil antes de aprobar: la web solo comprueba que el usuario esté bien escrito, no que la cuenta sea de quien envió la reseña.</p>
+    <div class="mod-botones">
+      <button class="btn btn-osc" type="button" id="mod-aprobar">Aprobar y publicar</button>
+      <button class="btn btn-linea" type="button" id="mod-rechazar">Rechazar</button>
+    </div>
+    <p class="res-nota" id="mod-ver" hidden><a id="mod-enlace">Ver la sección de reseñas en la web ↗</a></p>
+  </article>
+</main>
+<script src="../../js/moderar.js?v=1" defer></script>
+</body>
+</html>
