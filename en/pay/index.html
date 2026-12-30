@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
 <link rel="stylesheet" href="../../css/estilo.css?v=11">
 <script>document.documentElement.classList.add('js')</script>
+<script>(function(){try{var r=(new URLSearchParams(location.search).get('ref')||'').replace(/[_-]+/g,' ').replace(/[^A-Za-zÀ-ÿ0-9 .']/g,' ').replace(/\s+/g,' ').trim().slice(0,60).replace(/(^| )(\S)/g,function(m,a,b){return a+b.toUpperCase()});if(r)localStorage.setItem('lr_ref',r)}catch(e){}})();</script>
 </head>
 <body>
 
@@ -40,6 +41,10 @@
     <div class="dos">
       <div class="campo"><label for="nombre-pago">Full name *</label><input type="text" id="nombre-pago" autocomplete="name" maxlength="100" placeholder="Enter your first and last name."></div>
       <div class="campo"><label for="negocio-pago">Business or brand name</label><input type="text" id="negocio-pago" autocomplete="organization" maxlength="100" placeholder="Enter your business or brand name."></div>
+    </div>
+    <div class="dos">
+      <div class="campo"><label for="conocio-pago">How did you hear about us? <span>(optional)</span></label><select id="conocio-pago"><option value="">Choose an option</option><option value="recomendacion">Someone recommended you to us</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="tiktok">TikTok</option><option value="google">Google</option><option value="otro">Other</option></select></div>
+      <div class="campo" id="campo-recomienda" hidden><label for="recomienda-pago">Who recommended us?</label><input type="text" id="recomienda-pago" maxlength="60" placeholder="Their name"></div>
     </div>
     <p class="pago-sub">Confirmation and authorizations</p>
     <label class="acepto"><input type="checkbox" id="acepto-contrato"> <span>I have read and accept the <a href="../../contrato/v2/" target="_blank" rel="noopener">LR AGENCY Service Contract – Version 2</a> (in Spanish). *</span></label>
@@ -103,6 +108,14 @@
       if (ult.negocio) document.getElementById('ir-entrevista').href = "../../entrevista/" + '?negocio=' + encodeURIComponent(ult.negocio);
     }
   }
+  var co = document.getElementById('conocio-pago'), qr = document.getElementById('recomienda-pago');
+  if (co) {
+    var verQuien = function(){ document.getElementById('campo-recomienda').hidden = co.value !== 'recomendacion'; };
+    co.onchange = verQuien;
+    var ref = ''; try { ref = localStorage.getItem('lr_ref') || ''; } catch (e) {}
+    if (ref) { co.value = 'recomendacion'; qr.value = ref; }
+    verQuien();
+  }
   var API = "https://uhfpwamazcqdjerwhhkf.supabase.co/functions/v1/pago-lragency";
   document.querySelectorAll('.btn-pagar').forEach(function(b){
     b.onclick = function(){
@@ -116,6 +129,7 @@
       if (!nom.value.trim() || !ac.checked) { alert("Enter your name and tick the contract box to pay."); (nom.value.trim() ? ac : nom).focus(); return; }
       datos.nombre = nom.value.trim(); datos.negocio = n.value.trim();
       datos.contrato = "v2"; datos.permiso = document.getElementById('permiso-grabacion').checked;
+      if (co && co.value) { datos.conocio = co.value; if (co.value === 'recomendacion') datos.recomienda = qr.value.trim(); }
       try { localStorage.setItem('lr_pago', JSON.stringify({concepto: datos.concepto, negocio: n ? n.value.trim() : ''})); } catch (e) {}
       var t = b.textContent; b.disabled = true; b.textContent = "Opening secure checkout…";
       fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(datos)})

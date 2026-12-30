@@ -19,6 +19,10 @@ const MEJORAS: Record<string, [string, number]> = {
 // Versiones del contrato que se aceptan en /pagar (lragencyweb.com/contrato/vN/). La vigente es CONTRATO en generar.py;
 // se siguen aceptando las anteriores para quien tenga la página vieja abierta. Se registra la versión que vio la clienta.
 const CONTRATOS = ["v1", "v2"];
+// «¿Cómo nos conociste?» de la página de pagos; queda en el pago de Stripe para premiar las recomendaciones.
+const CONOCIO: Record<string, string> = {
+  recomendacion: "Recomendación", instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", google: "Google", otro: "Otro",
+};
 const ORIGENES = ["https://lragencyweb.com", "https://www.lragencyweb.com", "http://localhost:8322"];
 
 Deno.serve(async (req) => {
@@ -35,7 +39,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   if (req.method !== "POST") return json({ error: "Método no permitido" }, 405);
 
-  let d: { concepto?: string; idioma?: string; monto?: number; nombre?: string; negocio?: string; contrato?: string; permiso?: boolean } = {};
+  let d: { concepto?: string; idioma?: string; monto?: number; nombre?: string; negocio?: string; contrato?: string; permiso?: boolean; conocio?: string; recomienda?: string } = {};
   try { d = await req.json(); } catch { /* cuerpo inválido */ }
   const en = d.idioma === "en";
   const T = (es: string, ing: string) => (en ? ing : es);
@@ -81,6 +85,13 @@ Deno.serve(async (req) => {
     concepto: c, contrato: CONTRATO, contrato_aceptado: aceptado,
     nombre: cliente, negocio: negocio || "—", permiso_grabacion: permiso,
   };
+
+  const conocio = String(d.conocio ?? "");
+  if (Object.hasOwn(CONOCIO, conocio)) {
+    registro.como_conocio = CONOCIO[conocio];
+    const quien = conocio === "recomendacion" ? limpio(d.recomienda).slice(0, 60) : "";
+    if (quien) registro.recomendado_por = quien;
+  }
 
   const pagina = en ? "/en/pay/" : "/pagar/";
   const p = new URLSearchParams({

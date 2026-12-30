@@ -21,6 +21,8 @@ PAGO_API = "https://uhfpwamazcqdjerwhhkf.supabase.co/functions/v1/pago-lragency"
 # Reseñas: función de Supabase «resenas» (funcion-resenas/index.ts), en el mismo proyecto que los pagos.
 # Guarda cada reseña como pendiente y solo devuelve las aprobadas. Vacío = la sección no se genera.
 RESENAS_API = "https://uhfpwamazcqdjerwhhkf.supabase.co/functions/v1/resenas"
+# Enlace de quien recomienda: lragencyweb.com/?ref=nombre. Se recuerda en el navegador y rellena la pregunta al pagar.
+REF_JS = r"""(function(){try{var r=(new URLSearchParams(location.search).get('ref')||'').replace(/[_-]+/g,' ').replace(/[^A-Za-zÀ-ÿ0-9 .']/g,' ').replace(/\s+/g,' ').trim().slice(0,60).replace(/(^| )(\S)/g,function(m,a,b){return a+b.toUpperCase()});if(r)localStorage.setItem('lr_ref',r)}catch(e){}})();"""
 ESTRELLA = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.4l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg>'
 
 def mitad(precio):
@@ -255,6 +257,7 @@ def build(L):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
 <link rel="stylesheet" href="{pre}css/estilo.css?v=13">
 <script>document.documentElement.classList.add('js')</script>
+<script>{REF_JS}</script>
 </head>
 <body id="inicio">
 
@@ -531,6 +534,10 @@ def build_pagar(L):
       <div class="campo"><label for="nombre-pago">{T("Nombre completo *","Full name *")}</label><input type="text" id="nombre-pago" autocomplete="name" maxlength="100" placeholder="{T("Ingresa tu nombre y apellidos.","Enter your first and last name.")}"></div>
       <div class="campo"><label for="negocio-pago">{T("Nombre comercial o de tu marca","Business or brand name")}</label><input type="text" id="negocio-pago" autocomplete="organization" maxlength="100" placeholder="{T("Escribe el nombre de tu negocio o marca.","Enter your business or brand name.")}"></div>
     </div>
+    <div class="dos">
+      <div class="campo"><label for="conocio-pago">{T("¿Cómo nos conociste?","How did you hear about us?")} <span>{T("(opcional)","(optional)")}</span></label><select id="conocio-pago"><option value="">{T("Elige una opción","Choose an option")}</option><option value="recomendacion">{T("Me recomendó alguien","Someone recommended you to us")}</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="tiktok">TikTok</option><option value="google">Google</option><option value="otro">{T("Otro","Other")}</option></select></div>
+      <div class="campo" id="campo-recomienda" hidden><label for="recomienda-pago">{T("¿Quién te recomendó?","Who recommended us?")}</label><input type="text" id="recomienda-pago" maxlength="60" placeholder="{T("Nombre de la persona","Their name")}"></div>
+    </div>
     <p class="pago-sub">{T("Confirmación y autorizaciones","Confirmation and authorizations")}</p>
     <label class="acepto"><input type="checkbox" id="acepto-contrato"> <span>{T(f'He leído y acepto el <a href="{contrato_url}" target="_blank" rel="noopener">Contrato de Servicios de LR AGENCY – Versión {CONTRATO[1:]}</a>. *', f'I have read and accept the <a href="{contrato_url}" target="_blank" rel="noopener">LR AGENCY Service Contract – Version {CONTRATO[1:]}</a> (in Spanish). *')}</span></label>
     <details class="leer-mas"><summary>{T("Leer más","Read more")}</summary><p>{T(f'He leído y acepto los términos y condiciones establecidos en el <a href="{contrato_url}" target="_blank" rel="noopener">Contrato de Servicios de LR AGENCY – Versión {CONTRATO[1:]}</a>. Esta aceptación es obligatoria para continuar con el proceso de pago.', f'I have read and accept the terms and conditions set out in the <a href="{contrato_url}" target="_blank" rel="noopener">LR AGENCY Service Contract – Version {CONTRATO[1:]}</a>. This acceptance is required to continue with the payment.')}</p></details>
@@ -568,6 +575,7 @@ def build_pagar(L):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
 <link rel="stylesheet" href="{pre}css/estilo.css?v=11">
 <script>document.documentElement.classList.add('js')</script>
+<script>{REF_JS}</script>
 </head>
 <body>
 
@@ -626,6 +634,14 @@ def build_pagar(L):
       if (ult.negocio) document.getElementById('ir-entrevista').href = {json.dumps(entrevista)} + '?negocio=' + encodeURIComponent(ult.negocio);
     }}
   }}
+  var co = document.getElementById('conocio-pago'), qr = document.getElementById('recomienda-pago');
+  if (co) {{
+    var verQuien = function(){{ document.getElementById('campo-recomienda').hidden = co.value !== 'recomendacion'; }};
+    co.onchange = verQuien;
+    var ref = ''; try {{ ref = localStorage.getItem('lr_ref') || ''; }} catch (e) {{}}
+    if (ref) {{ co.value = 'recomendacion'; qr.value = ref; }}
+    verQuien();
+  }}
   var API = {json.dumps(PAGO_API)};
   document.querySelectorAll('.btn-pagar').forEach(function(b){{
     b.onclick = function(){{
@@ -639,6 +655,7 @@ def build_pagar(L):
       if (!nom.value.trim() || !ac.checked) {{ alert({json.dumps(msg_falta, ensure_ascii=False)}); (nom.value.trim() ? ac : nom).focus(); return; }}
       datos.nombre = nom.value.trim(); datos.negocio = n.value.trim();
       datos.contrato = {json.dumps(CONTRATO)}; datos.permiso = document.getElementById('permiso-grabacion').checked;
+      if (co && co.value) {{ datos.conocio = co.value; if (co.value === 'recomendacion') datos.recomienda = qr.value.trim(); }}
       try {{ localStorage.setItem('lr_pago', JSON.stringify({{concepto: datos.concepto, negocio: n ? n.value.trim() : ''}})); }} catch (e) {{}}
       var t = b.textContent; b.disabled = true; b.textContent = {json.dumps(msg_abriendo, ensure_ascii=False)};
       fetch(API, {{method: 'POST', headers: {{'Content-Type': 'application/json'}}, body: JSON.stringify(datos)}})
